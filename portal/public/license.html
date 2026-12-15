@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="盈倍云增值电信业务经营许可证公示" />
+    <meta name="robots" content="noindex" />
+    <title>经营许可公示 - 盈倍云</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <style>
+      :root {
+        --ink: #172033;
+        --muted: #667085;
+        --line: #e7eaf0;
+        --accent: #5b45d1;
+        --bg: #f7f8fc;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+      .lic-header {
+        position: sticky; top: 0; z-index: 10;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 14px max(24px, calc((100vw - 980px) / 2));
+        background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .lic-brand { display: flex; align-items: center; gap: 10px; }
+      .lic-brand img { width: 30px; height: 30px; border-radius: 8px; }
+      .lic-brand strong { font-size: 16px; }
+      .lic-brand span { color: var(--muted); font-size: 13px; padding-left: 10px; border-left: 1px solid var(--line); }
+      .lic-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+      .lic-back:hover { color: var(--accent); text-decoration: none; }
+
+      .lic-main { max-width: 980px; margin: 0 auto; padding: 36px 20px 64px; }
+
+      .lic-hero { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 30px 34px; }
+      .lic-hero h1 { margin: 0 0 6px; font-size: 24px; }
+      .lic-hero > p { margin: 0 0 22px; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+
+      .lic-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
+      .lic-facts div { display: flex; flex-direction: column; gap: 4px; }
+      .lic-facts dt { color: var(--muted); font-size: 12px; }
+      .lic-facts dd { margin: 0; font-size: 14.5px; font-weight: 600; word-break: break-all; }
+      .lic-facts .wide { grid-column: 1 / -1; }
+
+      .lic-verify {
+        margin-top: 22px; padding: 13px 16px; border-radius: 11px;
+        background: #f8f7ff; border: 1px solid #e6e1fb;
+        color: #5542c8; font-size: 12.5px; line-height: 1.7;
+      }
+
+      .lic-pages { margin-top: 34px; }
+      .lic-pages h2 { font-size: 16px; margin: 0 0 14px; }
+      .lic-note {
+        background: #fff; border: 1px dashed var(--line); border-radius: 14px;
+        padding: 18px 20px; color: var(--muted); font-size: 13.5px; line-height: 1.8;
+      }
+
+      .lic-footer { margin-top: 30px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.8; }
+      .lic-footer a { color: var(--muted); }
+
+      @media (max-width: 640px) {
+        .lic-facts { grid-template-columns: 1fr; }
+        .lic-hero { padding: 22px 18px; }
+        .lic-brand span { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="lic-header">
+      <a class="lic-brand" href="/">
+        <img src="assets/favicon.svg" alt="盈倍云" />
+        <strong>盈倍云</strong>
+        <span>经营许可公示</span>
+      </a>
+      <a class="lic-back" href="/">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        返回平台
+      </a>
+    </header>
+
+    <main class="lic-main">
+      <section class="lic-hero">
+        <h1>增值电信业务经营许可证</h1>
+        <p>依据《中华人民共和国电信条例》《互联网信息服务管理办法》，盈倍云持有的增值电信业务经营许可证信息公示如下。公开代码仓库中的证照编号、主体名称、发证日期和备案号已替换为占位符。</p>
+        <dl class="lic-facts">
+          <div><dt>许可证编号</dt><dd>YOUR_LICENSE_NUMBER</dd></div>
+          <div><dt>公司名称</dt><dd>YOUR_COMPANY_NAME</dd></div>
+          <div class="wide"><dt>业务种类</dt><dd>信息服务业务（仅限互联网信息服务）</dd></div>
+          <div><dt>发证机关</dt><dd>上海市通信管理局</dd></div>
+          <div><dt>发证日期</dt><dd>YOUR_ISSUE_DATE</dd></div>
+        </dl>
+        <div class="lic-verify">
+          如需核验证照真伪，可访问工业和信息化部政务服务平台
+          <a href="https://dxzhgl.miit.gov.cn/#/home" target="_blank" rel="noopener noreferrer">电信业务市场综合管理信息系统</a>
+          查询。
+        </div>
+      </section>
+
+      <section class="lic-pages">
+        <h2>证照原件（扫描件）</h2>
+        <div class="lic-note">
+          许可证正本及各页扫描件未随公开代码仓库发布。如需核验证照信息，请通过上方工业和信息化部政务服务平台按许可证编号查询。
+        </div>
+      </section>
+
+      <footer class="lic-footer">
+        <p>© 2026 盈倍云 · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">YOUR_ICP_NUMBER</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="盈倍云 Seedance 视频生成平台使用指南、API 文档、调用示例与故障排查" />
+    <title>文档中心 - 盈倍云</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="docs.css?v=docs0716" />
+    <link rel="stylesheet" href="/ui-refinement.css?v=design0831" />
+  </head>
+  <body>
+    <header class="docs-header">
+      <a class="docs-brand" href="/">
+        <img src="assets/favicon.svg" alt="盈倍云" />
+        <strong>盈倍云</strong>
+        <span>文档中心</span>
+      </a>
+      <nav aria-label="文档顶部导航">
+        <a href="/#cap">产品</a>
+        <a href="/#models">模型</a>
+        <a href="/pricing.html">价格</a>
+        <a class="active" href="/docs.html">文档</a>
+        <a href="/#faq">关于</a>
+      </nav>
+      <a class="console-link" href="/">进入平台</a>
+      <button class="docs-menu" id="docsMenu" type="button" aria-label="打开文档目录" aria-expanded="false"><span></span><span></span><span></span></button>
+    </header>
+
+    <div class="docs-shell">
+      <aside class="docs-sidebar" id="docsSidebar">
+        <div class="docs-search">
+          <span aria-hidden="true"></span>
+          <input id="docsSearch" type="search" placeholder="搜索文档" aria-label="搜索文档" />
+        </div>
+        <nav class="docs-nav" aria-label="文档目录">
+          <a href="#overview" data-doc-link><span>产品简介</span><i></i></a>
+          <a href="#purchase" data-doc-link><span>购买指南</span><i></i></a>
+          <details open>
+            <summary><span>快速入门</span><i></i></summary>
+            <div>
+              <a class="active" href="#quick-start" data-doc-link>快速入门</a>
+              <a href="#register" data-doc-link>注册与登录</a>
+              <a href="#api-key" data-doc-link>创建 API Key</a>
+              <a href="#environment" data-doc-link>配置环境变量</a>
+              <a href="#list-models" data-doc-link>获取模型列表</a>
+              <a href="#first-call" data-doc-link>完成首次调用</a>
+            </div>
+          </details>
+          <details>
+            <summary><span>使用指南</span><i></i></summary>
+            <div>
+              <a href="#key-management" data-doc-link>密钥管理</a>
+              <a href="#usage" data-doc-link>余额充值与用量</a>
+              <a href="#invoice" data-doc-link>发票申请</a>
+            </div>
+          </details>
+          <details hidden>
+            <summary><span>API 文档</span><i></i></summary>
+            <div>
+              <a href="#api-reference" data-doc-link>接口概览</a>
+              <a href="#authentication" data-doc-link>身份认证</a>
+              <a href="#models-api" data-doc-link>模型列表</a>
+              <a href="#chat-api" data-doc-link>对话生成</a>
+              <a href="#anthropic-api" data-doc-link>Anthropic Messages</a>
+              <a href="#request-parameters" data-doc-link>请求参数</a>
+              <a href="#streaming" data-doc-link>流式输出</a>
+              <a href="#vision" data-doc-link>图片理解</a>
+              <a href="#response-format" data-doc-link>响应结构</a>
+              <a href="#errors" data-doc-link>错误码</a>
+            </div>
+          </details>
+          <details>
+            <summary><span>视频生成</span><i></i></summary>
+            <div>
+              <a href="#seedance-video" data-doc-link>Seedance 视频生成</a>
+              <a href="#seedance-params" data-doc-link>请求参数</a>
+              <a href="#seedance-content" data-doc-link>content 类型与 role</a>
+              <a href="#seedance-billing" data-doc-link>计费</a>
+              <a href="#seedance-examples" data-doc-link>调用示例</a>
+              <a href="#seedance-assets" data-doc-link>素材库（自建素材）</a>
+              <a href="#seedance-assets-flow" data-doc-link>素材库接口</a>
+              <a href="#seedance-assets-liveness" data-doc-link>真人核验（LivenessFace）</a>
+              <a href="#seedance-assets-usage" data-doc-link>引用素材</a>
+              <a href="#seedance-assets-errors" data-doc-link>素材库错误码</a>
+            </div>
+          </details>
+          <details hidden>
+            <summary><span>开发指南</span><i></i></summary>
+            <div>
+              <a href="#sdk-examples" data-doc-link>SDK 示例</a>
+              <a href="#production" data-doc-link>生产环境建议</a>
+              <a href="#tools" data-doc-link>客户端接入</a>
+            </div>
+          </details>
+          <a href="#terms" data-doc-link><span>服务协议</span><i></i></a>
+          <a href="#faq" data-doc-link><span>常见问题</span><i></i></a>
+        </nav>
+        <div class="docs-sidebar-foot"><span>API 状态</span><strong><i></i>服务正常</strong></div>
+      </aside>
+
+      <main class="docs-main" id="docsMain">
+        <div class="docs-breadcrumb"><a href="/">首页</a><span>/</span><span>文档中心</span></div>
+
+        <section class="doc-section doc-intro" id="overview" data-doc-section data-search="产品简介 盈倍云 Seedance 视频生成 API">
+          <p class="doc-eyebrow">Yingbei Cloud Docs</p>
+          <h1>盈倍云文档中心</h1>
+          <p class="doc-lead">从网页视频创作到 Seedance API 接入，这里提供账户、套餐、密钥、任务参数、结果查询、错误处理与计费的完整说明。</p>
+          <div class="doc-highlights">
+            <a href="#quick-start"><strong>5 分钟快速接入</strong><span>创建密钥并完成首次请求</span></a>
+            <a href="#seedance-video"><strong>4 个 Seedance 模型</strong><span>统一接口创建与查询视频任务</span></a>
+            <a href="#purchase"><strong>余额与额度套餐</strong><span>按需充值，额度清晰可查</span></a>
+          </div>
+        </section>
+
+        <section class="doc-section" id="purchase" data-doc-section data-search="购买指南 充值 套餐 Token 余额 支付宝">
+          <div class="section-kicker">购买指南</div>
+          <h2>充值余额并购买额度套餐</h2>
+          <p>账户余额以人民币计价，充值成功后可用于购买额度套餐。套餐购买完成后，额度（按人民币显示）将即时到账。</p>
+          <ol class="doc-steps">
+            <li><span>1</span><div><strong>充值账户余额</strong><p>登录后进入“余额充值”，选择支付金额并完成付款。</p></div></li>
+            <li><span>2</span><div><strong>选择额度套餐</strong><p>根据预计调用量选择体验、Lite、Pro 或 MAX 套餐。</p></div></li>
+            <li><span>3</span><div><strong>确认余额购买</strong><p>阅读购买规则并勾选协议，点击“立即购买”。</p></div></li>
+            <li><span>4</span><div><strong>查看套餐余量</strong><p>在“余额充值”页查看余额、模型消耗与调用记录。</p></div></li>
+          </ol>
+          <div class="doc-note"><strong>提示</strong><p>体验单每个账号仅限成功购买一次，购买其他套餐不影响体验单资格。企业大额调用可参考账户页的阶梯报价。</p></div>
+        </section>
+
+        <section class="doc-section" id="quick-start" data-doc-section data-search="快速入门 注册 登录 API Key 首次调用">
+          <div class="section-kicker">快速入门</div>
+          <h2>完成你的第一次 Seedance 视频调用</h2>
+          <p>按照下面五个步骤即可开始使用。网页端可直接创建视频任务；程序接入需要先创建 API Key，并选择当前开放的 Seedance 或画质增强版模型。</p>
+
+          <article class="doc-subsection" id="register" data-doc-section>
+            <span class="subsection-number">01</span>
+            <div><h3>注册并登录账户</h3><p>返回盈倍云首页，点击“登录”，在登录窗口中选择“注册账号”。完成邮箱验证后即可进入用户中心。</p><a class="text-link" href="/">前往盈倍云平台 <span>→</span></a></div>
+          </article>
+
+          <article class="doc-subsection" id="api-key" data-doc-section>
+            <span class="subsection-number">02</span>
+            <div><h3>创建 API Key</h3><p>进入“账户中心 → API 密钥”，填写密钥名称，可选模型白名单，然后点击创建。密钥只在创建时完整显示，请妥善保存。</p><div class="doc-warning"><strong>安全提醒</strong>不要在浏览器前端、公开仓库或聊天记录中暴露 API Key。</div></div>
+          </article>
+
+          <article class="doc-subsection" id="environment" data-doc-section>
+            <span class="subsection-number">03</span>
+            <div>
+              <h3>配置环境变量</h3>
+              <p>将地址和密钥写入服务端环境变量，应用代码只读取变量，不要把密钥写入浏览器代码或公开仓库。</p>
+              <div class="code-block">
+                <div class="code-head"><span>Shell / .env</span><button type="button" data-copy-target="envExample">复制</button></div>
+                <pre id="envExample"><code>YINGBEI_SEEDANCE_BASE_URL=https://www.ybyun.com.cn/api/v3
+YINGBEI_API_KEY=YOUR_API_KEY</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc-subsection" id="list-models" data-doc-section>
+            <span class="subsection-number">04</span>
+            <div>
+              <h3>选择可用模型</h3>
+              <p>当前开放 4 个 Seedance 视频模型：2 个带日期型号（<code>doubao-seedance-2-0-260128</code>、<code>doubao-seedance-2-5-260628</code>）和 2 个画质增强版（<code>doubao-seedance-2.0-adv</code>、<code>doubao-seedance-2.5-adv</code>）。旧版 <code>doubao-seedance-2.0</code> 以及 <code>doubao-seedance-2-0-fast-260128</code>、<code>doubao-seedance-2-0-mini-260615</code> 暂时不可用，请勿改写到其他模型 ID。请求时必须使用完整模型 ID。完整能力与计费见 <a href="#seedance-video">Seedance API</a>。</p>
+            </div>
+          </article>
+
+          <article class="doc-subsection" id="first-call" data-doc-section>
+            <span class="subsection-number">05</span>
+            <div>
+              <h3>发送首次请求</h3>
+              <p>向 <code>https://www.ybyun.com.cn/api/v3/contents/generations/tasks</code> 提交视频任务；创建成功后使用返回的任务 ID 查询生成状态和结果。下面以在售带日期型号 <code>doubao-seedance-2-0-260128</code> 为例（<code>doubao-seedance-2-5-260628</code> 写法相同）。视频页默认仍是 <code>doubao-seedance-2.0-adv</code>，也可把 <code>model</code> 换成画质增强版 ID。建议始终携带 <code>X-Request-Id</code>，避免重试时重复建任务。</p>
+              <div class="code-block">
+                <div class="code-head"><span>cURL</span><button type="button" data-copy-target="curlExample">复制</button></div>
+                <pre id="curlExample"><code>curl https://www.ybyun.com.cn/api/v3/contents/generations/tasks \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "X-Request-Id: my-first-task-0001" \
+  -d '{
+    "model": "doubao-seedance-2-0-260128",
+    "content": [{"type": "text", "text": "一只猫在草地上奔跑"}],
+    "resolution": "480p",
+    "ratio": "16:9",
+    "duration": 5,
+    "generate_audio": true
+  }'</code></pre>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="doc-section" id="model-chat" data-doc-section data-search="使用指南 模型对话 联网搜索 图片 附件" hidden>
+          <div class="section-kicker">使用指南</div>
+          <h2>模型对话</h2>
+          <p>登录后打开“模型对话”，选择可用模型并输入问题。平台默认启用实时联网能力；支持上传图片及常见文档附件，具体能力取决于所选模型。</p>
+          <div class="doc-grid two">
+            <div><strong>选择模型</strong><p>模型列表与平台已接入渠道保持同步，可通过搜索快速定位。</p></div>
+            <div><strong>连续对话</strong><p>同一会话保留上下文，可新建、切换、重命名和删除会话。</p></div>
+            <div><strong>附件理解</strong><p>上传图片、TXT、PDF、Word 或 Excel 文件并结合问题分析。</p></div>
+            <div><strong>实时扣费</strong><p>回答完成后同步更新剩余额度，可在“余额充值”页查看详情。</p></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="key-management" data-doc-section data-search="API Key 密钥 管理 删除 权限 白名单 轮换 泄露">
+          <div class="section-kicker">使用指南</div>
+          <h2>API Key 生命周期管理</h2>
+          <p>建议为不同应用、环境和团队成员分别创建密钥。这样可以独立限制模型范围、定位用量，并在单个密钥泄露时快速停用而不影响其他业务。</p>
+          <div class="doc-grid three">
+            <div><strong>按用途拆分</strong><p>生产、测试和个人调试使用不同密钥，名称中标明应用与环境。</p></div>
+            <div><strong>最小权限</strong><p>仅勾选应用实际需要的模型，减少误调用和异常消费风险。</p></div>
+            <div><strong>定期轮换</strong><p>先创建新密钥并更新服务，确认正常后再删除旧密钥，避免业务中断。</p></div>
+          </div>
+          <div class="doc-warning"><strong>发现泄露时</strong>立即在“API 密钥”页面删除对应密钥，创建新密钥，并检查使用记录中是否存在异常模型、时间或 Token 消耗。</div>
+        </section>
+
+        <section class="doc-section" id="usage" data-doc-section data-search="账户 用量 余额 充值 使用记录 渠道状态">
+          <div class="section-kicker">使用指南</div>
+          <h2>余额充值与用量</h2>
+          <p>“余额充值”页上方可查看余额并充值，下方展示近 7 日消费趋势、分模型明细与渠道状态。客户侧金额均以人民币（¥）显示。</p>
+          <div class="doc-note"><strong>计费口径</strong><p>一次调用由输入 Token 与输出 Token 共同构成，输出 Token 已包含模型隐藏思考。工具调用的每一轮模型请求分别计费：工具调用参数计入输出，工具结果回传计入下一轮输入。API 与网页端统一以 New API 已扣额度为最终账单。</p></div>
+        </section>
+
+        <section class="doc-section" id="invoice" data-doc-section data-search="发票 申请 审批 抬头">
+          <div class="section-kicker">使用指南</div>
+          <h2>申请发票</h2>
+          <p>在账户中心维护个人或企业发票抬头，选择已支付订单提交申请。申请进入后台审批，通过后由管理员开具并更新发票状态。</p>
+        </section>
+
+        <section class="doc-section" id="api-reference" data-doc-section data-search="API 文档 接口 Base URL OpenAI 鉴权 认证 参数 流式 SSE 图片 视觉 多模态 响应 错误码 状态码 限流 重试 Python Node.js SDK" hidden>
+          <div class="section-kicker">API 文档</div>
+          <h2>接口概览</h2>
+          <p>所有接口均使用 JSON。当前公开 Base URL 如下：</p>
+          <div class="endpoint"><span>Base URL</span><code id="baseUrl">http://YOUR_SERVER_IP:3001/v1</code><button type="button" data-copy-target="baseUrl">复制</button></div>
+
+          <article class="api-entry" id="authentication" data-doc-section>
+            <div><span class="method neutral">AUTH</span><code>Authorization: Bearer &lt;API_KEY&gt;</code></div>
+            <p>将 API Key 放入每次请求的 Authorization Header。不要将 Key 放在查询参数中。</p>
+          </article>
+          <article class="api-entry" id="models-api" data-doc-section>
+            <div><span class="method get">GET</span><code>/models</code></div>
+            <p>获取当前 API Key 可调用的模型列表。建议应用启动时读取并缓存，避免硬编码过期模型名称。</p>
+          </article>
+          <article class="api-entry" id="chat-api" data-doc-section>
+            <div><span class="method post">POST</span><code>/chat/completions</code></div>
+            <p>创建模型对话。支持 <code>model</code>、<code>messages</code>、<code>stream</code>、<code>temperature</code>、<code>max_tokens</code> 等 OpenAI 兼容参数。</p>
+          </article>
+          <article class="api-entry" id="anthropic-api" data-doc-section>
+            <div><span class="method anthropic">POST</span><code>/messages</code></div>
+            <p>使用 Anthropic Messages 协议创建对话。同一枚平台 API Key 可通过 <code>x-api-key</code> 或 <code>Authorization: Bearer</code> 鉴权，支持非流式与 Anthropic SSE 流式响应。</p>
+            <div class="protocol-endpoints">
+              <div><span>OpenAI Base URL</span><code>http://YOUR_SERVER_IP:3001/v1</code></div>
+              <div><span>Anthropic Base URL</span><code>http://YOUR_SERVER_IP:3001</code></div>
+            </div>
+            <div class="code-block">
+              <div class="code-head"><span>cURL · Anthropic Messages</span><button type="button" data-copy-target="anthropicExample">复制</button></div>
+              <pre id="anthropicExample"><code>curl http://YOUR_SERVER_IP:3001/v1/messages \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "YOUR_MODEL_ID",
+    "max_tokens": 1024,
+    "messages": [
+      {"role": "user", "content": "你好，请介绍一下盈倍云"}
+    ]
+  }'</code></pre>
+            </div>
+            <div class="doc-note"><strong>双协议说明</strong><p>Key 本身没有“OpenAI Key”和“Anthropic Key”之分。协议由请求路径、Header 和请求体决定；模型 ID 仍应以该 Key 调用 <code>GET /v1/models</code> 的返回值为准。</p></div>
+          </article>
+
+          <article class="doc-subsection compact" id="request-parameters" data-doc-section>
+            <div class="subsection-wide">
+              <h3>请求参数</h3>
+              <p>以下是 <code>POST /chat/completions</code> 的常用参数。未传递的生成参数由模型采用默认值；不同模型对高级参数的支持可能不同。</p>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead><tr><th>参数</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>model</code></td><td>string</td><td><span class="required">是</span></td><td>模型 ID，必须与 <code>GET /models</code> 返回值完全一致。</td></tr>
+                    <tr><td><code>messages</code></td><td>array</td><td><span class="required">是</span></td><td>对话消息数组，按发生顺序排列。</td></tr>
+                    <tr><td><code>stream</code></td><td>boolean</td><td>否</td><td>是否使用 SSE 流式返回，默认 <code>false</code>。</td></tr>
+                    <tr><td><code>temperature</code></td><td>number</td><td>否</td><td>采样随机性，常见范围 0 至 2；事实和代码任务建议使用较低值。</td></tr>
+                    <tr><td><code>top_p</code></td><td>number</td><td>否</td><td>核采样参数，常见范围 0 至 1。通常只调整它或 <code>temperature</code> 之一。</td></tr>
+                    <tr><td><code>max_tokens</code></td><td>integer</td><td>否</td><td>限制最大输出长度，实际可用值受模型上下文窗口约束。</td></tr>
+                    <tr><td><code>presence_penalty</code></td><td>number</td><td>否</td><td>鼓励模型谈及新内容，通常范围 -2 至 2。</td></tr>
+                    <tr><td><code>frequency_penalty</code></td><td>number</td><td>否</td><td>降低重复内容，通常范围 -2 至 2。</td></tr>
+                    <tr><td><code>response_format</code></td><td>object</td><td>否</td><td>请求文本或 JSON 输出；仅在所选模型支持时生效。</td></tr>
+                    <tr><td><code>tools</code></td><td>array</td><td>否</td><td>函数工具定义；需由客户端执行工具并回传 <code>tool</code> 消息。</td></tr>
+                    <tr><td><code>reasoning_effort</code></td><td>string</td><td>否</td><td>推理强度，如 <code>low</code>、<code>medium</code>、<code>high</code>，仅推理模型支持。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>messages 消息格式</h3>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead><tr><th>role</th><th>用途</th><th>content</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>system</code></td><td>设置助手身份、风格和任务边界。</td><td>字符串</td></tr>
+                    <tr><td><code>user</code></td><td>用户输入，可包含文本与图片。</td><td>字符串或内容数组</td></tr>
+                    <tr><td><code>assistant</code></td><td>历史模型回复，用于延续上下文。</td><td>字符串或工具调用</td></tr>
+                    <tr><td><code>tool</code></td><td>回传工具执行结果。</td><td>字符串，并提供 <code>tool_call_id</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="doc-note"><strong>兼容性说明</strong><p>标准参数会转发给所选模型，但模型厂商对参数范围、工具调用、JSON 输出和推理字段的实现并不完全一致。收到参数错误时，请先移除高级参数并用最小请求验证。</p></div>
+            </div>
+          </article>
+
+          <article class="doc-subsection compact" id="streaming" data-doc-section>
+            <div class="subsection-wide">
+              <h3>流式输出</h3>
+              <p>将 <code>stream</code> 设为 <code>true</code> 后，服务通过 SSE 持续返回增量内容。流式方式能更快展示首段回答，也更适合长文本生成。</p>
+              <div class="code-block">
+                <div class="code-head"><span>Python · Streaming</span><button type="button" data-copy-target="streamExample">复制</button></div>
+                <pre id="streamExample"><code>from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://YOUR_SERVER_IP:3001/v1",
+    api_key="YOUR_API_KEY",
+)
+
+stream = client.chat.completions.create(
+    model="YOUR_MODEL_ID",
+    messages=[{"role": "user", "content": "用三点介绍模型聚合平台"}],
+    stream=True,
+)
+
+for chunk in stream:
+    delta = chunk.choices[0].delta.content
+    if delta:
+        print(delta, end="", flush=True)</code></pre>
+              </div>
+              <div class="doc-note"><strong>客户端处理</strong><p>不要假设每个数据块都包含文本；应判空后再拼接。连接结束后保存完整回复，并将其作为下一轮的 <code>assistant</code> 消息加入上下文。</p></div>
+            </div>
+          </article>
+
+          <article class="doc-subsection compact" id="vision" data-doc-section>
+            <div class="subsection-wide">
+              <h3>图片理解</h3>
+              <p>对支持视觉能力的模型，可在用户消息中同时发送文字和图片 URL。图片应可被公网访问；能力与文件限制以所选模型为准。</p>
+              <div class="code-block">
+                <div class="code-head"><span>cURL · Vision</span><button type="button" data-copy-target="visionExample">复制</button></div>
+                <pre id="visionExample"><code>curl http://YOUR_SERVER_IP:3001/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "YOUR_VISION_MODEL_ID",
+    "messages": [{
+      "role": "user",
+      "content": [
+        {"type": "text", "text": "请概括这张图片的内容"},
+        {"type": "image_url", "image_url": {"url": "https://example.com/image.jpg"}}
+      ]
+    }]
+  }'</code></pre>
+              </div>
+              <div class="doc-warning"><strong>注意</strong>普通文本模型无法处理图片。请先在模型广场确认模型能力，并避免把需要鉴权的临时内网地址作为 <code>image_url</code>。</div>
+            </div>
+          </article>
+
+          <article class="doc-subsection compact" id="response-format" data-doc-section>
+            <div class="subsection-wide">
+              <h3>非流式响应结构</h3>
+              <p>成功响应通常包含请求 ID、模型、候选结果与 Token 用量。不同模型可能增加扩展字段，业务代码应忽略不认识的字段。</p>
+              <div class="code-block">
+                <div class="code-head"><span>JSON</span><button type="button" data-copy-target="responseExample">复制</button></div>
+                <pre id="responseExample"><code>{
+  "id": "chatcmpl_xxx",
+  "object": "chat.completion",
+  "model": "YOUR_MODEL_ID",
+  "choices": [{
+    "index": 0,
+    "message": {"role": "assistant", "content": "..."},
+    "finish_reason": "stop"
+  }],
+  "usage": {
+    "prompt_tokens": 18,
+    "completion_tokens": 86,
+    "total_tokens": 104
+  }
+}</code></pre>
+              </div>
+              <div class="doc-grid three response-notes">
+                <div><strong><code>finish_reason: stop</code></strong><p>模型正常完成回答。</p></div>
+                <div><strong><code>finish_reason: length</code></strong><p>达到输出或上下文限制，可缩短输入或提高限制。</p></div>
+                <div><strong><code>usage</code></strong><p>用于观察输入、输出及合计 Token；completion_tokens 已包含隐藏思考，账单以 New API 额度记录为准。</p></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc-subsection compact" id="errors" data-doc-section>
+            <div class="subsection-wide">
+              <h3>HTTP 状态码与排查</h3>
+              <div class="doc-table-wrap">
+                <table class="doc-table error-table">
+                  <thead><tr><th>状态码</th><th>含义</th><th>处理建议</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="status-code client">400</span></td><td>请求参数错误</td><td>检查 JSON、模型 ID、messages 格式及模型是否支持所传高级参数。</td></tr>
+                    <tr><td><span class="status-code auth">401</span></td><td>认证失败</td><td>检查 Bearer 格式、密钥是否完整、是否已被删除。</td></tr>
+                    <tr><td><span class="status-code auth">403</span></td><td>无模型权限</td><td>检查密钥模型白名单、套餐权益或内容安全限制。</td></tr>
+                    <tr><td><span class="status-code client">404</span></td><td>接口或模型不存在</td><td>Base URL 应以 <code>/v1</code> 结尾；模型名以 <code>GET /models</code> 为准。</td></tr>
+                    <tr><td><span class="status-code limit">429</span></td><td>请求过快或额度不足</td><td>降低并发并指数退避；同时检查剩余额度。</td></tr>
+                    <tr><td><span class="status-code server">500</span></td><td>服务内部错误</td><td>记录时间、模型与错误信息，短暂退避后重试。</td></tr>
+                    <tr><td><span class="status-code server">502 / 503</span></td><td>服务暂时不可用</td><td>查看渠道状态，采用有限次数重试或切换可用模型。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="doc-note"><strong>提交工单信息</strong><p>请提供发生时间、接口路径、模型 ID、HTTP 状态码和错误正文。API Key 只提供前后少量字符用于定位，切勿发送完整密钥。</p></div>
+            </div>
+          </article>
+
+          <article class="doc-subsection compact" id="sdk-examples" data-doc-section>
+            <div class="subsection-wide">
+              <h3>Python SDK 示例</h3>
+          <div class="code-block">
+            <div class="code-head"><span>Python</span><button type="button" data-copy-target="pythonExample">复制</button></div>
+            <pre id="pythonExample"><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
+)
+
+response = client.chat.completions.create(
+    model="YOUR_MODEL_ID",
+    messages=[{"role": "user", "content": "你好"}],
+)
+
+print(response.choices[0].message.content)</code></pre>
+          </div>
+
+              <h3>Node.js SDK 示例</h3>
+              <div class="code-block">
+                <div class="code-head"><span>Node.js</span><button type="button" data-copy-target="nodeExample">复制</button></div>
+                <pre id="nodeExample"><code>import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: process.env.OPENAI_BASE_URL,
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
+const response = await client.chat.completions.create({
+  model: "YOUR_MODEL_ID",
+  messages: [{ role: "user", content: "你好" }],
+});
+
+console.log(response.choices[0].message.content);</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc-subsection compact" id="production" data-doc-section>
+            <div class="subsection-wide">
+              <h3>生产环境接入建议</h3>
+              <div class="check-grid">
+                <div><span>01</span><strong>设置超时</strong><p>按业务场景设置连接和总请求超时；长回答优先使用流式接口。</p></div>
+                <div><span>02</span><strong>有限重试</strong><p>仅对 429、500、502、503 等暂时性错误重试，并使用指数退避和随机抖动。</p></div>
+                <div><span>03</span><strong>控制并发</strong><p>在应用侧设置并发上限与队列，避免突发请求耗尽额度或触发限流。</p></div>
+                <div><span>04</span><strong>记录可观测信息</strong><p>记录耗时、状态码、模型和 Token 用量，但不要记录完整密钥及敏感原文。</p></div>
+                <div><span>05</span><strong>限制上下文</strong><p>定期压缩历史消息，避免上下文持续增长导致延迟和费用上升。</p></div>
+                <div><span>06</span><strong>准备降级</strong><p>关键业务预设可替代模型，并在渠道不可用时返回清晰的用户提示。</p></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="doc-section" id="seedance-video" data-doc-section data-search="Seedance 视频生成 豆包 doubao 文生视频 图生视频 任务 asset 素材库 计费 人民币">
+          <div class="section-kicker">视频生成</div>
+          <h2>Seedance 视频生成</h2>
+          <p>盈倍云提供 <code>/api/v3</code> 兼容的 Seedance 异步视频生成接口：先创建任务，再轮询查询结果。支持文生视频、图生视频、参考视频/音频与素材库 <code>asset://</code> 素材。控制台侧边栏「视频生成」也可可视化提交任务（底层使用同一套接口与计费）。</p>
+          <div class="doc-table-wrap"><table class="doc-table">
+            <thead><tr><th>方法</th><th>地址</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td><span class="method post">POST</span></td><td><code>https://www.ybyun.com.cn/api/v3/contents/generations/tasks</code></td><td>创建视频生成任务</td></tr>
+              <tr><td><span class="method get">GET</span></td><td><code>https://www.ybyun.com.cn/api/v3/contents/generations/tasks</code></td><td>列出当前账号的视频任务（支持 page_num、page_size、filter.model、filter.status、filter.task_ids）</td></tr>
+              <tr><td><span class="method get">GET</span></td><td><code>https://www.ybyun.com.cn/api/v3/contents/generations/tasks/{id}</code></td><td>查询任务状态与结果</td></tr>
+              <tr><td><span class="method delete">DELETE</span></td><td><code>https://www.ybyun.com.cn/api/v3/contents/generations/tasks/{id}</code></td><td>取消或删除带日期模型的任务：queued 可取消并退回冻结；succeeded / failed / expired / cancelled 删除记录后不可再查。运行中不可删。画质增强版任务仍返回 405</td></tr>
+            </tbody></table></div>
+
+          <article class="doc-subsection compact" id="seedance-auth" data-doc-section>
+            <h3>鉴权与模型</h3>
+            <p>Header 添加 <code>Authorization: Bearer YOUR_API_KEY</code>，使用盈倍云控制台创建的 API Key。如需引用素材库 <code>asset://</code> 素材（你自己创建的图片、视频、音频素材，只能引用本账号的素材），见下方<a href="#seedance-assets">素材库（自建素材）</a>，请通过 API 管理素材。</p>
+            <p>当前可用模型（共 4 个；旧版 <code>doubao-seedance-2.0</code> 以及 Fast / Mini 型号暂时不可用，请勿把不可用请求改写到下方其他模型 ID）：</p>
+            <div class="doc-table-wrap"><table class="doc-table">
+              <thead><tr><th>模型 ID</th><th>名称</th><th>时长</th><th>分辨率</th></tr></thead>
+              <tbody>
+                <tr><td><code>doubao-seedance-2-0-260128</code></td><td>Seedance 2.0</td><td>4–15 秒或 -1，默认 5</td><td>480p / 720p / 1080p（4k 暂不开放）</td></tr>
+                <tr><td><code>doubao-seedance-2-5-260628</code></td><td>Seedance 2.5</td><td>4–30 秒或 -1，默认 5；编辑必须 -1</td><td>480p / 720p / 1080p（不含 4k）</td></tr>
+                <tr><td><code>doubao-seedance-2.0-adv</code></td><td>Seedance 2.0 画质增强版</td><td>4–15 秒，默认 5</td><td>480p / 720p / 1080p</td></tr>
+                <tr><td><code>doubao-seedance-2.5-adv</code></td><td>Seedance 2.5 画质增强版</td><td>4–30 秒，默认 5</td><td>480p / 720p / 1080p</td></tr>
+              </tbody></table></div>
+            <p>视频页默认仍选择 <code>doubao-seedance-2.0-adv</code>。Seedance 2.0 / 2.5 支持 <code>duration=-1</code>（由模型在合法范围内选择整秒时长；2.5 编辑必须为 -1，且源视频 4–30 秒）。Seedance 2.0 / 2.5 可引用<strong>同一模型</strong>素材库中的 <code>asset://</code>，以及公网 <code>https://</code> 或图片 data-URI；不能混用画质增强版素材。画质增强版继续使用原素材库，且仍不支持 <code>duration=-1</code>。</p>
+          </article>
+
+          <article class="doc-subsection compact" id="seedance-params" data-doc-section>
+            <h3>请求参数</h3>
+            <div class="doc-table-wrap"><table class="doc-table">
+              <thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td><code>model</code></td><td>string</td><td>必填，见上方模型 ID。</td></tr>
+                <tr><td><code>content</code></td><td>array</td><td>必填。画质增强版最多 12 项，且<b>必须恰好 1 条</b> <code>text</code>（≤5000 字）。Seedance 2.0 最多 16 项（图 0–9、视频 0–3、音频 0–3，单段与合计 2–15 秒）；Seedance 2.5 最多 51 项（图 0–30、视频 0–10、音频 0–10，单段与合计 2–30 秒）。带日期的模型在已有参考素材时可省略 text；2.5 还支持仅音频（可无 text）。Seedance 2.0 不允许仅音频。2.5 从 Draft 生成成片时 content 只能有一个 <code>draft_task</code>。</td></tr>
+                <tr><td><code>resolution</code></td><td>string</td><td>按模型支持的分辨率传入，默认 <code>720p</code>。<code>480p</code> / <code>720p</code> 各模型均支持；<code>1080p</code> 适用于 Seedance 2.0、Seedance 2.5 与两个画质增强版。当前暂不支持 <code>4k</code>（含 Seedance 2.0），传入将返回 400 且不扣费；恢复后将另行说明。实际像素由模型决定：标称 720p 时，画质增强版宽可能略小（实测 2.0-adv ≈1256×720、2.5-adv ≈1278×720），平台无法改像素。</td></tr>
+                <tr><td><code>ratio</code></td><td>string</td><td><code>16:9</code> / <code>9:16</code> / <code>1:1</code> / <code>4:3</code> / <code>3:4</code> / <code>21:9</code> / <code>adaptive</code>。画质增强版：纯文生默认 <code>16:9</code>，带参考素材时不要传 ratio（平台会剥离）。上述模型不传时默认 <code>adaptive</code>并会转发给模型；2.5 的首帧/首尾帧、编辑、延展必须为 <code>adaptive</code>。</td></tr>
+                <tr><td><code>duration</code></td><td>integer</td><td>视频秒数。画质增强版必须是范围内的整数，不支持 <code>-1</code>。Seedance 2.0 / 2.5 可传 <code>-1</code>：模型在合法范围内选择整秒时长（2.5 编辑必须为 <code>-1</code>，源视频须 4–30 秒，成品时长跟随源视频，可能略短）。Seedance 2.0 4–15 秒，Seedance 2.5 4–30 秒，默认 5。传 <code>-1</code> 时先按该模型最大时长冻结，完成后再按实际 token 结算。</td></tr>
+                <tr><td><code>generate_audio</code></td><td>boolean</td><td>是否生成声音，<b>默认 <code>true</code>（默认生成音频）</b>；不需要声音请显式传 <code>false</code>。</td></tr>
+                <tr><td><code>seed</code></td><td>integer</td><td>可选，随机种子，-1 到 4294967295 的整数。</td></tr>
+                <tr><td><code>watermark</code></td><td>boolean</td><td>可选，是否加水印，原样传给模型；不传按模型默认。</td></tr>
+                <tr><td><code>camera_fixed</code></td><td>boolean</td><td>仅画质增强版可选。Seedance 2.0 / 2.5 不支持该字段（属于 1.0 能力），传入会返回 400。</td></tr>
+                <tr><td><code>return_last_frame</code></td><td>boolean</td><td>可选，为 <code>true</code> 时成功结果中额外返回 <code>content.last_frame_url</code>（尾帧图地址，无水印 JPEG）。</td></tr>
+                <tr><td><code>callback_url</code></td><td>string</td><td>仅适用于 Seedance 2.0 / 2.5。公网 <code>https</code> 回调地址，平台会转发给模型通道。任务状态变化时向该地址 POST 与「查询任务」相同结构的正文；<code>succeeded</code> / <code>failed</code> 若 5 秒内未确认成功，会再重试 3 次。<code>expired</code> 表示超过 <code>execution_expires_after</code>。</td></tr>
+                <tr><td><code>execution_expires_after</code></td><td>integer</td><td>仅适用于 Seedance 2.0 / 2.5。自创建起的超时秒数，范围 3600–259200，不传则通道默认为 172800（48 小时）。超时未完成的任务标记为 <code>expired</code> 并退回冻结。</td></tr>
+                <tr><td><code>priority</code></td><td>integer</td><td>仅适用于 Seedance 2.0 / 2.5，0–9，默认 0。仅影响同一通道内排队顺序，不中断运行中的任务。</td></tr>
+                <tr><td><code>safety_identifier</code></td><td>string</td><td>仅适用于 Seedance 2.0 / 2.5。稳定的终端用户标识，最多 64 个英文字符，建议先哈希。</td></tr>
+                <tr><td><code>tools</code></td><td>array</td><td>仅适用于 Seedance 2.0 / 2.5。目前仅支持 <code>[{"type":"web_search"}]</code>。实际检索次数见查询结果中的 <code>usage.tool_usage.web_search</code>（0 表示未检索）。</td></tr>
+                <tr><td><code>draft</code></td><td>boolean</td><td>仅 Seedance 2.5。为 <code>true</code> 时生成 480p Draft 预览（其他分辨率会 400）。Draft 任务 ID：2026-10-28 10:00（UTC+8）及之后创建的有效 14 天，更早的 7 天。</td></tr>
+                <tr><td><code>omni_reference_task_type</code></td><td>string</td><td>仅 Seedance 2.5：<code>auto</code>（默认）/ <code>reference</code> / <code>edit</code> / <code>extend</code>。编辑须至少一个 4–30 秒参考视频、ratio=adaptive、duration=-1；延展须至少一个参考视频且 ratio=adaptive。显式指定可在创建时校验，不匹配可能异步失败。</td></tr>
+                <tr><td><code>output_format</code></td><td>string</td><td>仅 Seedance 2.5：<code>mp4</code> 或 <code>mov</code>。</td></tr>
+                <tr><td><code>X-Request-Id</code>（Header）或 <code>request_id</code></td><td>string</td><td>幂等键。重试时传同一个值，不会重复创建任务和重复扣费，强烈建议传。</td></tr>
+              </tbody></table></div>
+            <p>不在上表中的字段会被忽略（例如 1.0 专用的 <code>frames</code>、<code>service_tier=flex</code>），不会传给模型。布尔参数必须是 JSON 布尔值。提示词语言：Seedance 2.0 支持中、英、西、印尼、葡、日；Seedance 2.5 另支持马来语、泰语、阿拉伯语、越南语、韩语。建议中文不超过约 500 字、英文不超过约 1000 词。</p>
+          </article>
+          <article class="doc-subsection compact" id="seedance-content" data-doc-section>
+            <h3>content 类型与 role</h3>
+            <div class="doc-table-wrap"><table class="doc-table">
+              <thead><tr><th>type</th><th>写法</th><th>可选 role</th><th>URL 规则</th></tr></thead>
+              <tbody>
+                <tr><td><code>text</code></td><td><code>{"type":"text","text":"…"}</code></td><td>—</td><td>画质增强版必须恰好 1 条，≤5000 字。带日期的模型最多 1 条，在已有参考素材时可省略；2.5 仅音频也可省略</td></tr>
+                <tr><td><code>image_url</code></td><td><code>{"type":"image_url","image_url":{"url":"…"},"role":"…"}</code></td><td><code>first_frame</code> / <code>last_frame</code> / <code>reference_image</code></td><td><code>https://</code>、<code>asset://素材ID</code>，或 png / jpeg / webp 的 data-URI。Seedance 2.0 最多 9 张，2.5 最多 30 张；另支持 heic / heif</td></tr>
+                <tr><td><code>video_url</code></td><td><code>{"type":"video_url","video_url":{"url":"…"},"role":"reference_video"}</code></td><td><code>reference_video</code></td><td><code>https://</code> 或 <code>asset://素材ID</code>。Seedance 2.0：每段 2–15 秒，最多 3 个、合计 ≤15 秒；Seedance 2.5：非编辑 2–30 秒，编辑 4–30 秒，最多 10 个、合计 ≤30 秒。格式 mp4 / mov</td></tr>
+                <tr><td><code>audio_url</code></td><td><code>{"type":"audio_url","audio_url":{"url":"…"},"role":"reference_audio"}</code></td><td><code>reference_audio</code></td><td><code>https://</code>、<code>asset://素材ID</code> 或 wav/mp3 data-URI。Seedance 2.0：每段 2–15 秒，最多 3 段、合计 ≤15 秒，且不能单独使用；Seedance 2.5：每段 2–30 秒，最多 10 段、合计 ≤30 秒，可单独使用</td></tr>
+                <tr><td><code>draft_task</code></td><td><code>{"type":"draft_task","draft_task":{"id":"media_…"}}</code></td><td>—</td><td>仅 Seedance 2.5。传入本账号已成功的 Draft 任务 ID（平台会自动映射）。成片请求不要再传提示词、参考素材、duration、ratio、seed、generate_audio、omni_reference_task_type、watermark 或 tools；resolution 省略或 1080p。Draft 与成片分别计费</td></tr>
+              </tbody></table></div>
+            <p>不支持 <code>http://</code>、本地路径或内网地址。仅一张图作为首帧时，<code>role</code> 可省略；两张图作为首尾帧时必须分别指定 <code>first_frame</code> 与 <code>last_frame</code>；全模态参考图必须指定 <code>reference_image</code>。填写 <code>role</code> 时必须与类型匹配。<code>asset://</code> 只能引用本账号、对应通道下状态为 <code>Active</code> 的素材：画质增强版用画质增强版素材库；带日期的模型必须使用<strong>同一模型</strong>素材库中的 ID，两组不可互换。见<a href="#seedance-assets">素材库</a>。</p>
+            <p>带日期的 Seedance 2.0 / 2.5：图生视频的首帧或首尾帧（<code>first_frame</code> / <code>last_frame</code>）与全模态参考（<code>reference_image</code> / <code>reference_video</code> / <code>reference_audio</code>）在模型说明中是互斥场景，请不要混用；若需要画面严格对齐指定首尾帧，请用 <code>first_frame</code> / <code>last_frame</code>。混用时接口会返回 400，不会创建任务或扣费。Seedance 2.5 在指定 <code>ratio</code> 与参考图宽高比不一致时，模型可能居中裁剪。参考音频支持 wav / mp3（或相应 data-URI）；平台对音频 data-URI 有约 15MB 的大小限制。生成音频为立体声，与参考音频的声道数无关。</p>
+            <p id="seedance-prompt-refs"><strong>提示词中引用素材。</strong>要把某句或某个镜头与具体素材对应起来，请在提示词正文里使用编号引用，并写明这份素材干什么用。编号按 <code>content</code> 中同类素材出现的顺序从 1 起计（与 <code>role</code> 无关）：图片用 <code>@图片1</code>、<code>@图片2</code>，视频用 <code>@视频1</code>，音频用 <code>@音频1</code>。也可写成 <code>@图片 1</code>、<code>图片1</code>，或 <code>@image1</code> / <code>@video1</code> / <code>@audio1</code>。例如：<code>@图片1 中的女孩作为主角，场景参考 @图片2，运镜参考 @视频1，配乐参考 @音频1</code>。可将主体简称写在编号前，如 <code>常闭@图片1</code>；先定义后再用同一简称指代。请不要用 <code>asset://</code> 素材 ID 代替编号，模型无法把素材 ID 和参考内容直接对应。控制台「视频生成」可从已添加的素材插入引用，提交时会转成上述语法；增删素材后，插入的引用会按新的顺序重新编号。</p>
+            <p>控制台「视频生成」页已按上述 API 规格提供对应能力：可按模型上限添加多张参考图（含首帧与尾帧）、多个参考视频与参考音频，并支持 <code>seed</code>、Draft 预览与从 Draft 生成成片、编辑/延展引导，以及可选联网搜索（仅 Seedance 2.0 / 2.5）。控制台「视频生成」可将本地图片、视频、音频上传为约 48 小时有效的临时公网 <code>https://</code> 链接后再提交；若图片上传失败且不超过 10MB，仍可按 data-URI 提交。API 本身的参考视频只接受公网 <code>https://</code> 或 <code>asset://</code>，不支持视频 data-URI。本地音频也可使用 wav/mp3 data-URI。<code>callback_url</code>、<code>execution_expires_after</code>、<code>priority</code> 与 <code>safety_identifier</code> 仅适用于 API 调用，网页表单不提供。当前暂不支持 <code>4k</code>。</p>
+            <div class="doc-warning"><strong>真人照片规则因模型而异</strong><code>doubao-seedance-2-0-260128</code> 和 <code>doubao-seedance-2-5-260628</code> 已支持将普通真人照片的公网 <code>https://</code> URL 直接写入 <code>image_url</code>（如 <code>first_frame</code> / <code>last_frame</code> / <code>reference_image</code>），无需先走素材库或真人核验。画质增强版（<code>doubao-seedance-2.0-adv</code> / <code>doubao-seedance-2.5-adv</code>）仍须先完成<a href="#seedance-assets-liveness">真人核验</a>，将照片放入 <code>LivenessFace</code> 组后再用 <code>asset://</code> 引用；在这两款上直传真人图、或把真人图放进 <code>AIGC</code> 组再引用，会被拒绝（400，<b>不扣费</b>）。虚拟形象 / 卡通可继续放 <code>AIGC</code> 组。素材库功能仍然保留。</div>
+          </article>
+
+          <article class="doc-subsection compact" id="seedance-response" data-doc-section>
+            <h3>返回结果</h3>
+            <p>创建成功返回任务对象：至少包含 <code>id</code>（<code>media_</code> 开头）、初始 <code>status</code>（多为 <code>queued</code> / <code>running</code>）以及可选 <code>billing</code>（冻结金额）。<strong>HTTP 200 只表示任务已受理，不代表生成完成</strong>；请轮询查询接口直到终态。查询结果中 <code>status</code> 为 <code>succeeded</code> 时，<code>content.video_url</code> 为视频地址（请求了 <code>return_last_frame</code> 时另有 <code>content.last_frame_url</code>），<code>usage.total_tokens</code> 为实际消耗 token；<code>failed</code> / <code>expired</code> 时返回 <code>error.message</code>（中文原因）。</p>
+            <p>若创建失败且未返回任务 ID（例如参数不被支持），平台会返回明确的 <code>400 InvalidParameter</code>（不再用含糊的 502），并自动退回冻结。画质增强版带参考素材时不要依赖 <code>ratio</code>（即使传入也会被剥离）。上述模型会转发你传入的 ratio。</p>
+            <div class="doc-table-wrap"><table class="doc-table">
+              <thead><tr><th>status</th><th>含义</th></tr></thead>
+              <tbody>
+                <tr><td><code>queued</code></td><td>已提交，排队中</td></tr>
+                <tr><td><code>running</code></td><td>生成中</td></tr>
+                <tr><td><code>succeeded</code></td><td>成功，可取 <code>content.video_url</code></td></tr>
+                <tr><td><code>failed</code></td><td>失败，冻结金额全额退回</td></tr>
+                <tr><td><code>expired</code></td><td>任务超时过期</td></tr>
+                <tr><td><code>cancelled</code></td><td>已取消</td></tr>
+              </tbody></table></div>
+            <p>支持 <code>POST</code> 创建、<code>GET /tasks</code> 列表、<code>GET /tasks/{id}</code> 查询。上述模型任务支持 <code>DELETE /tasks/{id}</code>：排队中取消并退冻结；已结束的任务删除后不能再查询。运行中不可删。画质增强版删除仍返回 405。</p>
+            <div class="doc-warning"><strong>有效期与编码</strong>任务 ID 自创建起有效 <b>7 天</b>（2.5 Draft：2026-10-28 10:00 UTC+8 及之后为 14 天，更早为 7 天）。结果视频 / 尾帧 URL 有效期 <b>24 小时</b>，请及时转存；2.5 成片最多下载 100 次。2.5 的 1080p 为 10-bit H.265/HEVC，色彩更丰富，部分播放器可能不兼容，可改用 VLC、MPV 或 QuickTime。视频链接仅支持 GET 下载（HEAD 可能 403）。</div>
+            <pre><code>{
+  "id": "media_xxxxxxxx",
+  "model": "doubao-seedance-2.0-adv",
+  "status": "succeeded",
+  "content": { "video_url": "https://...（24 小时有效）" },
+  "usage": { "completion_tokens": 40594, "total_tokens": 40594 },
+  "billing": {
+    "currency": "CNY",
+    "status": "settled",
+    "cost_cny": 1.8673,
+    "frozen_cny": 0,
+    "price_cny_per_million_tokens": 46
+  }
+}</code></pre>
+          </article>
+
+          <article class="doc-subsection compact" id="seedance-billing" data-doc-section>
+            <h3>计费（人民币）</h3>
+            <p>按实际输出 token 结算：费用 = 实际 token ÷ 1,000,000 × 单价。创建任务时先按预估冻结金额，成功完成后多退少补并记为「已结算」；任务失败（含内容安全 / 版权审核拒绝、参数错误、创建未返回任务 ID）不扣费，预冻结金额会全额退回可用余额（账单状态为「失败已退冻结」，实扣 ¥0）。平台不能保证任意提示词一定生成成功——例如「烟花」等题材可能未通过版权/合规审核，失败会退回冻结，请调整文案或素材后重试。</p>
+            <div class="doc-table-wrap"><table class="doc-table">
+              <thead><tr><th>模型</th><th>无视频输入 480p/720p</th><th>无视频输入 1080p</th><th>无视频输入 4k</th><th>含视频输入 480p/720p</th><th>含视频输入 1080p</th><th>含视频输入 4k</th></tr></thead>
+              <tbody>
+                <tr><td><code>doubao-seedance-2-0-260128</code></td><td>¥46</td><td>¥51</td><td>¥26</td><td>¥28</td><td>¥31</td><td>¥16</td></tr>
+                <tr><td><code>doubao-seedance-2-5-260628</code></td><td>¥70</td><td>¥77</td><td>不支持</td><td>¥42</td><td>¥46</td><td>不支持</td></tr>
+                <tr><td><code>doubao-seedance-2.0-adv</code></td><td>¥46</td><td>¥51</td><td>不支持</td><td>¥28</td><td>¥31</td><td>不支持</td></tr>
+                <tr><td><code>doubao-seedance-2.5-adv</code></td><td>¥70</td><td>¥77</td><td>不支持</td><td>¥42</td><td>¥46</td><td>不支持</td></tr>
+              </tbody></table></div>
+            <p>单位均为「元 / 百万 token」。下表保留 4k 单价仅供日后开放时对照，当前所有模型（含 Seedance 2.0）均暂不支持 4k，请勿按 4k 创建任务。上述模型的 <code>duration=-1</code>、Draft 与成片都会先按保守上限冻结（2.0 系列按最长 15 秒，2.5 按最长 30 秒；若成片能读到 Draft 的实际时长则按该时长），成功后再按返回的 <code>usage.total_tokens</code> 结算。Seedance 2.0 若实际用量低于最低计费 token，通道会在 usage 中返回该最低值，平台按该值结算。</p>
+            <p><code>billing</code> 字段：<code>currency</code>、<code>status</code>、<code>cost_cny</code>（实际扣费）、<code>frozen_cny</code>（当前冻结金额：生成中为预估冻结额，结算后为 0）、<code>price_cny_per_million_tokens</code>（单价）。</p>
+          </article>
+
+          <article class="doc-subsection compact" id="seedance-errors" data-doc-section>
+            <h3>错误格式</h3>
+            <pre><code>{ "error": { "code": "InvalidParameter", "message": "duration 必须是 4-15 的整数秒", "type": "invalid_request_error" } }</code></pre>
+            <p>画质增强版以及未传 <code>-1</code> 且超出范围的请求：2.0 系列超出 15 秒返回 <code>duration 必须是 4-15 的整数秒</code>，2.5 超出 30 秒返回 <code>duration 必须是 4-30 的整数秒</code>。画质增强版传入 <code>duration=-1</code> 仍返回 400；上述模型允许 <code>-1</code>。</p>
+            <p>常见状态码：400 参数错误（code 为 InvalidParameter，不扣费），401 Key 无效或缺失，402 余额不足（InsufficientBalance），403 Key 无权调用该模型或账号已停用，404 任务不存在，405 画质增强版任务不支持 DELETE，409 幂等键已用于不同请求，502/503 服务暂不可用（可稍后用同一幂等键重试）。模型拒绝的请求（如参考图含真人、参数组合不被支持）也返回 400 和中文原因，不扣费。</p>
+          </article>
+
+          <article class="doc-subsection compact" id="seedance-examples" data-doc-section>
+            <h3>调用示例</h3>
+            <pre><code># 创建任务
+curl https://www.ybyun.com.cn/api/v3/contents/generations/tasks \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "X-Request-Id: my-task-0001" \
+  -d '{
+    "model": "doubao-seedance-2.0-adv",
+    "content": [{ "type": "text", "text": "一只橘猫趴在阳光窗台上，缓缓转头" }],
+    "resolution": "480p",
+    "ratio": "16:9",
+    "duration": 4,
+    "generate_audio": false
+  }'
+
+# 查询任务
+curl https://www.ybyun.com.cn/api/v3/contents/generations/tasks/media_xxxxxxxx \
+  -H "Authorization: Bearer YOUR_API_KEY"</code></pre>
+            <pre><code>import os, time, uuid, requests
+
+BASE = "https://www.ybyun.com.cn/api/v3/contents/generations/tasks"
+H = {"Authorization": f"Bearer {os.environ['YBYUN_API_KEY']}", "Content-Type": "application/json"}
+
+body = {
+    "model": "doubao-seedance-2.5-adv",
+    "content": [{"type": "text", "text": "一只橘猫趴在阳光窗台上，缓缓转头"}],
+    "resolution": "480p", "duration": 4,
+}
+r = requests.post(BASE, json=body, headers={**H, "X-Request-Id": str(uuid.uuid4())})
+r.raise_for_status()
+task_id = r.json()["id"]
+
+while True:
+    t = requests.get(f"{BASE}/{task_id}", headers=H).json()
+    if t["status"] in ("succeeded", "failed", "cancelled", "expired"):
+        break
+    time.sleep(10)
+
+print(t["status"], t.get("content", {}).get("video_url"), t.get("billing"))</code></pre>
+            <p>在售带日期型号示例（普通公网图片可直接作为参考图；请将图片地址换成你有权使用的 <code>https://</code> URL）：</p>
+            <pre><code># Seedance 2.0（260128）首帧 + 有声
+curl https://www.ybyun.com.cn/api/v3/contents/generations/tasks \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "X-Request-Id: dated-20-i2v-0001" \
+  -d '{
+    "model": "doubao-seedance-2-0-260128",
+    "content": [
+      {"type": "text", "text": "镜头缓慢前推，人物自然转头，表情放松"},
+      {"type": "image_url", "image_url": {"url": "https://example.com/portrait.jpg"}, "role": "first_frame"}
+    ],
+    "resolution": "480p",
+    "ratio": "adaptive",
+    "duration": 5,
+    "generate_audio": true,
+    "return_last_frame": true
+  }'
+
+# Seedance 2.5（260628）参考图 + 有声 + 返回末帧
+curl https://www.ybyun.com.cn/api/v3/contents/generations/tasks \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "X-Request-Id: dated-25-ref-0001" \
+  -d '{
+    "model": "doubao-seedance-2-5-260628",
+    "content": [
+      {"type": "text", "text": "人物看向镜头，轻轻微笑，背景保持简洁"},
+      {"type": "image_url", "image_url": {"url": "https://example.com/portrait.jpg"}, "role": "reference_image"}
+    ],
+    "resolution": "480p",
+    "ratio": "adaptive",
+    "duration": 5,
+    "generate_audio": true,
+    "return_last_frame": true
+  }'</code></pre>
+          </article>
+
+          <article class="doc-subsection compact" id="seedance-tests" data-doc-section>
+            <h3>实测结果</h3>
+            <div class="doc-table-wrap"><table class="doc-table">
+              <thead><tr><th>模型</th><th>规格</th><th>实际 token</th><th>扣费</th></tr></thead>
+              <tbody>
+                <tr><td><code>doubao-seedance-2.0-adv</code></td><td>480p · 4 秒 · 文生视频</td><td>40,594</td><td>¥1.8673</td></tr>
+                <tr><td><code>doubao-seedance-2.5-adv</code></td><td>480p · 4 秒 · 文生视频</td><td>38,830</td><td>¥2.7181</td></tr>
+                <tr><td><code>doubao-seedance-2-0-260128</code></td><td>480p · 5 秒 · 首帧图生视频 + 有声 + 末帧</td><td>48,400</td><td>¥2.2264</td></tr>
+                <tr><td><code>doubao-seedance-2-5-260628</code></td><td>480p · 5 秒 · 参考图 + 有声 + 末帧</td><td>48,437</td><td>¥3.3906</td></tr>
+                <tr><td><code>doubao-seedance-2-5-260628</code></td><td>480p · 5 秒 · 首尾帧 · 静音</td><td>49,661</td><td>¥3.4763</td></tr>
+              </tbody></table></div>
+            <p>以上扣费已与账单逐条核对一致：画质增强版为既有 480p·4 秒文生视频实测；带日期型号为 2026-11-20 在本平台账户上的 480p·5 秒短规格实测（公网真人图直传）。未列入的规格（如 720p / 1080p / 4k、<code>duration=-1</code>、Draft/编辑/延展、仅音频、回调）尚未在本账户做付费验收，上线后仍按实际 token × 单价结算。</p>
+            <div class="doc-note"><strong>注意事项</strong><p>时长：Seedance 2.0 / 2.0-adv 为 4–15 秒，Seedance 2.5 / 2.5-adv 为 4–30 秒，默认 5 秒。Seedance 2.0 / 2.5 支持 duration=-1（编辑必须 -1）；画质增强版不支持。默认生成音频（立体声，与参考音频声道数无关）。<code>doubao-seedance-2-0-260128</code> 与 <code>doubao-seedance-2-5-260628</code> 可将普通真人公网 https 图片直接作为参考图，无需素材库或真人核验；画质增强版上未核验真人参考会被拒绝（不扣费）。画质增强版以及需要入库的场景，仍可在完成真人核验后引用对应通道的 LivenessFace 素材（须带同一模型）。任务 ID 7 天（部分 Draft 14 天），视频地址 24 小时后失效，2.5 最多下载 100 次，请及时转存。</p></div>
+          </article>
+        </section>
+
+        <section class="doc-section" id="seedance-assets" data-doc-section data-search="素材库 自建素材 asset 素材组 AIGC LivenessFace 真人核验 多人认证 一账号多人 参考图 Seedance CreateAssetGroup CreateAsset CreateVisualValidateSession GetVisualValidateResult ListAssets GetAsset DeleteAsset">
+          <div class="section-kicker">视频生成</div>
+          <h2>素材库（自建素材）</h2>
+          <p>素材库用于存放你自己创建的图片、视频、音频素材。素材入库后会得到素材 ID，在 <a href="#seedance-video">Seedance 视频生成</a>的 <code>content</code> 中写成 <code>asset://&lt;素材ID&gt;</code> 即可引用，不用每次重新提供公网链接。<b>平台不提供现成的人像或公共素材，素材需要你自行创建并上传。</b>画质增强版常见 ID 前缀为 <code>ma-</code>；带日期模型的素材 ID 以接口返回值为准。</p>
+          <p>请通过下方 API 管理素材（创建素材组、真人核验、添加素材、查询状态、删除），Header 携带 <code>Authorization: Bearer YOUR_API_KEY</code>（与视频接口同一 Key）。路径为 <code>POST /api/v3/assets?Action=…&amp;Version=2024-01-01</code>。使用带日期模型的素材时必须同时传 <code>model=</code> 对应的模型 ID（查询参数或 JSON 字段均可），素材与核验结果都按模型隔离，不能跨模型、也不能与画质增强版素材混用。不传 <code>model</code> 时仍走画质增强版素材库，现有组不会被迁移或覆盖。这些模型的素材下载地址约 12 小时有效，请及时转存或在有效期内引用。</p>
+          <p><code>doubao-seedance-2-0-260128</code> 和 <code>doubao-seedance-2-5-260628</code> 可将普通真人照片的公网 <code>https://</code> URL 直接作为 <code>image_url</code> 传入，无需先入库或做真人核验。画质增强版（<code>doubao-seedance-2.0-adv</code> / <code>doubao-seedance-2.5-adv</code>）的真人规则不变，仍须走下方核验与 <code>LivenessFace</code>。素材库接口仍然可用，不强制所有请求都先入库。</p>
+          <p>素材只属于创建它的账号：其他账号看不到、查不到，也不能在视频任务中引用。素材组分两类：<code>AIGC</code>（虚拟 / 非真人，可直接 <code>CreateAssetGroup</code>）与 <code>LivenessFace</code>（真人，必须先完成活体核验，不能手建）。<b>同一账号可为多位真人分别核验</b>，每位真人各有一组 <code>LivenessFace</code>；不能用甲的核验结果去顶替乙。</p>
+
+          <article class="doc-subsection compact" id="seedance-assets-flow" data-doc-section>
+            <h3>接口与流程</h3>
+            <p>所有接口均为 <code>POST https://www.ybyun.com.cn/api/v3/assets?Action=&lt;Action&gt;&amp;Version=2024-01-01</code>；带日期的模型请再加 <code>&amp;model=doubao-seedance-2-0-260128</code>（换成实际模型 ID）。请求体为 JSON，<code>Version</code> 可省略（固定 <code>2024-01-01</code>）。成功返回 <code>{"ResponseMetadata": {...}, "Result": {...}}</code>。</p>
+            <ol>
+              <li><b>虚拟 / 非真人：</b><code>CreateAssetGroup</code>（<code>GroupType=AIGC</code>）→ <code>CreateAsset</code> → <code>GetAsset</code> 等到 <code>Active</code> → 视频任务引用 <code>asset://&lt;素材ID&gt;</code>。</li>
+              <li><b>真人：</b>见下方 <a href="#seedance-assets-liveness">真人核验</a>：<code>CreateVisualValidateSession</code> → 本人打开 H5 → <code>GetVisualValidateResult</code> 拿到 <code>LivenessFace</code> 组 → 再 <code>CreateAsset</code>。</li>
+              <li><code>CreateAsset</code> 向组内添加素材（公网可访问的 URL），得到素材 ID。</li>
+              <li><code>GetAsset</code> 轮询状态，<code>Processing</code> 变为 <code>Active</code> 后即可使用（实测一张图片约 5–10 秒）。</li>
+              <li>在视频任务的 <code>content</code> 中引用 <code>asset://&lt;素材ID&gt;</code>。</li>
+            </ol>
+            <div class="doc-table-wrap"><table class="doc-table">
+              <thead><tr><th>Action</th><th>说明</th><th>主要参数</th></tr></thead>
+              <tbody>
+                <tr><td><code>CreateAssetGroup</code></td><td>创建素材组（仅 AIGC）</td><td><code>Name</code>（必填，≤64 字符）、<code>Description</code>（可选，≤300 字符）、<code>GroupType</code>（可选，只支持 <code>AIGC</code>，默认 <code>AIGC</code>；真人组不能手建）</td></tr>
+                <tr><td><code>GetAssetGroup</code></td><td>查询素材组</td><td><code>Id</code></td></tr>
+                <tr><td><code>ListAssetGroups</code></td><td>列出我的素材组</td><td><code>Filter.GroupType</code>（可选，<code>AIGC</code> / <code>LivenessFace</code>；不传则代查两类并合并返回）、<code>Filter.Name</code>、<code>Filter.GroupIds</code>；<code>PageNumber</code>、<code>PageSize</code>（1–100，默认 20）；<code>SortBy</code>、<code>SortOrder</code></td></tr>
+                <tr><td><code>CreateVisualValidateSession</code></td><td>创建真人活体核验会话（同一账号可多次，每人一次）</td><td><code>CallbackURL</code>（<b>必填</b>，公网 <code>https</code>，活体完成后浏览器跳转；盈倍云不代收回调）、<code>Name</code>（可选，≤64 字符，给这位真人备注名，便于多人区分）、<code>ProjectName</code>（可选，默认 <code>default</code>）</td></tr>
+                <tr><td><code>GetVisualValidateResult</code></td><td>查询核验结果并领取 LivenessFace 组</td><td><code>BytedToken</code>（必填）、<code>Name</code>（可选，覆盖创建时的备注名）、<code>ProjectName</code>（可选）</td></tr>
+                <tr><td><code>UpdateAssetGroup</code></td><td>修改素材组名称/描述</td><td><code>Id</code>、<code>Name</code>、<code>Description</code></td></tr>
+                <tr><td><code>DeleteAssetGroup</code></td><td>删除素材组（组内素材一并删除，不可恢复）</td><td><code>Id</code></td></tr>
+                <tr><td><code>CreateAsset</code></td><td>添加素材</td><td><code>GroupId</code>、<code>AssetType</code>（<code>Image</code> / <code>Video</code> / <code>Audio</code>）、<code>URL</code>（公网 https 地址）、<code>Name</code>（可选，≤64 字符）</td></tr>
+                <tr><td><code>GetAsset</code></td><td>查询素材及状态</td><td><code>Id</code></td></tr>
+                <tr><td><code>ListAssets</code></td><td>列出我的素材</td><td><code>Filter.GroupIds</code>、<code>Filter.Statuses</code>、<code>Filter.Name</code>（可选）；<code>PageNumber</code>、<code>PageSize</code>（1–100，默认 20）；<code>SortBy</code>、<code>SortOrder</code></td></tr>
+                <tr><td><code>UpdateAsset</code></td><td>修改素材名称</td><td><code>Id</code>、<code>Name</code></td></tr>
+                <tr><td><code>DeleteAsset</code></td><td>删除素材</td><td><code>Id</code></td></tr>
+              </tbody>
+            </table></div>
+            <pre><code># 1. 创建素材组
+# 画质增强版素材库（不传 model，沿用原路径）
+curl -X POST "https://www.ybyun.com.cn/api/v3/assets?Action=CreateAssetGroup&amp;Version=2024-01-01" \
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"Name": "产品主图", "Description": "商品参考图"}'
+# 须带同一模型 ID，素材不可与画质增强版或其它带日期模型混用
+curl -X POST "https://www.ybyun.com.cn/api/v3/assets?Action=CreateAssetGroup&amp;Version=2024-01-01&amp;model=doubao-seedance-2-0-260128" \
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"Name": "产品主图", "Description": "商品参考图"}'
+# 返回 {"ResponseMetadata": {...}, "Result": {"Id": "mg-… 或该模型返回的素材组 ID", "Name": "产品主图", "GroupType": "AIGC"}}
+
+# 2. 添加素材
+curl -X POST "https://www.ybyun.com.cn/api/v3/assets?Action=CreateAsset&amp;Version=2024-01-01" \
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"GroupId": "mg-20261028074728-xxxxx", "AssetType": "Image", "URL": "https://example.com/product.png", "Name": "主图"}'
+# 返回 {"Result": {"Id": "ma-20261028074730-xxxxx", "GroupId": "mg-…", "AssetType": "Image"}}
+
+# 3. 查询状态
+curl -X POST "https://www.ybyun.com.cn/api/v3/assets?Action=GetAsset&amp;Version=2024-01-01" \
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"Id": "ma-20261028074730-xxxxx"}'
+# 返回 {"Result": {"Id": "ma-…", "GroupId": "mg-…", "AssetType": "Image", "Name": "主图", "Status": "Active",
+#                  "URL": "https://www.ybyun.com.cn/api/v3/assets/media/ma-…", "Error": {"Code": "", "Message": ""}}}
+
+# 4. 列出某个素材组的素材
+curl -X POST "https://www.ybyun.com.cn/api/v3/assets?Action=ListAssets&amp;Version=2024-01-01" \
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"Filter": {"GroupIds": ["mg-20261028074728-xxxxx"]}, "PageNumber": 1, "PageSize": 20}'
+# 返回 {"Result": {"Items": [...], "TotalCount": 1, "PageNumber": 1, "PageSize": 20}}</code></pre>
+          </article>
+
+
+          <article class="doc-subsection compact" id="seedance-assets-liveness" data-doc-section>
+            <h3>2.2 真人核验（LivenessFace）</h3>
+            <p>真人照片不能放进普通 <code>AIGC</code> 组后直接用于视频生成；也不能用 <code>CreateAssetGroup</code> 手建 <code>LivenessFace</code>。必须由<strong>该真人本人</strong>完成 H5 活体核验，系统会为 TA 自动创建一组 <code>LivenessFace</code>，再向该组上传 TA 的照片/视频。Seedance 2.0 / 2.5 与画质增强版均支持该流程；用于带日期的模型时，创建会话与领取结果的请求都必须带同一 <code>model</code>，得到的组只能用于该模型。</p>
+            <div class="doc-note"><strong>一账号可多人，每组仍一人</strong><p><b>同一盈倍云账号可以多次核验、同时持有多位不同真人</b>（每位真人各走一遍下面的流程，各得一个 <code>GroupId</code>）。限制在「组」不在「账号」：<b>每一个素材组里只能是同一个人的脸</b>；不能用甲核验通过的组去放乙的照片，也不能让甲替乙做活体。需要乙出镜时，请再为乙单独创建一次核验会话。</p></div>
+            <div class="doc-table-wrap"><table class="doc-table">
+              <thead><tr><th>步骤</th><th>Action</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><code>CreateVisualValidateSession</code></td><td>返回 <code>BytedToken</code>（约 30 分钟有效、仅一次）与 <code>H5Link</code>；可传 <code>Name</code> 备注这位真人（如「演员小王」）</td></tr>
+                <tr><td>2</td><td>—</td><td><b>该真人本人</b>用浏览器 / WebView 打开 <code>H5Link</code> 完成活体；完成后会跳到你传入的 <code>CallbackURL</code>（可带 <code>resultCode=10000</code> 等查询参数）。盈倍云不代收回调，请以第 3 步 <code>GetVisualValidateResult</code> 查询为准</td></tr>
+                <tr><td>3</td><td><code>GetVisualValidateResult</code></td><td>传入同一 <code>BytedToken</code>，成功则返回新的 <code>GroupId</code>（<code>GroupType=LivenessFace</code>）；换人再核验会得到另一个 <code>GroupId</code>，不会覆盖已有组</td></tr>
+                <tr><td>4</td><td><code>CreateAsset</code> / <code>GetAsset</code></td><td>向<strong>该人</strong>的 <code>GroupId</code> 上传<strong>同一个人</strong>的照片或视频，等到 <code>Active</code></td></tr>
+                <tr><td>5</td><td>视频任务</td><td><code>content</code> 里写 <code>asset://&lt;素材ID&gt;</code>。若人脸与核验人不一致或内容策略不通过，会返回明确错误；参数/审核类失败不扣费</td></tr>
+              </tbody>
+            </table></div>
+            <pre><code># 1. 为「演员小王」创建核验会话（同一账号可再为其他人重复本流程）
+curl -X POST "https://www.ybyun.com.cn/api/v3/assets?Action=CreateVisualValidateSession&amp;Version=2024-01-01" \
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"CallbackURL": "https://your-app.example.com/liveness-callback", "Name": "演员小王"}'
+# CallbackURL 必填（公网 https）；仅 ProjectName / 空对象会被拒绝
+# 返回 Result.BytedToken / Result.H5Link / Result.CallbackURL（及 Name）
+# 请自行保存 BytedToken；完整 token 勿写入日志
+
+# 2. 小王本人打开 H5Link 完成活体
+
+# 3. 领取小王的真人素材组（不会覆盖账号下其他人的组）
+curl -X POST "https://www.ybyun.com.cn/api/v3/assets?Action=GetVisualValidateResult&amp;Version=2024-01-01" \
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"BytedToken": "YOUR_BYTED_TOKEN"}'
+# 返回 {"Result": {"GroupId": "mg-…", "Name": "演员小王", "GroupType": "LivenessFace"}}
+
+# 4. 向该组上传小王的照片（勿上传其他人脸）
+curl -X POST "https://www.ybyun.com.cn/api/v3/assets?Action=CreateAsset&amp;Version=2024-01-01" \
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"GroupId": "mg-…", "AssetType": "Image", "URL": "https://example.com/face.jpg", "Name": "小王正面"}'
+
+# 5. 列出本账号下全部真人组（可有多位）
+curl -X POST "https://www.ybyun.com.cn/api/v3/assets?Action=ListAssetGroups&amp;Version=2024-01-01" \
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"Filter": {"GroupType": "LivenessFace"}, "PageNumber": 1, "PageSize": 20}'</code></pre>
+            <ul>
+              <li><b>同一账号可核验多位真人</b>：最多 100 个 AIGC 组 + 100 个 LivenessFace 组（每位真人通常占 1 个 LivenessFace 组）；每个账号合计最多 1000 个素材。</li>
+              <li><b>一组一人</b>：一个 LivenessFace 组只对应核验时的那一位真人；上传素材会与核验人脸比对，不匹配、多人脸或用 A 顶替 B 可能导致 <code>Failed</code>。</li>
+              <li>不能用甲的 <code>GroupId</code> / <code>asset://</code> 去生成乙的形象；需要乙时请为乙再走一遍核验。</li>
+              <li>核验与素材库接口是否单独计费以账户实际扣费为准；视频生成仍按 Seedance 单价。创建/核验类参数错误与审核拒绝不扣视频费。</li>
+            </ul>
+          </article>
+
+          <article class="doc-subsection compact" id="seedance-assets-status" data-doc-section>
+            <h3>素材状态、字段与限制</h3>
+            <div class="doc-table-wrap"><table class="doc-table">
+              <thead><tr><th>Status</th><th>含义</th></tr></thead>
+              <tbody>
+                <tr><td><code>Processing</code></td><td>处理中，稍后再查</td></tr>
+                <tr><td><code>Active</code></td><td>素材处理完成，可在视频任务中引用。<b>不等于</b>生成审核已通过：引用后仍可能因真人未核验、版权或内容安全被拒绝（见<a href="#seedance-assets-liveness">真人核验</a>）。</td></tr>
+                <tr><td><code>Failed</code></td><td>处理失败，原因见 <code>Error.Code</code> / <code>Error.Message</code></td></tr>
+              </tbody>
+            </table></div>
+            <p>素材字段：<code>Id</code>、<code>GroupId</code>、<code>Name</code>、<code>AssetType</code>、<code>Status</code>、<code>Error</code>、<code>URL</code>（素材文件地址，可直接预览）、<code>CreateTime</code>、<code>UpdateTime</code>（UTC），以及返回中的 <code>Moderation.Strategy</code>（内容审核策略，固定 <code>Default</code>）。素材组字段：<code>Id</code>、<code>Name</code>、<code>Description</code>、<code>GroupType</code>、<code>CreateTime</code>、<code>UpdateTime</code>。</p>
+            <ul>
+              <li>素材组类型：<code>AIGC</code>（可 <code>CreateAssetGroup</code>）与 <code>LivenessFace</code>（仅能经真人核验自动创建）。</li>
+              <li>画质增强版上，直传真人图或把真人图放进 AIGC 组再引用，会被拒绝（400，不扣费）；请走上方核验流程。<code>doubao-seedance-2-0-260128</code> 和 <code>doubao-seedance-2-5-260628</code> 可将普通真人公网 https 图片直接写入 <code>image_url</code>，无需先走素材库或真人核验。素材库功能仍然保留。</li>
+              <li>名称 ≤64 字符，描述 ≤300 字符，<code>PageSize</code> 1–100（默认 20），<code>PageNumber</code> 从 1 开始（默认 1）。</li>
+              <li>排序（两个 List 接口）：<code>SortBy</code> 为 <code>CreateTime</code> / <code>UpdateTime</code>（<code>ListAssets</code> 另支持 <code>GroupId</code>），<code>SortOrder</code> 为 <code>Desc</code> / <code>Asc</code>；不传时按平台默认。</li>
+              <li>每个账号最多 100 个 AIGC 组 + 100 个 LivenessFace 组、合计最多 1000 个素材。</li>
+              <li><code>URL</code> 必须是公网可访问的 <code>https://</code> 地址（与视频接口一致），不能是 http、本地或内网地址。</li>
+              <li>素材库接口限流：每个账号 10 分钟内 300 次。</li>
+            </ul>
+          </article>
+
+          <article class="doc-subsection compact" id="seedance-assets-usage" data-doc-section>
+            <h3>在视频任务中引用素材</h3>
+            <p>在 <code>content</code> 中把 <code>image_url.url</code>、<code>video_url.url</code> 或 <code>audio_url.url</code> 写成 <code>asset://&lt;素材ID&gt;</code>，用 <code>role</code> 指定用途：图片可用 <code>first_frame</code>、<code>last_frame</code>、<code>reference_image</code>，视频用 <code>reference_video</code>，音频用 <code>reference_audio</code>。只能引用本账号、<strong>当前视频通道</strong>下状态为 <code>Active</code> 的素材（带日期的模型还须同一模型）。画质增强版请求仍须带恰好 1 条 <code>text</code>；带日期的模型在已有参考素材时可省略 text。</p>
+            <pre><code>{
+  "model": "doubao-seedance-2.0-adv",
+  "content": [
+    { "type": "text", "text": "产品在桌面上缓慢旋转，柔和棚拍光" },
+    { "type": "image_url", "image_url": { "url": "asset://ma-20261028074730-xxxxx" }, "role": "reference_image" }
+  ],
+  "resolution": "720p",
+  "ratio": "16:9",
+  "duration": 5
+}</code></pre>
+            <p>计费与普通视频任务相同，见 <a href="#seedance-billing">计费</a>。</p>
+          </article>
+
+          <article class="doc-subsection compact" id="seedance-assets-errors" data-doc-section>
+            <h3>错误码</h3>
+            <p>错误格式同<a href="#seedance-errors">视频接口</a>：<code>{"error": {"code": "...", "message": "...", "type": "invalid_request_error"}}</code>。</p>
+            <div class="doc-table-wrap"><table class="doc-table">
+              <thead><tr><th>HTTP</th><th>code</th><th>场景</th></tr></thead>
+              <tbody>
+                <tr><td>400</td><td><code>InvalidParameter</code></td><td>参数不合法，例如名称超过 64 字符、<code>PageSize</code> 超出 1–100、<code>GroupType</code> 非法、传入的 <code>CallbackURL</code>/<code>URL</code> 不是 https 或为内网地址、<code>BytedToken</code> 无效或过期；视频任务引用的 <code>asset://</code> 素材不存在或不属于当前账号</td></tr>
+                <tr><td>400</td><td><code>InvalidAction</code></td><td><code>Action</code> 不在上表中（含两个核验 Action）</td></tr>
+                <tr><td>409</td><td><code>Conflict</code></td><td>核验得到的真人组已归属其他账号</td></tr>
+                <tr><td>400</td><td><code>QuotaExceeded</code></td><td>超过每个账号的素材组 / 素材数量上限</td></tr>
+                <tr><td>401</td><td><code>AuthenticationError</code></td><td>缺少或无效的 API Key</td></tr>
+                <tr><td>403</td><td><code>AccountDisabled</code></td><td>账号已停用</td></tr>
+                <tr><td>404</td><td><code>NotFound</code></td><td>素材组或素材不存在（包括属于其他账号的 ID）</td></tr>
+                <tr><td>429</td><td><code>RateLimitExceeded</code></td><td>请求过于频繁</td></tr>
+              </tbody>
+            </table></div>
+          </article>
+        </section>
+
+        <section class="doc-section" id="tools" data-doc-section data-search="实用工具 curl Python Claude Code CCSwitch OpenAI SDK" hidden>
+          <div class="section-kicker">实用工具</div>
+          <h2>兼容工具与客户端接入</h2>
+          <p>凡是允许自定义 OpenAI Base URL 的客户端，通常都可以接入盈倍云。配置时填写 Base URL、API Key 和接口实际返回的模型 ID。</p>
+          <div class="doc-grid two">
+            <div><strong>OpenAI SDK</strong><p>将 <code>base_url</code> 设为 <code>http://YOUR_SERVER_IP:3001/v1</code>，密钥放在服务端环境变量中。</p></div>
+            <div><strong>cURL / Postman</strong><p>Header 添加 <code>Authorization: Bearer YOUR_API_KEY</code> 与 <code>Content-Type: application/json</code>。</p></div>
+            <div><strong>CCSwitch</strong><p>供应商类型选择 OpenAI 兼容，填写盈倍云 Base URL、API Key 与平台返回的模型 ID。</p></div>
+            <div><strong>Claude Code</strong><p>设置 <code>ANTHROPIC_BASE_URL</code> 和 <code>ANTHROPIC_AUTH_TOKEN</code> 后，可通过原生 Anthropic Messages 协议调用；模型名仍以 <code>GET /models</code> 返回值为准。</p></div>
+          </div>
+          <div class="doc-warning"><strong>联网搜索说明</strong>盈倍云网页“模型对话”会自动编排实时搜索；外部 API 调用不会因为使用同一模型而自动拥有网页端搜索流程，应用侧需要自行实现搜索与结果回填。</div>
+        </section>
+
+        <section class="doc-section" id="terms" data-doc-section data-search="服务协议 隐私 安全 退款 内容">
+          <div class="section-kicker">服务协议</div>
+          <h2>平台使用规则</h2>
+          <ul class="doc-list">
+            <li>用户应妥善保管账户和 API Key，对密钥产生的调用负责。</li>
+            <li>不得使用平台生成或传播违法违规、侵权或危害网络安全的内容。</li>
+            <li>模型能力、上下文长度和可用性可能随平台更新调整，以平台实时状态为准。</li>
+            <li>套餐为数字化服务，购买前请确认额度、适用范围和账户信息。</li>
+            <li>平台按实际 Token 用量记录计费，异常账单可联系管理员核查。</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="faq" data-doc-section data-search="常见问题 FAQ 调用失败 余额 Token 模型 Key">
+          <div class="section-kicker">常见问题</div>
+          <h2>常见问题</h2>
+          <div class="faq-list">
+            <details><summary>为什么账户有余额，API 仍提示额度不足？<i></i></summary><p>人民币余额用于购买套餐，视频生成消耗套餐额度。请先在“余额充值”页确认余额和套餐余量。</p></details>
+            <details><summary>当前可以使用哪些模型？<i></i></summary><p>当前开放 2 个带日期型号（<code>doubao-seedance-2-0-260128</code>、<code>doubao-seedance-2-5-260628</code>）和 2 个画质增强版（<code>doubao-seedance-2.0-adv</code>、<code>doubao-seedance-2.5-adv</code>）。旧版 <code>doubao-seedance-2.0</code> 以及 Fast / Mini 型号暂时不可用。</p></details>
+            <details><summary>API Key 创建后还能再次查看完整内容吗？<i></i></summary><p>不能。完整 Key 只在创建成功时显示一次；遗失后请删除旧 Key 并重新创建。</p></details>
+            <details><summary>如何查看每次调用消耗？<i></i></summary><p>进入“余额充值”页查看视频任务调用记录、消费金额（¥）与余额。</p></details>
+            <details><summary>生成失败是否会扣费？<i></i></summary><p>不会。生成失败（含版权/内容安全审核拒绝、参数错误、创建未返回任务 ID）会全额退回冻结金额到可用余额，用量里显示「失败已退冻结」、实扣 ¥0；成功才按实际 token「已结算」。如发现余额异常，请保留 <code>X-Request-Id</code> / 任务 ID 和提交时间联系管理员核查。</p></details>
+            <details><summary>素材 Active 了为什么生成还是被拒？<i></i></summary><p><code>Active</code> 只表示素材入库处理完成，不代表生成侧内容审核通过。画质增强版的真人照片须走<a href="#seedance-assets-liveness">真人核验</a>放入 <code>LivenessFace</code> 组；虚拟形象可用 <code>AIGC</code> 组。<code>doubao-seedance-2-0-260128</code> 和 <code>doubao-seedance-2-5-260628</code> 也可直接传入普通真人公网 https 图片，不必先入库。</p></details>
+            <details><summary>Seedance Base URL 应该填写到哪一级？<i></i></summary><p>Base URL 填写 <code>https://www.ybyun.com.cn/api/v3</code>，创建任务路径为 <code>/contents/generations/tasks</code>。请使用 HTTPS 与该域名，不要把 IP 或端口写进生产配置。</p></details>
+            <details><summary>如何查询视频生成结果？<i></i></summary><p>创建任务后保存返回的任务 ID，并请求 <code>GET /api/v3/contents/generations/tasks/{id}</code> 轮询状态。也可以 <code>GET /api/v3/contents/generations/tasks</code> 列出本账号任务。带日期模型排队中的任务可 <code>DELETE</code> 取消；画质增强版不支持删除。</p></details>
+            <details><summary>如何选择 Seedance 版本？<i></i></summary><p>当前可选 Seedance 2.0、Seedance 2.5 与画质增强版，按画质、价格和分辨率需求选择：Seedance 2.0 支持 duration=-1，当前分辨率最高 1080p（4k 暂不开放）；Seedance 2.5 支持最长 30 秒、Draft/编辑/延展、mp4/mov。视频页默认仍是 2.0 画质增强版，请以模型广场的价格与能力说明为准。Fast / Mini 型号暂时不可用。</p></details>
+          </div>
+        </section>
+
+        <div class="docs-empty hidden" id="docsEmpty"><strong>没有找到相关内容</strong><p>请尝试搜索“API Key”“充值”或“模型”。</p></div>
+        <footer class="docs-footer"><span>© 2026 盈倍云</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">YOUR_ICP_NUMBER</a></footer>
+      </main>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <strong>本页内容</strong>
+        <a href="#overview">产品简介</a>
+        <a href="#purchase">购买指南</a>
+        <a href="#quick-start">快速入门</a>
+        <a href="#seedance-video">Seedance API</a>
+        <a href="#seedance-params">请求参数</a>
+        <a href="#seedance-billing">计费</a>
+        <a href="#faq">常见问题</a>
+      </aside>
+    </div>
+    <div class="sidebar-mask" id="sidebarMask"></div>
+    <div class="copy-toast" id="copyToast" role="status">已复制</div>
+    <script src="docs.js?v=docs20261125"></script>
+  </body>
+</html>

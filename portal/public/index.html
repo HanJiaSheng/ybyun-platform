@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>盈倍云</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css?v=usagemerged0730" />
+    <link rel="stylesheet" href="/siliconflow-inspired.css?v=polish20261125c" />
+    <link rel="stylesheet" href="/model-card-details.css?v=design0831" />
+    <link rel="stylesheet" href="/ui-refinement.css?v=design0831" />
+    <link rel="stylesheet" href="/chat-clean.css?v=20261029gray" />
+    <link rel="stylesheet" href="/card-soft.css?v=20261028" />
+    <link rel="stylesheet" href="/usage-layout.css?v=media-usage-log1103" />
+    <link rel="stylesheet" href="/seedance-cards.css?v=20261119-plaza-align" />
+    <link rel="stylesheet" href="/video-page.css?v=card-type-1203" />
+    <style id="media-video-parity">
+      .media-video-assets { display:grid; gap:14px; align-items:stretch; }
+      .media-asset-block { display:flex; flex-direction:column; gap:8px; height:100%; min-height:232px; padding:14px; border:1px solid rgba(214,212,232,.9); border-radius:18px; background:#fff; box-shadow:0 10px 24px rgba(40,36,90,.05); box-sizing:border-box; }
+      .media-asset-head { display:flex; align-items:center; justify-content:space-between; gap:8px 10px; height:32px; min-height:32px; flex:0 0 32px; }
+      .media-asset-head strong { display:flex; align-items:baseline; gap:6px; min-width:0; margin:0; font-size:13px; font-weight:700; line-height:1.25; color:#2b2d3f; white-space:nowrap; overflow:hidden; }
+      .media-asset-head-note { font-size:11px; font-weight:600; line-height:1.25; color:#6b6d82; white-space:nowrap; }
+      .media-asset-add { flex:0 0 auto; width:auto; min-width:72px; padding:6px 10px; font-size:12px; font-weight:600; line-height:1.2; white-space:nowrap; text-align:center; box-sizing:border-box; }
+      .media-asset-limit, .media-asset-hint, .media-asset-mix-hint { margin:0; color:#6b6d82; font-size:12px; line-height:1.55; font-weight:400; }
+      .media-asset-limit { display:block; height:calc(3 * 1.55em); min-height:calc(3 * 1.55em); white-space:pre-line; overflow-wrap:break-word; word-break:normal; overflow:hidden; }
+      .media-asset-block input, .media-asset-block select { font-size:13px; font-weight:400; line-height:1.3; text-align:left; }
+      .media-asset-mix-hint { color:#8a5a12; background:#fff6e8; border-radius:8px; padding:8px 10px; }
+      .media-asset-list { display:grid; gap:8px; flex:1 1 auto; min-height:96px; }
+      .media-asset-row, .media-image-row, .media-video-row, .media-audio-row,
+      .media-video-row.has-upload, .media-audio-row.has-upload {
+        display:grid; gap:8px; align-items:center; min-width:0; width:100%; box-sizing:border-box;
+        grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 32px;
+        grid-template-areas:"picker url url" "alias alias remove";
+      }
+      .media-image-row {
+        grid-template-columns:minmax(72px,88px) minmax(0,1fr) minmax(0,1.25fr) 32px;
+        grid-template-areas:"role picker url url" "alias alias alias remove";
+      }
+      .media-video-row:not(:has(.yby-file-picker)), .media-audio-row:not(:has(.yby-file-picker)) {
+        grid-template-areas:"url url url" "alias alias remove";
+      }
+      .media-image-row:has(.media-asset-remove[hidden]) {
+        grid-template-columns:minmax(72px,88px) minmax(0,1fr) minmax(0,1.25fr);
+        grid-template-areas:"role picker url" "alias alias alias";
+      }
+      .media-video-row:has(.media-asset-remove[hidden]), .media-audio-row:has(.media-asset-remove[hidden]) {
+        grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+        grid-template-areas:"picker url" "alias alias";
+      }
+      .media-image-row .media-image-role { grid-area:role; width:100%; min-width:0; height:44px; padding:8px 6px; box-sizing:border-box; overflow-wrap:normal; word-break:normal; }
+      .media-image-row .yby-file-picker, .media-video-row .yby-file-picker, .media-audio-row .yby-file-picker { grid-area:picker; width:100%; min-width:0; }
+      .media-image-row .media-image-url, .media-video-row .media-video-url, .media-audio-row .media-audio-url { grid-area:url; width:100%; min-width:0; height:44px; box-sizing:border-box; overflow-wrap:normal; word-break:normal; }
+      .media-asset-alias { grid-area:alias; width:100%; min-width:0; max-width:none; height:44px; box-sizing:border-box; overflow-wrap:normal; word-break:normal; }
+      .media-asset-row .media-asset-remove { grid-area:remove; width:32px; height:32px; justify-self:end; border:1px solid #deddeb; border-radius:8px; background:#fff; color:#55576b; cursor:pointer; line-height:1; }
+      .media-asset-row .media-asset-remove[hidden] { display:none; }
+      .media-form-grid input[type=number] { width:100%; border:1px solid #deddeb; border-radius:10px; background:#fafaff; color:#27283b; padding:10px 12px; font:inherit; font-weight:400; box-sizing:border-box; }
+      .media-field-disabled { opacity:.55; }
+      .chat-media-form .media-asset-row, .chat-media-form .media-video-row, .chat-media-form .media-audio-row, .chat-media-form .media-audio-row.has-upload, .chat-media-form .media-video-row.has-upload {
+        grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 32px;
+        grid-template-areas:"picker url url" "alias alias remove";
+      }
+      .chat-media-form .media-image-row {
+        grid-template-columns:minmax(72px,88px) minmax(0,1fr) minmax(0,1.25fr) 32px;
+        grid-template-areas:"role picker url url" "alias alias alias remove";
+      }
+      .media-prompt-shell { position:relative; }
+      .media-prompt-editor {
+        min-height:132px; width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #deddeb;
+        border-radius:10px; background:#fafaff; color:#27283b; font:inherit; font-weight:400; line-height:1.65;
+        white-space:pre-wrap; word-break:break-word; outline:none;
+      }
+      .media-prompt-editor:focus { border-color:#8b8ad6; box-shadow:0 0 0 3px rgba(99,102,241,.12); }
+      .media-prompt-editor.is-empty:before { content:attr(data-placeholder); color:#9a9bb0; pointer-events:none; }
+      .media-prompt-chip {
+        display:inline-flex; align-items:center; margin:0 2px; padding:0 8px; border-radius:999px;
+        background:#ecebff; color:#2f2a72; font-size:12px; font-weight:700; line-height:1.8; vertical-align:baseline;
+        cursor:default; user-select:none;
+      }
+      .media-prompt-chip.is-missing { background:#f4d6d6; color:#8a2b2b; text-decoration:line-through; }
+      .media-prompt-insert { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px; }
+      .media-prompt-insert-label { color:#6b6d82; font-size:12px; font-weight:600; margin-right:2px; }
+      .media-prompt-insert-btn {
+        width:auto; padding:4px 9px; border:1px solid #d8d6ea; border-radius:999px; background:#fff;
+        color:#2b2d3f; font-size:12px; font-weight:600; cursor:pointer;
+      }
+      .media-prompt-insert-btn:hover { border-color:#8b8ad6; color:#2f2a72; }
+      .media-asset-alias { min-width:0; max-width:none; }
+    </style>
+  </head>
+  <body>
+    <div id="login" class="login">
+      <header class="topnav" data-topnav="landing">
+        <div class="topnav-brand">
+          <img src="/assets/favicon.svg" alt="盈倍云" />
+          <strong>盈倍云</strong>
+        </div>
+        <nav class="topnav-links">
+          <a class="topnav-link" href="#cap">产品</a>
+          <button type="button" class="topnav-link" id="navModelsBtn">模型</button>
+          <a class="topnav-link" href="/pricing.html">价格</a>
+          <a class="topnav-link" href="/docs.html">文档</a>
+          <a class="topnav-link" href="#faq">关于</a>
+        </nav>
+        <div class="topnav-actions">
+          <button type="button" id="topnavLoginBtn" class="topnav-btn">登录</button>
+        </div>
+      </header>
+
+      <section class="landing-hero" id="lHero">
+        <canvas id="heroFx" class="hero-fx" aria-hidden="true"></canvas>
+        <div class="landing-hero-inner">
+          <p class="eyebrow">Yingbei Cloud · AI 视频生成平台</p>
+          <h1 class="hero-title"><span>一个平台，</span><span>使用 4 个 Seedance 模型</span></h1>
+          <p class="landing-sub">统一 API Key、统一计费、统一任务管理 —— Seedance 与画质增强版按需调用。</p>
+          <div class="landing-cta">
+            <button type="button" id="heroRegisterBtn">立即体验</button>
+          </div>
+          <div class="hero-live" aria-label="Seedance 视频生成实时演示">
+            <div class="hero-live-head">
+              <div><span class="hero-live-dot"></span>模型服务运行中</div>
+              <span class="hero-live-latency">异步任务 · 失败退款</span>
+            </div>
+            <div class="hero-live-flow">
+              <div class="hero-live-request">
+                <span class="hero-live-label">新请求</span>
+                <strong>生成一段产品宣传视频</strong>
+                <span>Seedance 视频生成接口</span>
+              </div>
+              <div class="hero-live-route" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="hero-live-models">
+                <div class="is-active"><img src="/assets/vendor-seedance.png?v=online0817c" alt="" /><span>2.0 增强版</span><small>已选择</small></div>
+                <div><img src="/assets/vendor-seedance.png?v=online0817c" alt="" /><span>Seedance 2.0</span><small>待命</small></div>
+                <div><img src="/assets/vendor-seedance.png?v=online0817c" alt="" /><span>2.5 增强版</span><small>待命</small></div>
+              </div>
+            </div>
+            <div class="hero-live-result"><span></span><span></span><span></span><em>视频任务生成中 · 异步轮询</em></div>
+          </div>
+        </div>
+        <div class="landing-vendors" aria-label="模型厂商">
+          <div class="vendors-track">
+            <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.0" />Seedance 2.0</span>
+            <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.5" />Seedance 2.5</span>
+            <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.0 画质增强版" />Seedance 2.0 画质增强版</span>
+            <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.5 画质增强版" />Seedance 2.5 画质增强版</span>
+            <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.0" />Seedance 2.0 · 最高 1080p</span>
+            <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.5" />Seedance 2.5 · 最长 30 秒</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-cards" id="cap">
+        <div class="landing-section-heading">
+          <h2>四项核心能力，快速使用 Seedance</h2>
+          <p>从版本选择、视频生成到 API 集成，盈倍云让创作流程简单、稳定、清晰。</p>
+        </div>
+        <div class="landing-card-grid">
+          <article class="landing-card" data-reveal data-target-view="square" style="--d:0;--ic1:#7c3aed;--ic2:#a78bfa"><div class="landing-card-deco deco-tl"><svg viewBox="0 0 100 100"><path d="M10 70 L10 30 L40 30 M10 50 L30 50 M40 30 L40 60 M30 50 L40 60" /></svg></div><div class="landing-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div><h3>模型广场</h3><p>对比 Seedance 与画质增强版的价格、画质与输入能力，选择合适版本。</p></article>
+          <article class="landing-card" data-reveal data-target-view="media" style="--d:1;--ic1:#2563eb;--ic2:#60a5fa"><div class="landing-card-deco deco-tl"><svg viewBox="0 0 100 100"><circle cx="40" cy="40" r="26"/><circle cx="40" cy="40" r="16"/><circle cx="40" cy="40" r="6"/></svg></div><div class="landing-card-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-4.1A8.38 8.38 0 0 1 4 12.5 8.5 8.5 0 0 1 12.5 4 8.38 8.38 0 0 1 21 11.5z"/><circle cx="9" cy="11.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12.5" cy="11.5" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="11.5" r=".6" fill="currentColor" stroke="none"/></svg></div><h3>视频生成</h3><p>支持文生视频、图生视频和参考素材输入，可按需生成声音。</p></article>
+          <article class="landing-card" data-reveal data-target-view="account" data-account-tab="account-keys" style="--d:2;--ic1:#0891b2;--ic2:#22d3ee"><div class="landing-card-deco deco-tr"><svg viewBox="0 0 100 100"><path d="M20 20 L80 20 M20 40 L80 40 M20 60 L80 60 M20 80 L80 80 M20 20 L20 80 M50 20 L50 80 M80 20 L80 80" /></svg></div><div class="landing-card-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg></div><h3>统一 API Key</h3><p>一个 Key 调用 4 个 Seedance 模型，可按模型配置白名单权限。</p></article>
+          <article class="landing-card" data-reveal data-target-view="media" style="--d:5;--ic1:#db2777;--ic2:#f472b6"><div class="landing-card-deco deco-tl"><svg viewBox="0 0 100 100"><circle cx="30" cy="30" r="12"/><circle cx="70" cy="70" r="12"/><path d="M30 42 L30 70 L70 70"/></svg></div><div class="landing-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/><circle cx="18" cy="10" r="3"/><path d="M15 21v-.5a5.5 5.5 0 0 1 5-5.5"/></svg></div><h3>多素材创作</h3><p>上传图片、视频或音频作为参考素材，统一管理生成任务与结果。</p></article>
+        </div>
+      </section>
+
+      <div id="models"></div>
+      <section class="landing-adv" id="adv">
+        <div class="landing-section-heading landing-model-heading">
+          <span class="landing-section-kicker">MODEL HUB</span>
+          <h2>已接入模型</h2>
+          <p>当前接入 4 个 Seedance 视频模型，包含 2.0 / 2.5 与画质增强版。</p>
+        </div>
+        <div class="landing-adv-grid">
+          <article class="landing-vendor-card" data-reveal data-href="/pricing.html#model-prices" tabindex="0" role="link" aria-label="查看 Seedance 2.0 价格与规格" style="--d:0"><div class="landing-adv-k">Seedance 2.0<span class="landing-vendor-count">¥28 起 / M</span></div><p><code>doubao-seedance-2-0-260128</code> · 4–15 秒 / -1，支持 480p / 720p / 1080p、多素材参考与音画同生。</p><div class="landing-vendor-tags"><span>最高 1080p</span><span>4–15 秒</span><span>音画同生</span></div><span class="landing-vendor-cta">查看详细价格 <b>→</b></span></article>
+          <article class="landing-vendor-card" data-reveal data-href="/pricing.html#model-prices" tabindex="0" role="link" aria-label="查看 Seedance 2.5 价格与规格" style="--d:1"><div class="landing-adv-k">Seedance 2.5<span class="landing-vendor-count">¥42 起 / M</span></div><p><code>doubao-seedance-2-5-260628</code> · 4–30 秒 / -1，支持 Draft 预览、视频编辑与延展。</p><div class="landing-vendor-tags"><span>最长 30 秒</span><span>Draft / 编辑</span><span>多素材参考</span></div><span class="landing-vendor-cta">查看详细价格 <b>→</b></span></article>
+          <article class="landing-vendor-card" data-reveal data-href="/pricing.html#model-prices" tabindex="0" role="link" aria-label="查看 Seedance 2.0 画质增强版价格与规格" style="--d:2"><div class="landing-adv-k">Seedance 2.0 画质增强版<span class="landing-vendor-count">¥28 起 / M</span></div><p><code>doubao-seedance-2.0-adv</code> · 4–15 秒，480p–1080p 画质增强输出，适合商业宣传与成片创作。</p><div class="landing-vendor-tags"><span>画质增强</span><span>4–15 秒</span><span>音画同生</span></div><span class="landing-vendor-cta">查看详细价格 <b>→</b></span></article>
+          <article class="landing-vendor-card" data-reveal data-href="/pricing.html#model-prices" tabindex="0" role="link" aria-label="查看 Seedance 2.5 画质增强版价格与规格" style="--d:3"><div class="landing-adv-k">Seedance 2.5 画质增强版<span class="landing-vendor-count">¥42 起 / M</span></div><p><code>doubao-seedance-2.5-adv</code> · 4–30 秒，480p–1080p 画质增强输出，长镜头与画面一致性更稳。</p><div class="landing-vendor-tags"><span>画质增强</span><span>最长 30 秒</span><span>音画同生</span></div><span class="landing-vendor-cta">查看详细价格 <b>→</b></span></article>
+        </div>
+      </section>
+
+      <div id="pricing"></div>
+      <section class="landing-adv" id="adv2">
+        <div class="landing-section-heading landing-why-heading">
+          <span class="landing-section-kicker">WHY YINGBEI CLOUD</span>
+          <h2>为什么选择盈倍云</h2>
+          <p>从请求进入到模型返回，我们把速度、成本、稳定性与安全能力整合到一套可持续运营的平台里。</p>
+        </div>
+        <div class="landing-adv-grid">
+          <article data-reveal style="--d:0;--ic1:#2563eb;--ic2:#60a5fa"><div class="landing-adv-icon"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7v8l10-12h-7z"/></svg></div><div class="landing-adv-k">便捷创作</div><p>网页端直接提交 Seedance 视频任务，统一选择模型、分辨率、画面比例、时长与参考素材。</p></article>
+          <article data-reveal style="--d:1;--ic1:#059669;--ic2:#34d399"><div class="landing-adv-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="landing-adv-k">精确计费</div><p>按模型、分辨率档位与实际输出 Token 以人民币结算，冻结、结算与退款明细实时可查，帮助个人控费，也方便企业做成本核算。</p></article>
+          <article data-reveal style="--d:2;--ic1:#7c3aed;--ic2:#a78bfa"><div class="landing-adv-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="landing-adv-k">任务可靠</div><p>生成任务支持状态查询、结果回收与失败退款，方便持续跟踪每一次视频创作。</p></article>
+          <article data-reveal style="--d:3;--ic1:#ea580c;--ic2:#fbbf24"><div class="landing-adv-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="landing-adv-k">安全合规</div><p>API Key 独立隔离并支持模型白名单，调用日志、额度和权限全链路留痕，降低密钥泄露、越权调用与审计风险。</p></article>
+        </div>
+      </section>
+
+      <section class="landing-scenes" id="scene">
+        <h2>覆盖多元应用场景</h2>
+        <div class="landing-scene-strip">
+          <span data-reveal style="--d:0">产品宣传</span><span data-reveal style="--d:1">广告短片</span><span data-reveal style="--d:2">品牌创意</span><span data-reveal style="--d:3">电商展示</span><span data-reveal style="--d:4">社交媒体</span><span data-reveal style="--d:5">故事分镜</span>
+        </div>
+      </section>
+
+      <div id="docs"></div>
+      <div id="about"></div>
+      <section class="landing-faq" id="faq">
+        <div class="landing-section-heading landing-faq-heading">
+          <span class="landing-section-kicker">ABOUT &amp; FAQ</span>
+          <h2>关于盈倍云与常见问题</h2>
+          <p>由盈倍云运营，专注 Seedance AI 视频生成与商业化 API 交付。</p>
+        </div>
+        <div class="landing-faq-grid">
+          <article>
+            <h3>如何计费？任务失败会扣费吗？</h3>
+            <p>所有模型按实际输出 Token 以人民币结算，提交任务时先预冻结估算额度，生成后多退少补；审核拒绝、参数错误等失败任务实扣 ¥0，冻结额度全额退回。</p>
+          </article>
+          <article>
+            <h3>4 款 Seedance 模型怎么选？</h3>
+            <p>需要 15 秒内成片或 duration=-1 选 <code>doubao-seedance-2-0-260128</code>；需要 30 秒长视频或 Draft/编辑选 <code>2-5-260628</code>；注重成片观感可直接选 <code>2.0-adv</code> / <code>2.5-adv</code> 画质增强版。当前分辨率最高 1080p，4k 暂不开放。</p>
+          </article>
+          <article>
+            <h3>如何通过 API 接入我的业务系统？</h3>
+            <p>登录后创建 API Key（支持模型白名单），向 <code>/api/v3/contents/generations/tasks</code> 提交异步视频任务并轮询结果即可，完整示例见 <a href="/docs.html">文档中心</a>。</p>
+          </article>
+          <article>
+            <h3>平台合规与数据安全如何保障？</h3>
+            <p>平台具备完整 ICP 备案与增值电信业务经营许可证（YOUR_LICENSE_NUMBER），API Key 独立隔离、用量与账单全链路留痕，支持个人与企业稳定商用。</p>
+          </article>
+        </div>
+      </section>
+      <footer class="landing-footer">
+        <div class="landing-footer-brand">
+          <img src="/assets/favicon.svg" alt="盈倍云" />
+          <div><strong>盈倍云</strong><small>Seedance 视频生成与商业化平台</small></div>
+        </div>
+        <div class="landing-footer-meta">
+          <p>© 2026 盈倍云</p>
+          <a href="/license.html" target="_blank" rel="noopener noreferrer">增值电信业务经营许可证：YOUR_LICENSE_NUMBER</a>
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">YOUR_ICP_NUMBER</a>
+        </div>
+      </footer>
+
+      <div id="authOverlay" class="modal-overlay">
+        <div class="auth-modal">
+          <button type="button" id="authClose" class="auth-close" aria-label="关闭">✕</button>
+          <form id="loginForm" class="login-panel">
+            <div class="login-copy">
+              <p class="eyebrow">Welcome Back</p>
+              <h1>登录盈倍云</h1>
+              <p class="muted">输入邮箱与密码，进入你的 AI 工作台。</p>
+            </div>
+            <label>
+              邮箱
+              <input name="email" type="email" required />
+            </label>
+            <label>
+              密码
+              <input name="password" type="password" required />
+            </label>
+            <button type="submit">用户登录</button>
+            <div class="link-row">
+              <button type="button" id="showRegister" class="link-button">注册账号</button>
+              <button type="button" id="showForgot" class="link-button">忘记密码</button>
+            </div>
+            <p id="loginError" class="error"></p>
+          </form>
+          <form id="registerForm" class="login-panel hidden">
+            <div>
+              <p class="eyebrow">Create Account</p>
+              <h1>注册用户</h1>
+              <p class="muted">注册后可进入用户中心充值余额、查看余额并生成 API Key。</p>
+            </div>
+            <label>邮箱<input name="email" type="email" required /></label>
+            <label>密码<input name="password" type="password" minlength="8" required /></label>
+            <label class="register-code">验证码<span class="code-row"><input name="code" inputmode="numeric" minlength="6" maxlength="6" /><button type="button" id="sendCodeBtn" class="mini">获取验证码</button></span></label>
+            <button type="submit">注册并登录</button>
+            <button type="button" class="secondary backLogin">返回登录</button>
+            <p id="registerError" class="error"></p>
+          </form>
+          <form id="forgotForm" class="login-panel hidden">
+            <div>
+              <p class="eyebrow">Password</p>
+              <h1>忘记密码</h1>
+              <p class="muted">输入注册邮箱提交重置请求；如未收到重置邮件，请联系客服协助处理。</p>
+            </div>
+            <label>邮箱<input name="email" type="email" required /></label>
+            <button type="submit">提交重置请求</button>
+            <button type="button" class="secondary backLogin">返回登录</button>
+            <div id="forgotResult" class="key-box hidden"></div>
+            <p id="forgotError" class="error"></p>
+          </form>
+        </div>
+      </div>
+
+      <form id="adminLoginForm" class="admin-login-panel hidden">
+        <div>
+          <p class="eyebrow">Admin</p>
+          <h3>管理登录</h3>
+        </div>
+        <label>账号<input name="email" type="email" value="admin@local" required /></label>
+        <label>密码<input name="password" type="password" required /></label>
+        <button type="submit">进入后台</button>
+        <button id="hideAdminLogin" type="button" class="secondary">收起</button>
+        <p id="adminLoginError" class="error"></p>
+      </form>
+    </div>
+
+    <div id="adminApp" class="app hidden">
+      <header class="topnav" data-topnav="admin">
+        <div class="topnav-brand">
+          <img src="/assets/favicon.svg" alt="盈倍云" />
+          <strong id="brandName">盈倍云</strong>
+        </div>
+        <nav class="topnav-links">
+          <button class="nav active" data-view="dashboard">总览</button>
+          <button class="nav" data-view="users">用户中心</button>
+          <button class="nav" data-view="plans">充值设置</button>
+          <button class="nav" data-view="agents">智能体管理</button>
+          <button class="nav" data-view="kb">知识库</button>
+          <button class="nav" data-view="billing">充值订单</button>
+          <button class="nav" data-view="finance-monitor">财务监控</button>
+          <button class="nav" data-view="usage">计费用量</button>
+          <button class="nav" data-view="support-mgr">智能客服</button>
+          <button class="nav" data-view="settings">后台设置</button>
+        </nav>
+        <div class="topnav-actions">
+          <button id="refreshBtn" class="secondary">刷新</button>
+          <button class="logoutBtn secondary">退出</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h2 id="viewTitle">总览</h2>
+            <p id="viewSubTitle">Seedance 视频生成平台商业化数据面板</p>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view">
+          <div class="metrics">
+            <article><small>用户数</small><strong id="mUsers">0</strong></article>
+            <article><small>待审核</small><strong id="mPending">0</strong></article>
+            <article><small>消费确认收入</small><strong id="mRevenue">0</strong></article>
+            <article><small>用户余额</small><strong id="mBalance">0</strong></article>
+          </div>
+          <div class="grid two">
+            <section class="panel">
+              <div class="panel-head"><h3>快速余额充值</h3></div>
+              <form id="rechargeForm" class="form-grid">
+                <label>用户<select name="userId" required></select></label>
+                <label>充值金额<input name="amount" type="number" min="0.01" step="0.01" value="99" required /></label>
+                <label>入账性质<select name="fundingSource" required><option value="adjustment">余额调整 / 赠送（不计实收）</option><option value="offline_payment">线下收款（计入实收）</option></select></label>
+                <label>支付参考号<input name="tradeNo" placeholder="线下收款时必填" /></label>
+                <label>备注<input name="note" placeholder="调整原因 / 收款说明" /></label>
+                <button type="submit">确认入账</button>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h3>最近操作</h3></div>
+              <div id="auditList" class="list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="users" class="view hidden">
+          <section class="panel">
+            <div class="panel-head"><h3>创建用户</h3></div>
+            <form id="userForm" class="form-row">
+              <input name="email" type="email" placeholder="user@example.com" required />
+              <input name="name" placeholder="用户名称" />
+              <input name="password" placeholder="留空自动生成密码" />
+              <input name="balance" type="number" placeholder="初始 Token" />
+              <button type="submit">创建</button>
+            </form>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>用户列表</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>用户</th><th>状态</th><th>余额</th><th>累计充值</th><th>API Key</th><th>创建时间</th><th>操作</th></tr></thead>
+                <tbody id="usersTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <div id="deleteUserOverlay" class="modal-overlay">
+          <div class="auth-modal admin-delete-user-modal" role="dialog" aria-modal="true" aria-labelledby="deleteUserTitle">
+            <button type="button" id="deleteUserClose" class="auth-close" aria-label="关闭">✕</button>
+            <p class="admin-delete-user-kicker">账户管理</p>
+            <h3 id="deleteUserTitle">删除账户</h3>
+            <p class="admin-delete-user-copy">即将删除 <strong id="deleteUserEmail"></strong>。删除后该账户将无法登录，所有 API Key 立即停用；历史订单和用量底账会保留。</p>
+            <form id="deleteUserForm" class="form-grid">
+              <input type="hidden" name="userId" />
+              <label class="wide">再次输入管理员登录密码
+                <input name="password" type="password" autocomplete="current-password" required placeholder="管理员登录密码" />
+              </label>
+              <p id="deleteUserError" class="error wide" role="alert"></p>
+              <div class="setting-actions wide">
+                <button type="submit" class="danger">确认删除</button>
+                <button type="button" id="deleteUserCancel" class="secondary">取消</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <section id="plans" class="view hidden admin-recharge-settings">
+          <div class="admin-recharge-summary">
+            <article><small>计费模式</small><strong>按量计费</strong><span>不再售卖固定套餐</span></article>
+            <article><small>充值到账</small><strong>1 : 1</strong><span>充值 ¥1 即到账 ¥1 余额</span></article>
+            <article><small>扣费方式</small><strong>按实际用量</strong><span>模型调用后从余额扣除</span></article>
+          </div>
+          <div class="admin-recharge-layout">
+            <section class="panel admin-recharge-config-card">
+              <div class="panel-head"><div><h3>用户端充值设置</h3><p class="section-hint">这里的快捷金额和说明会同步到用户“余额充值”页面。</p></div></div>
+              <form id="rechargeSettingsForm" class="form-grid">
+                <label class="wide">快捷充值金额
+                  <input name="amounts" required placeholder="10, 50, 100, 1000, 2000, 5000, 10000" />
+                  <small>使用逗号分隔，最多 8 个金额；用户仍可输入其它金额。</small>
+                </label>
+                <label>默认选中金额
+                  <select name="defaultAmount" id="adminRechargeDefault" required></select>
+                </label>
+                <label class="wide">充值说明
+                  <textarea name="rechargeNotice" rows="4" maxlength="300" required></textarea>
+                </label>
+                <div class="setting-actions wide"><button type="submit">保存充值设置</button></div>
+              </form>
+            </section>
+            <section class="panel admin-recharge-preview-card">
+              <div class="panel-head"><div><h3>用户端效果预览</h3><p class="section-hint">与用户充值页面保持一致，仅用于预览。</p></div><span class="admin-recharge-live">实时同步</span></div>
+              <div class="admin-recharge-preview">
+                <h4>选择充值金额</h4>
+                <div id="adminRechargeAmountPreview" class="admin-recharge-amounts"></div>
+                <h4>支付方式</h4>
+                <div class="admin-recharge-payments">
+                  <article><span class="admin-pay-logo alipay">支</span><div><strong>支付宝</strong><small id="adminAlipayStatus">读取配置中</small></div></article>
+                  <article><span class="admin-pay-logo wechat">微</span><div><strong>微信支付</strong><small id="adminWechatStatus">读取配置中</small></div></article>
+                </div>
+                <div class="admin-recharge-payable">默认应付 <strong id="adminRechargePayable">¥0.00</strong></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="billing" class="view hidden">
+          <section class="panel">
+            <div class="panel-head"><h3>充值与消费订单</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>订单</th><th>用户</th><th>订单类型</th><th>订单内容</th><th>金额</th><th>额度</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="ordersTable"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>发票审批</h3><span class="muted">先审批付款用户提交的开票需求，通过后再开具电子发票</span></div>
+            <div class="batch-bar" style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="muted" style="font-size:13px">批量(仅待审批):</span>
+              <button type="button" class="mini" id="invBatchApprove">批量通过</button>
+              <button type="button" class="mini" id="invBatchReject">批量驳回</button>
+              <span class="muted" id="invBatchInfo" style="font-size:12px"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th style="width:28px"><input type="checkbox" id="invSelectAll" title="全选待审批" /></th><th>申请</th><th>用户</th><th>订单</th><th>抬头</th><th>金额</th><th>接收邮箱</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="invoicesTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="finance-monitor" class="view hidden">
+          <div class="finance-monitor">
+            <div class="fm-commandbar">
+              <div>
+                <span class="fm-live"><i></i>实时数据源已连接</span>
+                <small id="fmUpdatedAt">等待首次同步</small>
+              </div>
+              <div class="fm-actions">
+                <label>统计周期
+                  <select id="fmDaysSelect">
+                    <option value="7">近 7 天</option>
+                    <option value="30" selected>近 30 天</option>
+                    <option value="90">近 90 天</option>
+                  </select>
+                </label>
+                <button id="fmRefreshBtn" type="button">立即刷新</button>
+              </div>
+            </div>
+
+            <div class="fm-metrics">
+              <article class="fm-metric"><small>今日实收</small><strong id="fmTodayReceived">¥0</strong><span>应收 <b id="fmTodayReceivable">¥0</b></span></article>
+              <article class="fm-metric"><small>今日开票</small><strong id="fmTodayInvoiced">¥0</strong><span>月度开票进度</span></article>
+              <article class="fm-metric"><small>今日 Token</small><strong id="fmTodayTokens">0</strong><span><b id="fmTodayCalls">0</b> 次调用</span></article>
+              <article class="fm-metric"><small>缓存命中率</small><strong id="fmCacheRate">0%</strong><span><b id="fmCacheTokens">0</b> 命中 Token</span></article>
+              <article class="fm-metric risk"><small>今日对账差额</small><strong id="fmTodayDifference">¥0</strong><span>计费额度 <b id="fmBilledQuota">0</b></span></article>
+            </div>
+
+            <div class="fm-layout">
+              <section class="fm-panel fm-trend-panel">
+                <div class="fm-panel-head"><div><h3>资金与 Token 走势</h3><p>应收、实收、开票及调用量按日归集</p></div><div class="fm-legend"><span class="receivable">应收</span><span class="received">实收</span><span class="token">Token</span></div></div>
+                <div id="financeTrendChart" class="fm-chart" role="img" aria-label="财务和 Token 趋势图"></div>
+              </section>
+              <section class="fm-panel fm-risk-panel">
+                <div class="fm-panel-head"><div><h3>对账风险</h3><p>自动识别待处理异常</p></div><strong id="fmRiskCount">0</strong></div>
+                <div id="fmRiskList" class="fm-risk-list"></div>
+              </section>
+              <section class="fm-panel fm-month-panel">
+                <div class="fm-panel-head"><div><h3>月结进度</h3><p id="fmMonthLabel">本月</p></div></div>
+                <div class="fm-progress-item"><div><span>回款率</span><b id="fmCollectionRate">0%</b></div><i><em id="fmCollectionBar"></em></i></div>
+                <div class="fm-progress-item gold"><div><span>开票率</span><b id="fmInvoiceRate">0%</b></div><i><em id="fmInvoiceBar"></em></i></div>
+                <dl class="fm-month-values"><div><dt>应收</dt><dd id="fmMonthReceivable">¥0</dd></div><div><dt>实收</dt><dd id="fmMonthReceived">¥0</dd></div><div><dt>开票</dt><dd id="fmMonthInvoiced">¥0</dd></div></dl>
+              </section>
+              <section class="fm-panel fm-token-panel">
+                <div class="fm-panel-head"><div><h3>今日 Token 构成</h3><p>输入、输出（含思考）与缓存复用</p></div></div>
+                <div id="fmTokenMix" class="fm-token-mix"></div>
+              </section>
+            </div>
+
+            <section class="fm-panel fm-ledger-panel">
+              <div class="fm-panel-head"><div><h3>日清台账</h3><p>数据来自订单、发票与模型网关日志</p></div></div>
+              <div class="table-wrap"><table class="fm-ledger"><thead><tr><th>日期</th><th>应收</th><th>实收</th><th>开票</th><th>调用次数</th><th>Token</th><th>缓存命中</th><th>计费额度</th></tr></thead><tbody id="fmDailyRows"></tbody></table></div>
+            </section>
+          </div>
+
+          <!-- 明细 Tab 区(对应 Excel 表自动采集部分) -->
+          <div class="fm-detail-section">
+            <div class="fm-detail-tabs">
+              <button type="button" class="fm-detail-tab active" data-fm-tab="overview">概览</button>
+              <button type="button" class="fm-detail-tab" data-fm-tab="token-logs">调用日志</button>
+              <button type="button" class="fm-detail-tab" data-fm-tab="tech-daily">技术日报</button>
+              <button type="button" class="fm-detail-tab" data-fm-tab="profit">毛利核算</button>
+              <button type="button" class="fm-detail-tab" data-fm-tab="cashier">收银明细</button>
+              <button type="button" class="fm-detail-tab" data-fm-tab="invoices">开票明细</button>
+            </div>
+            <div class="fm-detail-toolbar">
+              <label>开始 <input type="date" id="fmDateStart" /></label>
+              <label>结束 <input type="date" id="fmDateEnd" /></label>
+              <select id="fmModelFilter" class="fm-model-filter"><option value="">全部模型</option></select>
+              <button type="button" id="fmDetailRefreshBtn" class="secondary">查询</button>
+              <button type="button" id="fmExportBtn" class="fm-export-btn">📥 导出 Excel</button>
+            </div>
+            <div id="fmDetailTable" class="fm-detail-table-wrap"></div>
+          </div>
+        </section>
+
+        <section id="usage" class="view hidden">
+          <section class="panel">
+            <div class="panel-head"><h3>模拟扣费</h3></div>
+            <form id="usageForm" class="form-row">
+              <select name="userId" required></select>
+              <input name="model" value="doubao-seedance-2.0-adv" required />
+              <input name="promptTokens" type="number" min="0" value="1000" />
+              <input name="completionTokens" type="number" min="0" value="500" />
+              <input name="cost" type="number" min="1" value="300" required />
+              <button type="submit">记录用量</button>
+            </form>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>本地媒体用量记录</h3><span class="muted">模型调用取 New API 日志；搜索费用并入对话模型，媒体按任务入账</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>用户</th><th>模型</th><th>类型</th><th>输入</th><th>输出（含思考）</th><th>扣费</th><th>时间</th></tr></thead>
+                <tbody id="usageTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="support-mgr" class="view hidden">
+          <div class="support-admin-metrics">
+            <article><small>知识条目</small><strong id="samArticleCount">0</strong><span>全部标准问答</span></article>
+            <article><small>已发布</small><strong id="samActiveCount">0</strong><span id="samWorkflowCount">0 条待审核</span></article>
+            <article><small>未匹配问题</small><strong id="samUnmatchedCount">0</strong><span id="samUnmatchedTotal">累计出现 0 次</span></article>
+            <article><small>好评率</small><strong id="samPositiveRate">0%</strong><span id="samFeedbackCount">0 条评价</span></article>
+            <article><small>待处理人工请求</small><strong id="samOpenRequests">0</strong><span>需要人工跟进</span></article>
+          </div>
+          <section class="panel support-admin-panel">
+            <div class="panel-head support-admin-head">
+              <div><h3>客服知识库</h3><p>当前产品知识已对齐 4 个 Seedance 模型；更新后客服端将在 60 秒内自动同步。</p></div>
+              <div class="support-admin-tools">
+                <input id="supportKbSearch" type="search" placeholder="搜索问题或关键词" />
+                <select id="supportKbCategoryFilter"><option value="">全部分类</option></select>
+                <select id="supportKbVisibilityFilter"><option value="">全部可见性</option><option value="customer">客服公开</option><option value="internal">仅后台内部</option></select>
+                <select id="supportKbStatusFilter"><option value="">全部状态</option><option value="draft">草稿</option><option value="review">待审核</option><option value="published">已发布</option><option value="disabled">已停用</option></select>
+                <button type="button" id="supportKbNewBtn">+ 新增知识</button>
+              </div>
+            </div>
+            <div class="table-wrap"><table class="support-kb-table"><thead><tr><th>标准问题</th><th>分类</th><th>可见性</th><th>关键词</th><th>优先级</th><th>状态</th><th>更新时间</th><th>操作</th></tr></thead><tbody id="supportKbRows"></tbody></table></div>
+            <div id="supportKbEmpty" class="support-admin-empty hidden">没有符合条件的知识条目</div>
+          </section>
+          <div class="grid two support-admin-lower">
+            <section class="panel"><div class="panel-head"><div><h3>未匹配问题</h3><p>按出现次数排序，可直接转为知识草稿</p></div></div><div class="table-wrap"><table><thead><tr><th>用户问题</th><th>次数</th><th>最近出现</th><th>操作</th></tr></thead><tbody id="supportUnmatchedRows"></tbody></table></div></section>
+            <section class="panel"><div class="panel-head"><div><h3>最近评价</h3><p>查看用户对客服回答的真实反馈</p></div></div><div class="table-wrap"><table><thead><tr><th>评价</th><th>用户问题</th><th>匹配知识</th><th>时间</th></tr></thead><tbody id="supportFeedbackRows"></tbody></table></div></section>
+            <section class="panel"><div class="panel-head"><div><h3>人工客服请求</h3><p>分派、记录处理过程并向用户同步结果</p></div></div><div class="table-wrap"><table><thead><tr><th>编号 / 用户</th><th>问题</th><th>优先级</th><th>负责人</th><th>状态</th><th>操作</th></tr></thead><tbody id="supportRequestRows"></tbody></table></div></section>
+          </div>
+          <div id="supportKbOverlay" class="modal-overlay">
+            <div class="auth-modal support-kb-modal">
+              <button type="button" id="supportKbClose" class="auth-close" aria-label="关闭">✕</button>
+              <div class="support-kb-modal-title"><p>盈倍云智能客服</p><h3 id="supportKbFormTitle">新增知识</h3><span>清晰的问题、关键词和答案会提高匹配准确率。</span></div>
+              <form id="supportKbForm" class="form-grid">
+                <input type="hidden" name="id" />
+                <label>分类<select name="category" id="supportKbCategory" required></select></label>
+                <label>可见性<select name="visibility"><option value="customer">客服公开</option><option value="internal">仅后台内部</option></select></label>
+                <label>发布状态<select name="status"><option value="draft">草稿</option><option value="review">待审核</option><option value="published">申请发布</option><option value="disabled">停用</option></select></label>
+                <label>优先级<input name="priority" type="number" min="0" max="999" value="50" /></label>
+                <label class="wide">标准问题<input name="question" maxlength="160" placeholder="例如：如何创建 API Key？" required /></label>
+                <label class="wide">匹配关键词<input name="keywords" maxlength="500" placeholder="使用逗号分隔，例如：API Key，密钥，接口接入" /></label>
+                <label class="wide">标准答案<textarea name="answer" rows="8" maxlength="4000" placeholder="提供准确、可直接展示给用户的回答" required></textarea></label>
+                <label class="support-admin-check"><input name="quick" type="checkbox" /> 显示为常见问题快捷入口</label>
+                <label class="support-admin-check"><input name="handoff" type="checkbox" /> 回答后显示“联系人工客服”</label>
+                <div class="setting-actions wide"><button type="submit" id="supportKbSaveBtn">保存知识</button><button type="button" id="supportKbCancelBtn" class="secondary">取消</button></div>
+              </form>
+            </div>
+          </div>
+          <div id="supportVersionOverlay" class="modal-overlay"><div class="auth-modal support-kb-modal"><button type="button" id="supportVersionClose" class="auth-close" aria-label="关闭">✕</button><div class="support-kb-modal-title"><p>知识治理</p><h3>版本记录</h3><span>选择历史版本可恢复问题、答案与发布状态。</span></div><div id="supportVersionList" class="support-version-list"></div></div></div>
+          <div id="supportTicketOverlay" class="modal-overlay"><div class="auth-modal support-kb-modal"><button type="button" id="supportTicketAdminClose" class="auth-close" aria-label="关闭">✕</button><div class="support-kb-modal-title"><p>人工客服</p><h3 id="supportTicketAdminTitle">处理请求</h3><span id="supportTicketAdminUser"></span></div><form id="supportTicketAdminForm" class="form-grid"><input type="hidden" name="id" /><label>处理状态<select name="status"><option value="open">待处理</option><option value="in_progress">处理中</option><option value="waiting_user">等待用户</option><option value="resolved">已解决</option><option value="closed">已关闭</option></select></label><label>优先级<select name="priority"><option value="low">低</option><option value="normal">普通</option><option value="high">高</option><option value="urgent">紧急</option></select></label><label class="wide">负责人<input name="assignee" maxlength="120" placeholder="客服姓名或团队" /></label><label class="wide">内部备注<textarea name="adminNote" rows="4" maxlength="3000" placeholder="仅后台可见的处理记录"></textarea></label><label class="wide">处理结果<textarea name="resolution" rows="4" maxlength="3000" placeholder="用户可查看的处理结果"></textarea></label><div class="setting-actions wide"><button type="submit">保存处理结果</button><button type="button" id="supportTicketAdminCancel" class="secondary">取消</button></div></form></div></div>
+        </section>
+
+        <section id="settings" class="view hidden">
+          <section class="panel">
+            <div class="panel-head"><h3>平台设置</h3></div>
+            <form id="settingsForm" class="form-grid">
+              <label>平台名称<input name="appName" required /></label>
+              <label>币种<input name="currency" required /></label>
+              <label>New API 内部地址<input name="newApiBaseUrl" required /></label>
+              <label>对外 API 地址<input name="publicBaseUrl" required /></label>
+              <label class="wide">充值说明<input name="rechargeNotice" required /></label>
+              <label class="wide">上游模型选项<textarea name="upstreamModels" rows="5" placeholder="当前客户侧仅开放 Seedance 视频模型"></textarea></label>
+              <fieldset class="wide" style="border:1px solid #ddd;padding:12px 16px;border-radius:10px;margin:0">
+                <legend><strong>Chat Completions 默认参数</strong></legend>
+                <label class="wide">渠道/用户默认参数 JSON<textarea name="chatDefaultsJson" rows="10" spellcheck="false" placeholder='{"temperature":0.7,"top_p":1,"max_tokens":600}'></textarea></label>
+              </fieldset>
+              <fieldset class="wide" style="border:1px solid #ddd;padding:12px 16px;border-radius:10px;margin:0">
+                <legend><strong>在线支付(易支付 EPay)</strong></legend>
+                <label class="wide" style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="epayEnabled" value="true" /> 启用易支付在线充值(关闭则回退人工审核)</label>
+                <label class="wide">易支付接口地址<input name="epayApiUrl" placeholder="https://pay.xxx.com/submit.php" /></label>
+                <label>商户 PID<input name="epayPid" /></label>
+                <label>商户密钥 KEY<input name="epayKey" type="password" placeholder="留空表示不修改(已设置)" /></label>
+                <label>默认支付通道
+                  <select name="epayType">
+                    <option value="alipay">支付宝 alipay</option>
+                    <option value="wxpay">微信 wxpay</option>
+                    <option value="qqpay">QQ 钱包 qqpay</option>
+                    <option value="bank">网银 bank</option>
+                  </select>
+                </label>
+                <label class="wide">异步通知 notify_url<input name="epayNotifyUrl" placeholder="http://服务器IP:3002/api/payment/epay/notify" /></label>
+                <label class="wide">同步跳转 return_url<input name="epayReturnUrl" placeholder="http://服务器IP:3002/api/payment/epay/return" /></label>
+              </fieldset>
+              <fieldset class="wide" style="border:1px solid #2c7be5;padding:12px 16px;border-radius:10px;margin:0">
+                <legend><strong>支付宝官方直连(电脑网站支付)</strong></legend>
+                <label class="wide" style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="alipayEnabled" value="true" /> 启用支付宝官方直连(需配置应用私钥/支付宝公钥)</label>
+                <label>应用 APPID<input name="alipayAppId" placeholder="如 2021000000000000" /></label>
+                <label>网关环境
+                  <select name="alipayEndpoint">
+                    <option value="https://openapi.alipay.com">正式环境 openapi.alipay.com</option>
+                    <option value="https://openapi-sandbox.dl.alipaydev.com">沙箱环境 openapi-sandbox.dl.alipaydev.com</option>
+                  </select>
+                </label>
+                <label class="wide">应用私钥<input name="alipayAppPrivateKey" type="password" placeholder="留空表示不修改(已设置)" /></label>
+                <label class="wide">支付宝公钥<input name="alipayPublicKey" placeholder="用于验签回调" /></label>
+                <label class="wide">异步通知 notify_url<input name="alipayNotifyUrl" placeholder="https://www.ybyun.com.cn/api/payment/alipay/notify" /></label>
+                <label class="wide">同步跳转 return_url<input name="alipayReturnUrl" placeholder="https://www.ybyun.com.cn/api/payment/alipay/return" /></label>
+              </fieldset>
+              <fieldset class="wide" style="border:1px solid #07c160;padding:12px 16px;border-radius:10px;margin:0">
+                <legend><strong>微信支付 V3（Native 扫码）</strong></legend>
+                <label class="wide" style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="wechatEnabled" value="true" /> 启用微信支付(需配置商户号/证书/APIv3密钥)</label>
+                <label>应用 AppID<input name="wechatAppId" placeholder="公众号/小程序/移动应用 AppID" /></label>
+                <label>商户号 mch_id<input name="wechatMchId" placeholder="如 1900000001" /></label>
+                <label>证书序列号<input name="wechatSerialNo" placeholder="商户API证书序列号(十六进制)" /></label>
+                <label class="wide">APIv3 密钥<input name="wechatApiV3Key" type="password" placeholder="留空表示不修改(已设置)" /></label>
+                <label class="wide">商户 API 私钥<textarea name="wechatPrivateKey" rows="4" spellcheck="false" placeholder="留空表示不修改(已设置)。粘贴 apiclient_key.pem 内容" style="font-family:monospace;font-size:12px"></textarea></label>
+                <label class="wide">微信支付平台证书<textarea name="wechatPlatformCert" rows="4" spellcheck="false" placeholder="留空表示不修改(已设置)。验签回调用;HTTP裸IP下无回调可空" style="font-family:monospace;font-size:12px"></textarea></label>
+                <label class="wide">异步通知 notify_url<input name="wechatNotifyUrl" placeholder="需HTTPS: https://www.ybyun.com.cn/api/payment/wechat/notify" /></label>
+              </fieldset>
+              <fieldset class="wide" style="border:1px solid #ddd;padding:12px 16px;border-radius:10px;margin:0">
+                <legend><strong>注册邮箱验证码(SMTP)</strong></legend>
+                <label class="wide" style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="smtpEnabled" value="true" /> 启用邮箱验证码(关闭则注册不需要验证码)</label>
+                <label>SMTP 主机<input name="smtpHost" placeholder="smtp.qq.com" /></label>
+                <label>SMTP 端口<input name="smtpPort" type="number" placeholder="465" /></label>
+                <label>发件邮箱账号<input name="smtpUser" placeholder="xxxxx@qq.com" /></label>
+                <label>发件人地址<input name="smtpFrom" placeholder="留空则用发件账号" /></label>
+                <label class="wide">SMTP 授权码<input name="smtpPass" type="password" placeholder="留空表示不修改(已设置)" /></label>
+              </fieldset>
+              <div class="setting-actions wide">
+                <button type="submit">保存设置</button>
+                <button type="button" id="syncModelsBtn" class="secondary">同步 New API 模型</button>
+                <button type="button" id="configurePricingBtn" class="secondary">一键配置模型价格</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <!-- 知识库管理 -->
+        <section id="kb-mgr" class="view hidden">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>知识库管理 <span id="kbEmbeddingStatus" class="kb-status-badge"></span></h3>
+              <button type="button" id="newKbBtn" class="primary">+ 新建知识库</button>
+            </div>
+            <div id="kbMgrTable" class="agent-mgr-list"></div>
+          </section>
+          <!-- 知识库编辑表单 -->
+          <div id="kbEditOverlay" class="modal-overlay" style="display:none">
+            <div class="auth-modal" style="width:min(560px,94vw);max-height:88vh;overflow:auto">
+              <button type="button" class="auth-close" id="kbEditClose">✕</button>
+              <h3 id="kbEditTitle" style="margin:0 0 16px">新建知识库</h3>
+              <form id="kbEditForm" class="form-grid" style="gap:12px">
+                <input type="hidden" name="id" />
+                <label class="wide">名称<input name="name" placeholder="如：产品手册知识库" required /></label>
+                <label class="wide">简介<input name="description" placeholder="这个知识库包含什么内容" /></label>
+                <div class="setting-actions wide">
+                  <button type="submit">保存</button>
+                  <button type="button" id="kbCancelBtn" class="secondary">取消</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <!-- 文档管理 + 上传 -->
+          <div id="kbDocsOverlay" class="modal-overlay" style="display:none">
+            <div class="auth-modal" style="width:min(640px,94vw);max-height:88vh;overflow:auto">
+              <button type="button" class="auth-close" id="kbDocsClose">✕</button>
+              <h3 id="kbDocsTitle" style="margin:0 0 16px">知识库文档</h3>
+              <div style="margin-bottom:16px">
+                <label class="kb-upload-zone">
+                  <input type="file" id="kbFileInput" accept=".txt,.md,.pdf,.docx,.xlsx,.csv" style="display:none" />
+                  <span>📄 点击或拖拽上传文档(PDF/Word/Excel/TXT)</span>
+                </label>
+                <div id="kbUploadProgress" class="kb-upload-progress hidden"></div>
+              </div>
+              <div id="kbDocsList" class="kb-docs-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="agents-mgr" class="view hidden">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>智能体管理</h3>
+              <button type="button" id="newAgentBtn" class="primary">+ 新建智能体</button>
+            </div>
+            <div id="agentMgrTable" class="agent-mgr-list"></div>
+          </section>
+          <!-- 智能体编辑表单(模态) -->
+          <div id="agentEditOverlay" class="modal-overlay" style="display:none">
+            <div class="auth-modal" style="width:min(560px,94vw);max-height:88vh;overflow:auto">
+              <button type="button" class="auth-close" id="agentEditClose">✕</button>
+              <h3 id="agentEditTitle" style="margin:0 0 16px">新建智能体</h3>
+              <form id="agentEditForm" class="form-grid" style="gap:12px">
+                <input type="hidden" name="id" />
+                <label>名称<input name="name" placeholder="如：代码助手" required /></label>
+                <label>头像(emoji)<input name="avatar" placeholder="🤖" style="max-width:60px" /></label>
+                <label>分类
+                  <select name="category" id="agentCategorySelect"></select>
+                </label>
+                <label>状态
+                  <select name="status"><option value="draft">草稿</option><option value="published">已发布</option><option value="offline">已下线</option></select>
+                </label>
+                <label>指定模型(可选,留空则用用户选择的模型)
+                  <select name="model" id="agentModelSelect"><option value="">默认</option></select>
+                </label>
+                <label>温度<input name="temperature" type="number" min="0" max="2" step="0.1" placeholder="留空用默认" /></label>
+                <label class="wide agent-tools-toggle"><input type="checkbox" name="enableTools" checked /> 启用工具调用(联网搜索/网页读取/计算器/时间查询)</label>
+                <label class="wide">绑定知识库(RAG,可选)
+                  <select name="knowledgeBaseId" id="agentKbSelect"><option value="">不绑定</option></select>
+                </label>
+                <label class="wide">简介<input name="description" placeholder="一句话介绍这个智能体的用途" /></label>
+                <label class="wide">开场白(可选)<input name="welcomeMessage" placeholder="用户进入对话时自动发送的欢迎语" /></label>
+                <label class="wide">System Prompt(角色设定/行为约束)<textarea name="systemPrompt" rows="6" spellcheck="false" placeholder="你是一位资深的编程助手…" style="font-family:monospace;font-size:13px"></textarea></label>
+                <div class="setting-actions wide">
+                  <button type="submit">保存</button>
+                  <button type="button" id="agentCancelBtn" class="secondary">取消</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="customerApp" class="portal hidden">
+      <header class="topnav" data-topnav="customer">
+        <div class="topnav-brand">
+          <img src="/assets/favicon.svg" alt="盈倍云" />
+          <strong id="cBrandName">盈倍云</strong>
+          <span id="mobileViewLabel" class="mobile-view-label">模型广场</span>
+          <button type="button" id="navToggleBtn" class="nav-toggle-btn" title="收起导航" aria-label="收起导航" aria-expanded="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9 4v16"/></svg>
+          </button>
+        </div>
+        <div id="mobileNavDrawer" class="topnav-drawer">
+        <nav class="topnav-links" aria-label="平台导航">
+          <button class="customer-nav active" data-cview="home">工作台</button>
+          <button class="customer-nav" data-cview="square">模型广场</button>
+          <button class="customer-nav" data-cview="media">视频生成</button>
+          <!-- 智能体入口暂时隐藏，需要时去掉 hidden 即可 --><button class="customer-nav" data-cview="agents" hidden>智能体</button>
+          <button class="customer-nav" data-cview="chat" hidden>模型对话</button>
+          <button class="customer-nav" data-cview="usage">余额充值</button>
+          <button class="customer-nav" data-cview="account">账户中心</button>
+        </nav>
+        <div class="topnav-actions">
+          <div class="balance-group">
+            <div class="balance-chip"><span>账户余额</span><strong id="cBalance">¥0.00</strong></div>
+          </div>
+          <button class="logoutBtn secondary">退出</button>
+        </div>
+        </div>
+      </header>
+      <button type="button" id="mobileNavBackdrop" class="mobile-nav-backdrop" aria-label="关闭导航"></button>
+
+      <main class="portal-main">
+        <header class="portal-topbar">
+          <div>
+            <p class="eyebrow">API Console</p>
+            <h2 id="cViewTitle">平台首页</h2>
+            <p id="cViewSubTitle">使用 4 个 Seedance 模型，一套平台管理视频任务、密钥和计费。</p>
+          </div>
+        </header>
+
+        <section id="c-home" class="customer-view">
+          <section class="marketing-hero marketing-hero-fx">
+            <canvas id="homeFx" class="hero-fx" aria-hidden="true"></canvas>
+            <div class="marketing-hero-inner">
+              <p class="eyebrow">Yingbei Cloud · AI 视频生成平台</p>
+              <h1 id="cWelcome" class="hero-title">欢迎回来</h1>
+              <p>统一接入 Seedance 与画质增强版，集中管理密钥、任务、用量和余额。</p>
+              <div class="hero-actions">
+                <button type="button" class="jump-view" data-cview="media">开始制作视频</button>
+                <button type="button" class="jump-view secondary" data-cview="account" data-account-tab="account-keys">创建 API Key</button>
+              </div>
+            </div>
+            <div class="landing-vendors" aria-label="模型厂商">
+              <div class="vendors-track">
+                <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.0" />Seedance 2.0</span>
+                <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.0 Fast" />Seedance 2.0 Fast</span>
+                <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.0 Mini" />Seedance 2.0 Mini</span>
+                <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.5" />Seedance 2.5</span>
+                <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.0 画质增强版" />Seedance 2.0 画质增强版</span>
+                <span><img src="/assets/vendor-seedance.png?v=online0817c" alt="Seedance 2.5 画质增强版" />Seedance 2.5 画质增强版</span>
+              </div>
+            </div>
+          </section>
+          <div class="metrics customer-metrics">
+            <article><small>API Key</small><strong id="cMetricKeys">0</strong></article>
+            <article><small>可用模型</small><strong id="cMetricModels">0</strong></article>
+            <article><small>充值订单</small><strong id="cMetricOrders">0</strong></article>
+            <article><small>已消费</small><strong id="cMetricUsage">0</strong></article>
+          </div>
+          <section class="panel">
+            <div class="panel-head"><h3>快速入口</h3></div>
+            <div class="quick-grid">
+              <button type="button" class="quick-card jump-view" data-cview="account" data-account-tab="account-keys">生成密钥<span>创建 API 调用密钥</span></button>
+              <button type="button" class="quick-card jump-view" data-cview="usage">余额充值<span>余额充值与用量明细</span></button>
+            </div>
+          </section>
+          <section class="vendor-section">
+            <div class="panel-head"><div><h3>已接入模型厂商</h3><p class="section-hint">按厂商浏览当前可用模型，也可以直接进入模型广场比较价格与能力。</p></div><button type="button" class="secondary mini jump-view" data-cview="square">浏览模型广场 →</button></div>
+            <div id="vendorGrid" class="vendor-grid"></div>
+          </section>
+        </section>
+
+        <section id="c-vendor-models" class="customer-view hidden">
+          <section class="panel">
+            <div class="panel-head">
+              <div class="vendor-models-header">
+                <button type="button" id="backToHome" class="secondary mini">← 返回工作台</button>
+                <div class="vendor-models-title">
+                  <img id="vendorModelIcon" src="/assets/vendor-seedance.png?v=online0817c" alt="" />
+                  <h3 id="vendorModelName">厂商模型</h3>
+                </div>
+              </div>
+              <span id="vendorModelCount" class="muted"></span>
+            </div>
+            <div id="vendorModelGrid" class="vendor-model-grid"></div>
+          </section>
+        </section>
+
+        <section id="c-square" class="customer-view hidden">
+          <div class="ms-hero">
+            <div class="ms-hero-inner">
+              <p class="ms-hero-eyebrow">Model Hub</p>
+              <h2 class="ms-hero-title">4 个 Seedance 模型，一个平台</h2>
+              <p class="ms-hero-sub">统一使用 Seedance 与画质增强版，按实际用量精确计费。</p>
+              <div class="ms-hero-stats">
+                <div class="ms-hero-stat"><strong id="msStatModels">3</strong><small>已接入模型</small></div>
+                <div class="ms-hero-divider"></div>
+                <div class="ms-hero-stat"><strong id="msStatVendors">1</strong><small>模型厂商</small></div>
+                <div class="ms-hero-divider"></div>
+                <div class="ms-hero-stat"><strong>30 秒</strong><small>最大时长</small></div>
+              </div>
+            </div>
+          </div>
+          <section class="panel">
+            <div class="panel-head">
+              <h3>全部模型</h3>
+              <input id="modelSquareSearch" class="ms-search" type="search" placeholder="搜索模型名称…" />
+            </div>
+            <div id="modelSquareGrid" class="ms-grid"></div>
+          </section>
+        </section>
+
+        <section id="c-agents" class="customer-view hidden">
+          <div class="ms-hero" style="background:linear-gradient(135deg,#1a0820 0%,#2d0a3d 50%,#1e0a30 100%);margin-bottom:20px;padding:36px 28px;border-radius:16px;text-align:center">
+            <p style="margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f0abfc">Agent Hub</p>
+            <h2 style="margin:0 0 10px;font-size:clamp(22px,3vw,30px);font-weight:800;background:linear-gradient(110deg,#fff,#f0abfc,#e879f9,#fff);-webkit-background-clip:text;background-clip:text;color:transparent">智能体中心</h2>
+            <p style="margin:0 auto;max-width:520px;font-size:14px;line-height:1.7;color:#c4a0d8">选择场景化智能体，一键开启专属 AI 对话。代码助手、文案写手、翻译专家……</p>
+          </div>
+          <section class="panel">
+            <div class="panel-head">
+              <h3>可用智能体</h3>
+              <input id="agentSearch" class="ms-search" type="search" placeholder="搜索智能体…" />
+            </div>
+            <div id="agentGrid" class="agent-grid"></div>
+          </section>
+        </section>
+
+        <section id="c-media" class="customer-view hidden">
+          <div class="media-hub">
+            <div class="media-hub-hero">
+              <div>
+                <p class="eyebrow" id="mediaHubEyebrow">视频生成</p>
+                <h2>Seedance 视频创作</h2>
+                <p id="mediaHubDescription">选择 Seedance 模型生成视频，按实际用量以人民币结算，任务状态会自动刷新。</p>
+              </div>
+              <div class="media-upstream-badge" id="mediaHubBadge">Seedance</div>
+            </div>
+            <div class="media-tabs" role="tablist" aria-label="媒体创作类型">
+              <button type="button" class="media-tab" data-media-tab="image" style="display:none">图片生成</button>
+              <button type="button" class="media-tab active" data-media-tab="video">视频生成</button>
+            </div>
+            <section class="media-panel hidden" data-media-panel="image" style="display:none">
+              <form id="mediaImageForm" class="media-form">
+                <div class="media-form-head"><div><h3>图片生成</h3><p>输入画面、风格和构图要求，可选上传参考图。</p></div><span class="media-pill">Image</span></div>
+                <div class="media-form-grid">
+                  <label>模型<select id="mediaImageModel" name="model"></select></label>
+                  <label>图像尺寸<select id="mediaImageSize" name="size"><option value="1024x1024">1024×1024 · 1:1</option><option value="1536x1024">1536×1024 · 3:2</option><option value="1792x1024">1792×1024 · 横向</option><option value="1024x1536">1024×1536 · 2:3</option><option value="1024x1792">1024×1792 · 竖向</option><option value="1344x768">1344×768 · 16:9</option><option value="768x1344">768×1344 · 9:16</option><option value="1248x832">1248×832 · 3:2</option><option value="832x1248">832×1248 · 2:3</option><option value="1184x864">1184×864 · 4:3</option><option value="864x1184">864×1184 · 3:4</option><option value="1152x896">1152×896 · 4:3</option><option value="896x1152">896×1152 · 3:4</option><option value="1536x672">1536×672 · 超宽</option></select></label>
+                  <label class="wide">提示词<textarea id="mediaImagePrompt" name="prompt" rows="5" maxlength="4000" placeholder="例如：一只戴着飞行员护目镜的橘猫，在霓虹城市屋顶上眺望日出，卡通插画风，柔和光影"></textarea></label>
+                  <label class="wide media-file-field">参考图 URL（可选）<input id="mediaImageReference" name="referenceImage" type="url" inputmode="url" placeholder="https://example.com/reference.png"><small>必须填写可公开访问的图片 URL（JPG/PNG，不超过 10MB）。</small></label>
+                </div>
+                <div class="media-form-actions"><span id="mediaImageStatus" class="media-status" aria-live="polite"></span><button id="mediaImageSubmit" type="submit">生成图片</button></div>
+              </form>
+              <div id="mediaImageResult" class="media-result empty"><span>生成结果会显示在这里</span></div>
+            </section>
+            <section class="media-panel" data-media-panel="video">
+              <form id="mediaVideoForm" class="media-form">
+                <div class="media-form-head"><div><h3 id="mediaVideoTitle">视频生成</h3><p id="mediaVideoDescription">选择 Seedance 模型，填写提示词与参数，提交后自动刷新任务状态并预览结果。</p></div><span class="media-pill" id="mediaVideoBrand">Seedance</span></div>
+                <div class="media-form-grid">
+                  <label>模型<select id="mediaVideoModel" name="model"></select></label>
+                  <label>分辨率<select id="mediaVideoResolution" name="resolution"></select></label>
+                  <label>画面比例<select id="mediaVideoRatio" name="ratio"></select></label>
+                  <label>时长<select id="mediaVideoDuration" name="duration"></select></label>
+                  <label class="media-check-field"><span>生成声音</span><span class="media-check-row"><input id="mediaVideoAudio" name="generate_audio" type="checkbox" checked> <small>默认开启；关闭后通常略省 token</small></span></label>
+
+                  <div id="mediaVideoOfficialExtras" class="wide media-official-extras" hidden>
+                    <label class="media-check-field"><span>水印</span><span class="media-check-row"><input id="mediaVideoWatermark" type="checkbox"> <small>可选</small></span></label>
+                    <label class="media-check-field"><span>返回尾帧</span><span class="media-check-row"><input id="mediaVideoReturnLastFrame" type="checkbox"> <small>可选</small></span></label>
+                    <label class="media-check-field official-25-only"><span>Draft 预览</span><span class="media-check-row"><input id="mediaVideoDraft" type="checkbox"> <small>仅 Seedance 2.5，且须 480p</small></span></label>
+                    <label class="official-25-only">输出格式<select id="mediaVideoOutputFormat"><option value="">默认 mp4</option><option value="mp4">mp4</option><option value="mov">mov</option></select></label>
+                    <label class="official-25-only">任务类型引导<select id="mediaVideoOmniType"><option value="">auto（默认）</option><option value="auto">auto</option><option value="reference">reference 参考生成</option><option value="edit">edit 编辑（须 duration=-1、ratio=adaptive）</option><option value="extend">extend 延展（须 ratio=adaptive）</option></select></label>
+                    <label class="media-check-field"><span>允许联网搜索</span><span class="media-check-row"><input id="mediaVideoTools" type="checkbox"> <small>可选，仅 Seedance 2.0 / 2.5。按实际检索次数计费，0 次不另计</small></span></label>
+                    <label class="wide official-25-only">从 Draft 生成成片（可选）<input id="mediaVideoDraftTaskId" type="text" placeholder="已成功的 Draft 任务 ID，例如 media_…" autocomplete="off"><small>填写后不要再传提示词、参考素材、时长、比例、种子、声音和水印。分辨率请选 1080p 或保持默认。</small></label>
+                  </div>
+                  <div class="wide media-video-model-meta"><p id="mediaVideoCapabilities"></p><p id="mediaVideoPriceHint" class="media-price-hint"></p></div>
+                  <label class="wide" id="mediaVideoPromptField"><span id="mediaVideoPromptLabel">提示词</span>
+                    <div class="media-prompt-shell">
+                      <div id="mediaVideoPromptEditor" class="media-prompt-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="mediaVideoPromptLabel" data-placeholder="例如：参考 @图片1 的卡通形象作为主角，镜头从城市街角缓慢推进……"></div>
+                      <textarea id="mediaVideoPrompt" name="prompt" rows="5" maxlength="5000" hidden></textarea>
+                    </div>
+                    <div id="mediaVideoPromptInsert" class="media-prompt-insert" hidden></div>
+                    <small id="mediaVideoPromptHint">在提示词里用 @图片1、@视频1、@音频1 引用下方已添加的素材（编号按同类素材从上到下的顺序，从 1 起），并写明每份素材的用途，例如角色、场景、运镜或配乐。可先为素材填写简称再点「插入引用」，提交时会写成 简称@图片1。已有参考素材时可以不写提示词；从 Draft 生成成片时请留空。</small>
+                  </label>
+                  <label>随机种子（可选）<input id="mediaVideoSeed" type="number" min="-1" max="4294967295" step="1" placeholder="不填则由模型随机"><small>范围 -1 到 4294967295 的整数。</small></label>
+                  <label class="media-check-field media-adv-only" hidden><span>固定镜头</span><span class="media-check-row"><input id="mediaVideoCameraFixed" type="checkbox"> <small>仅画质增强版可选</small></span></label>
+                  <div class="wide yby-assets-workbench">
+                  <div id="mediaVideoAssets" class="media-video-assets">
+                    <p id="mediaVideoMixHint" class="media-asset-mix-hint" hidden>图生视频的首帧或首尾帧，与参考图 / 参考视频 / 参考音频是互斥场景，不能混用。若同时提交，接口会返回 400，不会创建任务或扣费。</p>
+                    <div class="media-asset-block">
+                      <div class="media-asset-head"><strong>参考图<span class="media-asset-head-note">首尾帧</span></strong><button type="button" id="mediaVideoAddImage" class="secondary media-asset-add">添加图片</button></div>
+                      <p class="media-asset-limit" id="mediaVideoImageLimit"></p>
+                      <div id="mediaVideoImageList" class="media-asset-list"></div>
+                    </div>
+                    <div class="media-asset-block">
+                      <div class="media-asset-head"><strong>参考视频</strong><button type="button" id="mediaVideoAddVideo" class="secondary media-asset-add">添加视频</button></div>
+                      <p class="media-asset-limit" id="mediaVideoVideoLimit"></p>
+                      <div id="mediaVideoVideoList" class="media-asset-list"></div>
+                    </div>
+                    <div class="media-asset-block">
+                      <div class="media-asset-head"><strong>参考音频</strong><button type="button" id="mediaVideoAddAudio" class="secondary media-asset-add">添加音频</button></div>
+                      <p class="media-asset-limit" id="mediaVideoAudioLimit"></p>
+                      <div id="mediaVideoAudioList" class="media-asset-list"></div>
+                    </div>
+                    <p id="mediaVideoReferenceHint" class="media-asset-hint"></p>
+                  </div>
+                  </div>
+                </div>
+                <div class="media-form-actions"><span id="mediaVideoStatus" class="media-status" aria-live="polite"></span><button id="mediaVideoSubmit" type="submit">生成视频</button></div>
+              </form>
+              <div id="mediaVideoResult" class="media-result empty"><span>视频生成后会在这里预览</span></div>
+            </section>
+          </div>
+        </section>
+        <section id="c-chat" class="customer-view hidden">
+          <section class="panel chat-panel">
+            <aside class="chat-sidebar" id="chatSidebar">
+              <div class="chat-sidebar-head">
+                <button type="button" id="newConversationBtn" class="conv-new">+ 新建对话</button>
+                <button type="button" id="chatSidebarToggle" class="chat-sidebar-toggle" title="收起侧栏" aria-label="收起侧栏" aria-expanded="true" aria-controls="chatSidebar">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9 4v16"/><path d="M14.5 9.5 12 12l2.5 2.5"/></svg>
+                </button>
+              </div>
+              <div id="chatWorkspaceTabs" class="chat-workspace-tabs" role="tablist" aria-label="对话工作区">
+                <button type="button" class="chat-workspace-tab active" data-chat-workspace="conversations" aria-controls="chatConversationWorkspace" aria-selected="true">会话</button>
+                <button type="button" class="chat-workspace-tab" data-chat-workspace="files" aria-controls="chatFileWorkspace" aria-selected="false">文件</button>
+                <button type="button" class="chat-workspace-tab" data-chat-workspace="artifacts" aria-controls="chatArtifactWorkspace" aria-selected="false">产物</button>
+              </div>
+              <div id="chatConversationWorkspace" class="chat-workspace-panel active" role="tabpanel">
+                <label class="conv-search"><span aria-hidden="true">⌕</span><input id="conversationSearch" type="search" placeholder="搜索历史对话" /></label>
+                <div id="conversationList" class="conv-list"></div>
+              </div>
+              <div id="chatFileWorkspace" class="chat-workspace-panel" role="tabpanel" hidden>
+                <div class="workspace-panel-head"><strong>对话文件</strong><small>可在当前设备复用</small></div>
+                <div id="chatFileCenter" class="workspace-file-list"></div>
+              </div>
+              <div id="chatArtifactWorkspace" class="chat-workspace-panel" role="tabpanel" hidden>
+                <div class="workspace-panel-head"><strong>我的产物</strong><button type="button" id="refreshArtifactCenter">刷新</button></div>
+                <div id="chatArtifactCenter" class="workspace-artifact-list"></div>
+              </div>
+            </aside>
+            <div class="chat-main">
+              <div class="chat-topbar">
+                <button type="button" id="chatSidebarExpand" class="chat-sidebar-expand" title="展开侧栏" aria-label="展开侧栏" aria-expanded="false" aria-controls="chatSidebar" hidden>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9 4v16"/><path d="M12 9.5 14.5 12 12 14.5"/></svg>
+                </button>
+                <button type="button" id="mobileConversationBtn" class="mobile-conversation-btn" title="历史对话" aria-label="打开历史对话" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+                </button>
+                <div class="chat-vendor-picker">
+                  <button type="button" id="chatVendorBtn" class="chat-vendor-btn">
+                    <span class="chat-vendor-icon" id="chatVendorIcon"><svg class="chat-vendor-fallback" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="6" fill="#eef0ff"/><rect x="3" y="3" width="18" height="18" rx="6" stroke="#c7c3fa" stroke-width="1"/><path d="M12 5.5v2" stroke="#6366f1" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="4.7" r="1" fill="#6366f1"/><rect x="7.2" y="8.2" width="9.6" height="8" rx="3.2" fill="#fff" stroke="#a5b4fc" stroke-width="1"/><circle cx="10.1" cy="12" r=".95" fill="#6366f1"/><circle cx="13.9" cy="12" r=".95" fill="#6366f1"/><path d="M10.2 14.4c.7.7 1.4 1.05 2.3 1.05s1.6-.35 2.3-1.05" stroke="#6366f1" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+                    <span class="chat-vendor-label">
+                      <small>当前模型</small>
+                      <strong id="chatVendorName">选择厂商</strong>
+                    </span>
+                    <span class="chat-caret">▾</span>
+                  </button>
+                  <div id="chatVendorDropdown" class="chat-vendor-dropdown hidden">
+                    <div id="chatVendorList" class="chat-vendor-list"></div>
+                  </div>
+                </div>
+                <div class="chat-capability-bar" aria-label="模型能力">
+                  <span class="chat-capability-chip" title="实时信息自动检索"><span class="capability-dot"></span>联网</span>
+                </div>
+              </div>
+              <button type="button" id="mobileChatBackdrop" class="mobile-chat-backdrop" aria-label="关闭历史对话"></button>
+              <form id="chatForm" class="chat-shell">
+                <div id="activeAgentBanner" class="agent-banner hidden"></div>
+                <div id="chatMessages" class="chat-box"></div>
+                <div class="chat-composer-dock">
+                <div id="attachmentPreview" class="attachment-preview hidden"></div>
+                <div id="chatTaskStrip" class="chat-task-strip" aria-label="对话任务模式" hidden>
+                  <button type="button" class="chat-task-btn active" data-task="general" aria-pressed="true">自由对话</button>
+                  <button type="button" class="chat-task-btn" data-task="presentation" aria-pressed="false">制作 PPT</button>
+                  <button type="button" class="chat-task-btn" data-task="document" aria-pressed="false">Word 文档</button>
+                  <button type="button" class="chat-task-btn" data-task="spreadsheet" aria-pressed="false">数据分析</button>
+                  <button type="button" class="chat-task-btn" data-task="webpage" aria-pressed="false">网页制作</button>
+                  <button type="button" class="chat-task-btn" data-task="translation" aria-pressed="false">翻译专家</button>
+                </div>
+                <div class="chat-input">
+                  <textarea id="chatInput" rows="1" placeholder="发送消息，探索 AI 的无限可能..."></textarea>
+                  <div class="chat-input-toolbar">
+                    <div class="chat-input-tools">
+                      <button type="button" id="attachImageBtn" class="attachment-button" title="添加附件（图片 / PDF / Word / Excel / 文本）" aria-label="添加附件"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                      <input id="chatImageInput" type="file" multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.xlsm,.txt,.md,.markdown,.json,.csv,.xml,.log,.py,.js,.ts,.tsx,.jsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.css,.html,.htm,.yml,.yaml,.sh,.sql,.ini,.conf" class="file-picker-input" />
+                      <button type="button" id="chatDeepThinkBtn" class="chat-tool-chip" aria-pressed="false" title="深度思考"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><path d="M9.5 14.5c.8.8 1.7 1.2 2.5 1.2s1.7-.4 2.5-1.2"/></svg><span>深度思考</span></button>
+                      <button type="button" id="chatSearchBtn" class="chat-tool-chip" aria-pressed="false" title="搜索"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16.5 16.5 4 4"/></svg><span>搜索</span></button>
+                      <div class="chat-model-picker-inline">
+                        <button type="button" id="chatModelBtn" class="chat-model-btn">
+                          <strong id="chatModelName">选择模型</strong>
+                          <span class="chat-caret">▾</span>
+                        </button>
+                        <div id="chatModelDropdown" class="chat-model-dropdown hidden">
+                          <div id="chatModelList" class="chat-model-list"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="chat-input-meta">
+                      <div id="chatSessionUsage" class="chat-session-usage" title="本次对话累计费用">
+                        <span class="chat-usage-plan">按量付费中</span>
+                        <span class="chat-usage-sep" aria-hidden="true">|</span>
+                        <strong id="chatSessionTokens" hidden></strong>
+                        <small id="chatSessionCost">¥0.0000</small>
+                      </div>
+                      <button type="submit" class="chat-send" aria-label="发送消息" title="发送">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <p class="chat-ai-disclaimer">所有内容均由人工智能模型生成，准确性和完整性无法保证，不代表我们的态度或观点</p>
+                </div>
+              </form>
+            </div>
+            <!-- 智能体右侧预览侧边栏(Canvas) -->
+            <aside id="agentPreviewPanel" class="agent-preview-panel hidden">
+              <div class="agent-preview-head">
+                <div class="agent-preview-tabs" id="agentPreviewTabs">
+                  <button type="button" class="agent-preview-tab active" data-tab="code">代码</button>
+                  <button type="button" class="agent-preview-tab hidden" data-tab="preview">预览</button>
+                  <button type="button" class="agent-preview-tab hidden" data-tab="console">控制台</button>
+                </div>
+                <div class="agent-preview-actions">
+                  <button type="button" id="agentPreviewRun" class="agent-preview-icon-btn hidden" title="运行">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  </button>
+                  <button type="button" id="agentPreviewDownload" class="agent-preview-icon-btn hidden" title="下载">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  </button>
+                  <button type="button" id="agentPreviewCopy" class="agent-preview-icon-btn" title="复制">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <button type="button" id="agentPreviewClose" class="agent-preview-icon-btn" title="关闭">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div id="agentPreviewBody" class="agent-preview-body"></div>
+            </aside>
+          </section>
+        </section>
+
+        <div class="modal-overlay chat-media-dialog" id="chatImageDialog" role="dialog" aria-modal="true" aria-labelledby="chatImageDialogTitle">
+          <div class="chat-media-modal">
+            <button type="button" class="modal-close-btn" data-close-chat-media="image" aria-label="关闭图片生成对话框">×</button>
+            <div class="chat-media-modal-head"><span class="chat-media-kicker">Image</span><h3 id="chatImageDialogTitle">生成图片</h3><p>独立的图片生成对话框，不会改变当前文字对话。</p></div>
+            <form id="chatImageForm" class="chat-media-form">
+              <label>图片模型<select id="chatImageModel"></select></label>
+              <label>图像尺寸<select id="chatImageSize"><option value="1024x1024">1024×1024 · 1:1</option><option value="1536x1024">1536×1024 · 3:2</option><option value="1792x1024">1792×1024 · 横向</option><option value="1024x1536">1024×1536 · 2:3</option><option value="1024x1792">1024×1792 · 竖向</option><option value="1344x768">1344×768 · 16:9</option><option value="768x1344">768×1344 · 9:16</option><option value="1248x832">1248×832 · 3:2</option><option value="832x1248">832×1248 · 2:3</option><option value="1184x864">1184×864 · 4:3</option><option value="864x1184">864×1184 · 3:4</option><option value="1152x896">1152×896 · 4:3</option><option value="896x1152">896×1152 · 3:4</option><option value="1536x672">1536×672 · 超宽</option></select></label>
+              <label class="wide">提示词<textarea id="chatImagePrompt" rows="4" maxlength="4000" placeholder="描述主体、场景、风格、光线和构图"></textarea></label>
+              <label class="wide">参考图 URL（可选）<input id="chatImageReference" type="url" placeholder="https://example.com/reference.png"><small>必须是可公开访问的 JPG/PNG URL。</small></label>
+              <div class="chat-media-modal-result" id="chatImageResult"><span>生成结果将在这里预览</span></div>
+              <div class="chat-media-modal-foot"><span id="chatImageStatus" aria-live="polite"></span><button type="submit" id="chatImageSubmit">生成图片</button></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="modal-overlay chat-media-dialog" id="chatVideoDialog" role="dialog" aria-modal="true" aria-labelledby="chatVideoDialogTitle">
+          <div class="chat-media-modal">
+            <button type="button" class="modal-close-btn" data-close-chat-media="video" aria-label="关闭视频生成对话框">×</button>
+            <div class="chat-media-modal-head"><span class="chat-media-kicker" id="chatVideoKicker">Seedance</span><h3 id="chatVideoDialogTitle">视频生成</h3><p id="chatVideoDescription">选择 Seedance 模型，填写提示词与参数，提交后自动刷新并预览结果。</p></div>
+            <form id="chatVideoForm" class="chat-media-form">
+              <label>视频模型<select id="chatVideoModel"></select></label>
+              <label>分辨率<select id="chatVideoResolution"></select></label>
+              <label>画面比例<select id="chatVideoRatio"></select></label>
+              <label>时长<select id="chatVideoDuration"></select></label>
+              <label class="media-check-field"><span>生成声音</span><span class="media-check-row"><input id="chatVideoAudio" type="checkbox" checked> <small>默认开启；关闭后通常略省 token</small></span></label>
+
+              <div id="chatVideoOfficialExtras" class="wide media-official-extras" hidden>
+                <label class="media-check-field"><span>水印</span><span class="media-check-row"><input id="chatVideoWatermark" type="checkbox"> <small>可选</small></span></label>
+                <label class="media-check-field"><span>返回尾帧</span><span class="media-check-row"><input id="chatVideoReturnLastFrame" type="checkbox"> <small>可选</small></span></label>
+                <label class="media-check-field official-25-only"><span>Draft 预览</span><span class="media-check-row"><input id="chatVideoDraft" type="checkbox"> <small>仅 Seedance 2.5，且须 480p</small></span></label>
+                <label class="official-25-only">输出格式<select id="chatVideoOutputFormat"><option value="">默认 mp4</option><option value="mp4">mp4</option><option value="mov">mov</option></select></label>
+                <label class="official-25-only">任务类型引导<select id="chatVideoOmniType"><option value="">auto（默认）</option><option value="auto">auto</option><option value="reference">reference</option><option value="edit">edit</option><option value="extend">extend</option></select></label>
+                <label class="media-check-field"><span>允许联网搜索</span><span class="media-check-row"><input id="chatVideoTools" type="checkbox"> <small>可选，仅 Seedance 2.0 / 2.5</small></span></label>
+                <label class="wide official-25-only">从 Draft 生成成片（可选）<input id="chatVideoDraftTaskId" type="text" placeholder="已成功的 Draft 任务 ID，例如 media_…" autocomplete="off"><small>填写后不要再传提示词或参考素材。分辨率请选 1080p 或保持默认。</small></label>
+              </div>
+              <div class="wide media-video-model-meta"><p id="chatVideoCapabilities"></p><p id="chatVideoPriceHint" class="media-price-hint"></p></div>
+              <label class="wide" id="chatVideoPromptField"><span id="chatVideoPromptLabel">提示词</span>
+                <div class="media-prompt-shell">
+                  <div id="chatVideoPromptEditor" class="media-prompt-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="chatVideoPromptLabel" data-placeholder="例如：参考 @图片1 的卡通形象作为主角，镜头从城市街角缓慢推进……"></div>
+                  <textarea id="chatVideoPrompt" rows="4" maxlength="5000" hidden></textarea>
+                </div>
+                <div id="chatVideoPromptInsert" class="media-prompt-insert" hidden></div>
+                <small id="chatVideoPromptHint">在提示词里用 @图片1、@视频1、@音频1 引用已添加的素材（编号按同类素材顺序从 1 起），并写明用途。可先填写简称再插入。</small>
+              </label>
+              <label>随机种子（可选）<input id="chatVideoSeed" type="number" min="-1" max="4294967295" step="1" placeholder="不填则由模型随机"></label>
+              <label class="media-check-field media-adv-only" hidden><span>固定镜头</span><span class="media-check-row"><input id="chatVideoCameraFixed" type="checkbox"> <small>仅画质增强版可选</small></span></label>
+              <div class="wide yby-assets-workbench">
+              <div id="chatVideoAssets" class="media-video-assets">
+                <p id="chatVideoMixHint" class="media-asset-mix-hint" hidden>图生视频的首帧或首尾帧，与参考图 / 参考视频 / 参考音频是互斥场景，不能混用。若同时提交，接口会返回 400，不会创建任务或扣费。</p>
+                <div class="media-asset-block">
+                  <div class="media-asset-head"><strong>参考图<span class="media-asset-head-note">首尾帧</span></strong><button type="button" id="chatVideoAddImage" class="secondary media-asset-add">添加图片</button></div>
+                  <p class="media-asset-limit" id="chatVideoImageLimit"></p>
+                  <div id="chatVideoImageList" class="media-asset-list"></div>
+                </div>
+                <div class="media-asset-block">
+                  <div class="media-asset-head"><strong>参考视频</strong><button type="button" id="chatVideoAddVideo" class="secondary media-asset-add">添加视频</button></div>
+                  <p class="media-asset-limit" id="chatVideoVideoLimit"></p>
+                  <div id="chatVideoVideoList" class="media-asset-list"></div>
+                </div>
+                <div class="media-asset-block">
+                  <div class="media-asset-head"><strong>参考音频</strong><button type="button" id="chatVideoAddAudio" class="secondary media-asset-add">添加音频</button></div>
+                  <p class="media-asset-limit" id="chatVideoAudioLimit"></p>
+                  <div id="chatVideoAudioList" class="media-asset-list"></div>
+                </div>
+                <p id="chatVideoReferenceHint" class="media-asset-hint"></p>
+              </div>
+              </div>
+              <div class="chat-media-modal-result" id="chatVideoResult"><span>视频生成后将在这里预览</span></div>
+              <div class="chat-media-modal-foot"><span id="chatVideoStatus" aria-live="polite"></span><button type="submit" id="chatVideoSubmit">生成视频</button></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 编辑消息模态框 -->
+        <div class="modal-overlay" id="editMessageOverlay">
+          <div class="edit-message-modal">
+            <div class="edit-message-header">
+              <h3>编辑消息</h3>
+              <button type="button" class="modal-close-btn" id="editMessageClose" title="关闭" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+            </div>
+            <div class="edit-message-body">
+              <textarea id="editMessageInput" class="edit-message-textarea" placeholder="编辑你的消息内容…"></textarea>
+              <div id="editAttachmentPreview" class="edit-attachment-preview"></div>
+            </div>
+            <div class="edit-message-footer">
+              <button type="button" id="editAttachBtn" class="edit-attach-btn" title="添加附件（图片 / PDF / Word / Excel / 文本）">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              </button>
+              <input type="file" id="editImageInput" multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.xlsm,.txt,.md,.markdown,.json,.csv,.xml,.log,.py,.js,.ts,.tsx,.jsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.css,.html,.htm,.yml,.yaml,.sh,.sql,.ini,.conf" class="file-picker-input" />
+              <div class="edit-message-actions">
+                <button type="button" id="editMessageCancel" class="secondary">取消</button>
+                <button type="button" id="editMessageSubmit">更新并发送</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- c-dashboard 已合并到工作台(c-home) -->
+
+        <section id="c-usage" class="customer-view hidden">
+          <div class="rc-summary" aria-label="账户概览">
+            <article class="rc-sum-card rc-sum-balance">
+              <div class="rc-sum-top"><span class="rc-sum-label">账户可用余额</span><span class="rc-sum-tag">预付费</span></div>
+              <strong id="usageWalletBalance" class="rc-sum-value">¥0.00</strong>
+              <p class="rc-sum-sub">充值按 1:1 到账，可用于模型调用</p>
+            </article>
+            <article class="rc-sum-card">
+              <div class="rc-sum-top"><span class="rc-sum-label">已消费</span></div>
+              <strong id="usagePackageUsed" class="rc-sum-value">¥0.00</strong>
+              <p class="rc-sum-sub">以平台账本为准</p>
+            </article>
+            <article class="rc-sum-card">
+              <div class="rc-sum-top"><span class="rc-sum-label">累计充值金额</span></div>
+              <strong id="rcTotalRecharged" class="rc-sum-value">¥0.00</strong>
+              <button type="button" class="rc-sum-link" id="rcJumpOrders">查看交易订单</button>
+            </article>
+          </div>
+          <!-- keep hidden ids used by renderCustomer -->
+          <span id="usagePackageTotal" class="hidden" hidden>¥0.00</span>
+          <span id="usagePackageRemain" class="hidden" hidden>¥0.00</span>
+          <span id="cRechargeBalance" class="hidden" hidden>¥0.00</span>
+
+          <section class="panel account-soft-card account-recharge-card rc-panel">
+            <div class="panel-head"><h3>余额充值</h3><span id="cRechargeNotice" class="muted"></span></div>
+            <form id="walletRechargeForm" class="rc-form">
+              <input type="hidden" name="amount" id="rcAmountInput" value="100" required />
+              <input type="hidden" name="payType" id="rcPayTypeInput" value="alipay" />
+              <input type="hidden" name="note" value="" />
+
+              <div class="rc-section">
+                <h4 class="rc-section-title">选择充值金额</h4>
+                <div id="rcAmountGrid" class="rc-amount-grid" role="listbox" aria-label="充值金额">
+                  <button type="button" class="rc-amount-btn" data-amount="10">¥10</button>
+                  <button type="button" class="rc-amount-btn" data-amount="50">¥50</button>
+                  <button type="button" class="rc-amount-btn is-active" data-amount="100">¥100</button>
+                  <button type="button" class="rc-amount-btn" data-amount="1000">¥1,000</button>
+                  <button type="button" class="rc-amount-btn" data-amount="2000">¥2,000</button>
+                  <button type="button" class="rc-amount-btn" data-amount="5000">¥5,000</button>
+                  <button type="button" class="rc-amount-btn" data-amount="10000">¥10,000</button>
+                  <button type="button" class="rc-amount-btn rc-amount-custom" data-amount="custom" aria-label="其它金额">
+                    <span class="rc-custom-label">其它金额</span>
+                  </button>
+                </div>
+                <div id="rcCustomWrap" class="rc-custom-wrap hidden">
+                  <label class="rc-custom-field">自定义金额（元）
+                    <input type="number" id="rcCustomAmount" min="0.01" step="0.01" placeholder="请输入金额" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="rc-section">
+                <h4 class="rc-section-title">支付方式</h4>
+                <div class="rc-pay-grid" role="radiogroup" aria-label="支付方式">
+                  <button type="button" class="rc-pay-btn is-active" data-pay="alipay" aria-pressed="true">
+                    <span class="rc-pay-logo rc-pay-alipay" aria-hidden="true">
+                      <img class="rc-pay-logo-img" src="/img/pay/alipay.png?v=20261029a" width="40" height="40" alt="" decoding="async">
+                    </span>
+                    <span class="rc-pay-text"><strong>支付宝</strong><small>推荐使用支付宝收银台</small></span>
+                  </button>
+                  <button type="button" class="rc-pay-btn" data-pay="wechat" aria-pressed="false">
+                    <span class="rc-pay-logo rc-pay-wechat" aria-hidden="true">
+                      <img class="rc-pay-logo-img" src="/img/pay/wechat.png?v=20261029a" width="40" height="40" alt="" decoding="async">
+                    </span>
+                    <span class="rc-pay-text"><strong>微信支付</strong><small>扫码支付，到账后自动入账</small></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="rc-footer">
+                <div class="rc-payable">应付金额 <strong id="rcPayable">¥100.00</strong></div>
+                <button type="submit" class="rc-submit" id="rcSubmitBtn">立即支付</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="yb-tabs" data-tabs="usage">
+            <button type="button" class="yb-tab active" data-tab="usage-records">用量仪表盘</button>
+            <button type="button" class="yb-tab" data-tab="usage-channels">渠道状态</button>
+          </div>
+          <div class="yb-tab-panel active usage-stack" data-panel="usage-records">
+            <section class="panel usage-card account-soft-card">
+              <div class="panel-head usage-card-head"><div><h3>用量仪表盘</h3><p class="section-hint">近 7 日消费金额（¥，已含搜索费用）与调用次数</p></div></div>
+              <div id="cUsageDashboard" class="usage-dashboard"></div>
+            </section>
+            <section class="panel usage-card api-key-usage-section account-soft-card" aria-labelledby="apiKeyUsageHeading">
+              <div class="panel-head usage-card-head"><div><h3 id="apiKeyUsageHeading">API Key 用量</h3><p class="section-hint">按 API Key 汇总文本模型调用（New API 日志）；Seedance 视频见下方调用记录</p></div><div class="panel-actions usage-card-actions"><span class="usage-range-chip">趋势 7 日</span><button type="button" id="apiKeyUsageRefresh" class="secondary mini usage-btn">刷新</button></div></div>
+              <div id="cApiKeyUsageDashboard" class="usage-dashboard api-key-usage-dashboard"></div>
+            </section>
+            <section class="panel usage-card account-soft-card" aria-labelledby="usageRecordsHeading">
+              <div class="panel-head usage-card-head"><div><h3 id="usageRecordsHeading">调用记录</h3><p class="section-hint">平台账本中的调用明细（含 Seedance 成功结算与失败/已退款）；失败不计入已用额度</p></div><div class="panel-actions usage-card-actions"><button type="button" id="usageRecordsRefresh" class="secondary mini usage-btn">刷新</button></div></div>
+              <div id="cUsageRecords" class="usage-records"></div>
+            </section>
+          </div>
+          <section class="panel yb-tab-panel account-soft-card" data-panel="usage-channels">
+            <div class="panel-head"><h3>渠道状态</h3><span class="muted">显示当前 Seedance 视频通道</span></div>
+            <div id="channelCards" class="channel-grid"></div>
+          </section>
+
+          <div id="cPlanCards" hidden></div>
+          <section class="panel account-soft-card">
+            <div class="panel-head"><h3>我的订单</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>订单类型</th><th>金额</th><th>状态</th><th>时间</th></tr></thead>
+                <tbody id="cOrdersTable"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel account-soft-card">
+            <div class="panel-head"><h3>申请发票</h3><span class="muted">仅支持已付款的消费订单</span></div>
+            <form id="invoiceForm" class="form-grid">
+              <div class="wide">
+                <label>选择要开票的消费订单(可勾选多笔 · 合并开一张 / 月结)</label>
+                <div id="invoiceOrderList" class="inv-order-wrap"></div>
+              </div>
+              <label class="wide">企业抬头<input name="title" required placeholder="公司名称(与营业执照一致)" /></label>
+              <label>税号<input name="taxNo" required placeholder="18 位统一社会信用代码" /></label>
+              <label>接收邮箱<input name="email" type="email" required placeholder="电子发票发送邮箱" /></label>
+              <div class="wide"><button type="submit">提交发票申请</button></div>
+            </form>
+          </section>
+          <section class="panel account-soft-card">
+            <div class="panel-head"><h3>我的发票</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>订单</th><th>抬头</th><th>金额</th><th>状态</th><th>发票号</th><th>时间</th></tr></thead>
+                <tbody id="cInvoicesTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="c-account" class="customer-view hidden">
+          <div class="yb-tabs" data-tabs="account">
+            <button type="button" class="yb-tab active" data-tab="account-profile">个人资料</button>
+            <button type="button" class="yb-tab" data-tab="account-sub">我的订阅</button>
+            <button type="button" class="yb-tab" data-tab="account-keys">API 密钥</button>
+            <button type="button" class="yb-tab" data-tab="account-redeem">兑换</button>
+          </div>
+          <section class="panel yb-tab-panel active" data-panel="account-profile">
+            <div class="panel-head"><h3>个人资料</h3></div>
+            <div class="profile-grid">
+              <article>
+                <small>用户名称</small>
+                <strong id="profileName">-</strong>
+                <button type="button" id="editProfileName" class="mini">修改</button>
+              </article>
+              <article><small>登录邮箱</small><strong id="profileEmail">-</strong></article>
+              <article><small>API Base URL</small><strong id="profileBaseUrl">-</strong></article>
+            </div>
+          </section>
+          <section class="panel yb-tab-panel" data-panel="account-sub">
+            <div class="panel-head"><h3>我的订阅</h3><span class="muted">充值金额 1:1 计入账户余额</span></div>
+            <div class="subscription-card">
+              <div>
+                <p class="eyebrow">Current Plan</p>
+                <h3>按量计费</h3>
+                <p class="muted">当前账号按人民币余额调用模型，可随时充值。</p>
+              </div>
+              <button type="button" class="jump-view" data-cview="recharge">去充值</button>
+            </div>
+          </section>
+          <section class="panel yb-tab-panel" data-panel="account-redeem">
+            <div class="panel-head"><h3>兑换码</h3><span class="muted">用于活动码、卡密或企业赠送余额（¥）</span></div>
+            <form id="redeemForm" class="redeem-form">
+              <input name="code" placeholder="输入兑换码" />
+              <button type="submit">兑换</button>
+            </form>
+          </section>
+          <section class="panel yb-tab-panel" data-panel="account-keys">
+            <div class="panel-head"><h3>API 密钥</h3><span class="muted">生成后请立即复制保存</span></div>
+            <form id="customerKeyForm" class="key-create">
+              <input name="name" value="API Key" placeholder="Key 名称" />
+              <div>
+                <button type="button" id="toggleModelPicker" class="model-toggle secondary">
+                  选择可用模型 <span id="selectedModelCount">未限制</span>
+                </button>
+                <div id="modelPicker" class="model-picker hidden">
+                  <input id="modelFilter" class="search-input" placeholder="搜索模型" />
+                  <div id="cModelOptions" class="check-grid"></div>
+                  <p class="muted small">不勾选表示允许使用全部模型。</p>
+                </div>
+              </div>
+              <button type="submit">生成 Key</button>
+            </form>
+            <div id="newKeyBox" class="key-box hidden"></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>名称</th><th>前缀</th><th>状态</th><th>模型限制</th><th>创建时间</th><th>操作</th></tr></thead>
+                <tbody id="cKeysTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- 旧充值页路由占位：JS 会把 recharge 重定向到 usage，避免 404 -->
+        <section id="c-recharge" class="customer-view hidden" aria-hidden="true"></section>
+      </main>
+
+      <nav class="mobile-bottom-nav" aria-label="手机端快捷导航">
+        <button type="button" class="customer-nav mobile-bottom-nav-btn active" data-cview="square" aria-label="模型广场"><span aria-hidden="true">◫</span><small>模型</small></button>
+        <!-- 智能体入口暂时隐藏 --><button type="button" class="customer-nav mobile-bottom-nav-btn" data-cview="agents" aria-label="智能体" hidden><span aria-hidden="true">✦</span><small>智能体</small></button>
+        <button type="button" class="customer-nav mobile-bottom-nav-btn" data-cview="chat" aria-label="模型对话" hidden><span aria-hidden="true">◇</span><small>对话</small></button>
+        <button type="button" class="customer-nav mobile-bottom-nav-btn" data-cview="usage" aria-label="余额充值"><span aria-hidden="true">○</span><small>余额充值</small></button>
+      </nav>
+
+      <!-- TEMP-HIDE-SUPPORT-WIDGET-20261103: floating CS temporarily hidden; restore by removing hidden class + CSS block -->
+      <section class="support-widget hidden" aria-label="盈倍云智能客服" aria-hidden="true" data-temp-hidden="20261103">
+        <button type="button" id="supportLauncher" class="support-launcher" aria-controls="supportPanel" aria-expanded="false" aria-label="打开盈倍云智能客服，可拖动调整位置">
+          <span class="support-launcher-mark" aria-hidden="true"><img src="/assets/favicon.svg" alt="" /></span>
+          <span class="support-launcher-copy">
+            <strong>智能客服</strong>
+          </span>
+          <span id="supportUnreadBadge" class="support-unread-badge">1</span>
+        </button>
+
+        <aside id="supportPanel" class="support-panel hidden" role="dialog" aria-label="盈倍云智能客服" aria-modal="false">
+          <header class="support-panel-head">
+            <span class="support-agent-avatar" aria-hidden="true"><img src="/assets/favicon.svg" alt="" /></span>
+            <span class="support-agent-title"><strong>盈倍云智能客服</strong></span>
+            <button type="button" id="supportResetBtn" class="support-head-btn" title="重新开始" aria-label="重新开始">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v6h6"/></svg>
+            </button>
+            <button type="button" id="supportCloseBtn" class="support-head-btn" title="最小化" aria-label="最小化">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+            </button>
+          </header>
+
+          <div id="supportChatView" class="support-chat-view">
+            <div id="supportMessages" class="support-messages" aria-live="polite"></div>
+            <div class="support-quick-wrap">
+              <span>常见问题</span>
+              <div id="supportQuickQuestions" class="support-quick-list"></div>
+            </div>
+            <div class="support-secondary-actions">
+              <button type="button" id="supportTicketEntry">仍未解决？联系人工客服</button>
+            </div>
+            <form id="supportChatForm" class="support-input-row">
+              <textarea id="supportInput" rows="1" maxlength="1000" placeholder="请输入你的问题" aria-label="客服问题"></textarea>
+              <button type="submit" aria-label="发送">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+            </form>
+            <p class="support-mode-note">当前由标准知识问答提供服务</p>
+          </div>
+
+          <div id="supportTicketView" class="support-ticket-view hidden">
+            <div class="support-ticket-heading">
+              <button type="button" id="supportTicketBack" aria-label="返回客服对话">←</button>
+              <div><strong>联系人工客服</strong><small>留下问题，客服人员会尽快处理</small></div>
+            </div>
+            <div id="supportTicketHistory" class="support-ticket-history"></div>
+            <form id="supportTicketForm">
+              <label>问题类型
+                <select name="category">
+                  <option value="platform">平台操作</option>
+                  <option value="account">账户问题</option>
+                  <option value="billing">充值与计费</option>
+                  <option value="model">模型调用</option>
+                  <option value="file">文件上传</option>
+                  <option value="other">其他问题</option>
+                </select>
+              </label>
+              <label>问题描述
+                <textarea name="message" rows="6" minlength="5" maxlength="3000" required placeholder="请描述遇到的问题、发生时间和页面提示"></textarea>
+              </label>
+              <p>联系人工客服时会附带最近的客服对话，便于定位问题。</p>
+              <button type="submit" class="support-ticket-submit">发送给人工客服</button>
+            </form>
+          </div>
+        </aside>
+      </section>
+
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/assets/vendor/mammoth.browser.min.js?v=1"></script>
+    <script src="/assets/vendor/xlsx.full.min.js?v=1"></script>
+    <script src="/artifact-policy.js?v=autoartifact0722"></script>
+    <script src="/support.js?v=20261119-docs-sync"></script>
+    <script src="/app.js?v=align-1203b"></script>
+    <script src="/video-studio.js?v=card-type-1203"></script>
+    <script defer src="/model-card-details.js?v=design0831"></script>
+  </body>
+</html>

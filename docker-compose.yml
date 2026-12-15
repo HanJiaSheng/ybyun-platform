@@ -1,0 +1,178 @@
+version: "2.4"
+
+services:
+  new-api:
+    image: "${NEW_API_IMAGE:-calciumion/new-api:v1.0.0-rc.11}"
+    container_name: my-model-hub-new-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "${APP_BIND:-0.0.0.0}:${APP_PORT:-3001}:3000"
+    environment:
+      TZ: "${TZ:-Asia/Shanghai}"
+      SQL_DSN: "root:${MYSQL_ROOT_PASSWORD}@tcp(mysql:3306)/${MYSQL_DATABASE}?charset=utf8mb4&parseTime=True&loc=Local"
+      # User/API-Key quota is read from MySQL so Portal-owned tool charges and
+      # New API model charges share one authoritative ledger.
+      SESSION_SECRET: "${SESSION_SECRET}"
+      CRYPTO_SECRET: "${CRYPTO_SECRET}"
+      MEMORY_CACHE_ENABLED: "true"
+      ERROR_LOG_ENABLED: "true"
+    volumes:
+      - ./data/new-api:/data
+    networks:
+      - model-hub
+
+  mysql:
+    image: mysql:8.4
+    container_name: my-model-hub-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+    environment:
+      TZ: "${TZ:-Asia/Shanghai}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-new-api}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    networks:
+      - model-hub
+
+  redis:
+    image: redis:7-alpine
+    container_name: my-model-hub-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ./data/redis:/data
+    networks:
+      - model-hub
+
+  portal:
+    build:
+      context: ./portal
+    container_name: my-model-hub-portal
+    restart: unless-stopped
+    depends_on:
+      - new-api
+    ports:
+      - "${PORTAL_BIND:-0.0.0.0}:${PORTAL_PORT:-3002}:3002"
+    environment:
+      PORT: "3002"
+      DATA_DIR: "/app/data"
+      APP_NAME: "${PORTAL_APP_NAME:-盈倍云}"
+      ADMIN_EMAIL: "${PORTAL_ADMIN_EMAIL:-admin@local}"
+      ADMIN_PASSWORD: "${PORTAL_ADMIN_PASSWORD}"
+      REGISTER_TRIAL_CREDITS: "${REGISTER_TRIAL_CREDITS:-10000}"
+      QNAIGC_CHAT_BASE_URL: "${QNAIGC_CHAT_BASE_URL:-}"
+      QNAIGC_CHAT_API_KEY: "${QNAIGC_CHAT_API_KEY:-}"
+      QNAIGC_MEDIA_BASE_URL: "${QNAIGC_MEDIA_BASE_URL:-}"
+      QNAIGC_MEDIA_API_KEY: "${QNAIGC_MEDIA_API_KEY:-}"
+      QNAIGC_TIMEOUT_MS: "${QNAIGC_TIMEOUT_MS:-15000}"
+      QNAIGC_MEDIA_USD_CNY_RATE: "${QNAIGC_MEDIA_USD_CNY_RATE:-7.3}"
+      QNAIGC_MEDIA_IMAGE_CREDITS: "${QNAIGC_MEDIA_IMAGE_CREDITS:-6850}"
+      QNAIGC_MEDIA_VIDEO_CREDITS_PER_SECOND: "${QNAIGC_MEDIA_VIDEO_CREDITS_PER_SECOND:-41096}"
+      QNAIGC_MEDIA_VIDEO_PRO_MULTIPLIER: "${QNAIGC_MEDIA_VIDEO_PRO_MULTIPLIER:-1.3333333333}"
+      # Fixed-price Qiniu tools use the same quota/USD basis and live New API
+      # USDExchangeRate as text models. The shared secret authenticates only
+      # internal tool-gateway billing lifecycle calls.
+      QNAIGC_SEARCH_PRICE_CNY_PER_REQUEST: "${QNAIGC_SEARCH_PRICE_CNY_PER_REQUEST:-0.036}"
+      QNAIGC_TOOL_USD_CNY_RATE: "${QNAIGC_TOOL_USD_CNY_RATE:-6.7892}"
+      TOOL_BILLING_INTERNAL_SECRET: "${TOOL_BILLING_INTERNAL_SECRET}"
+      # Totas Seedance 密钥仅由服务器 .env 注入，绝不能提交到仓库。
+      TOTAS_MEDIA_BASE_URL: "${TOTAS_MEDIA_BASE_URL:-https://api.totas.cn/api/v3}"
+      TOTAS_MEDIA_API_KEY: "${TOTAS_MEDIA_API_KEY:-}"
+      ARK_API_KEY: "${ARK_API_KEY:-}"
+      MODELLAND_MEDIA_BASE_URL: "${MODELLAND_MEDIA_BASE_URL:-https://www.modelland.cc/api/v3}"
+      MODELLAND_MEDIA_API_KEY: "${MODELLAND_MEDIA_API_KEY:-}"
+      MODELLAND_ASSET_ENDPOINT: "${MODELLAND_ASSET_ENDPOINT:-https://www.modelland.cc}"
+      MYSQL_HOST: "mysql"
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-new-api}"
+      MYSQL_USER: "root"
+      MYSQL_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
+    volumes:
+      # Keep the customer portal and the admin static site on one source tree.
+      # This prevents a rebuilt portal image from serving an older copy of the UI.
+      - ./portal/server.js:/app/server.js:ro
+      - ./portal/lib:/app/lib:ro
+      - ./portal/public:/app/public:ro
+      - ./portal/data:/app/data
+    networks:
+      - model-hub
+
+  admin-portal:
+    image: nginx:1.27-alpine
+    container_name: my-model-hub-admin-portal
+    restart: unless-stopped
+    depends_on:
+      - portal
+    ports:
+      - "${ADMIN_PORTAL_BIND:-0.0.0.0}:${ADMIN_PORTAL_PORT:-3003}:3002"
+    volumes:
+      - ./portal/public:/usr/share/nginx/html:ro
+      - ./portal/nginx-admin.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - model-hub
+
+  tool-gateway:
+    build:
+      context: ./tool-gateway
+    container_name: my-model-hub-tool-gateway
+    restart: unless-stopped
+    depends_on:
+      - mysql
+      - redis
+      - portal
+    ports:
+      - "${TOOL_GATEWAY_BIND_ADDR:-127.0.0.1}:${TOOL_GATEWAY_HOST_PORT:-3010}:3010"
+    environment:
+      PORT: "3010"
+      TZ: "${TZ:-Asia/Shanghai}"
+      # The tool adapter must call New API with the customer's own key so every
+      # internal model round is authenticated, logged and charged.
+      MODEL_BASE_URL: "${TOOL_GATEWAY_MODEL_BASE_URL:-http://new-api:3000/v1}"
+      MODEL_NAME: "${TOOL_GATEWAY_MODEL_NAME:-}"
+      PUBLIC_MODEL_NAME: "${TOOL_GATEWAY_PUBLIC_MODEL_NAME:-}"
+      MODEL_API_KEY: "${TOOL_GATEWAY_MODEL_API_KEY:-}"
+      TOOL_GATEWAY_API_KEY: "${TOOL_GATEWAY_API_KEY:-}"
+      TOOL_GATEWAY_ADMIN_API_KEY: "${TOOL_GATEWAY_ADMIN_API_KEY:-}"
+      TOOL_GATEWAY_UPSTREAM_AUTH_MODE: "${TOOL_GATEWAY_UPSTREAM_AUTH_MODE:-new-api-passthrough}"
+      TOOL_GATEWAY_ALLOW_DIRECT_MODEL: "${TOOL_GATEWAY_ALLOW_DIRECT_MODEL:-false}"
+      QNAIGC_KEY: "${QNAIGC_CHAT_API_KEY:-}"
+      QNAIGC_SEARCH_URL: "${TOOL_GATEWAY_QNAIGC_SEARCH_URL:-https://api.qnaigc.com/v1/search/web}"
+      QNAIGC_TIMEOUT_MS: "${QNAIGC_TIMEOUT_MS:-15000}"
+      TOOL_BILLING_URL: "${TOOL_BILLING_URL:-http://portal:3002/api/internal/tool-billing}"
+      TOOL_BILLING_INTERNAL_SECRET: "${TOOL_BILLING_INTERNAL_SECRET}"
+      # Terminal billing actions are retried from a credential-free durable
+      # outbox. /app/data is a persistent, writable host bind mount below.
+      TOOL_BILLING_OUTBOX_PATH: "${TOOL_BILLING_OUTBOX_PATH:-/app/data/tool-billing-outbox.json}"
+      TOOL_BILLING_OUTBOX_RETRY_MS: "${TOOL_BILLING_OUTBOX_RETRY_MS:-5000}"
+      TOOL_BILLING_OUTBOX_BATCH_SIZE: "${TOOL_BILLING_OUTBOX_BATCH_SIZE:-25}"
+      TOOL_BILLING_OUTBOX_DEAD_LETTER_PATH: "${TOOL_BILLING_OUTBOX_DEAD_LETTER_PATH:-/app/data/tool-billing-outbox.dead-letter.json}"
+      TOOL_BILLING_TIMEOUT_MS: "${TOOL_BILLING_TIMEOUT_MS:-5000}"
+      AUDIT_LOG_PATH: "/app/data/tool-gateway-audit.jsonl"
+      BODY_SIZE_LIMIT: "${TOOL_GATEWAY_BODY_SIZE_LIMIT:-25mb}"
+      MAX_TOOL_ROUNDS: "${TOOL_GATEWAY_MAX_TOOL_ROUNDS:-4}"
+      MAX_PARALLEL_TOOLS: "${TOOL_GATEWAY_MAX_PARALLEL_TOOLS:-4}"
+      MAX_TOOL_RESULT_CHARS: "${TOOL_GATEWAY_MAX_TOOL_RESULT_CHARS:-12000}"
+    volumes:
+      - ./tool-gateway/data:/app/data
+      - ./tool-gateway/config:/app/config:ro
+      - ./tool-gateway/src:/app/src:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - model-hub
+
+networks:
+  model-hub:
+    driver: bridge

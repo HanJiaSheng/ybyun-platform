@@ -1,0 +1,20 @@
+{
+  "tools": [
+    {
+      "name": "web_search",
+      "enabled": true,
+      "risk_level": "L0",
+      "provider": "qnaigc",
+      "env": {
+        "api_key": "QNAIGC_KEY",
+        "url": "QNAIGC_SEARCH_URL"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "enabled": true,
+      "risk_level": "L0",
+      "max_chars": 12000
+    }
+  ]
+}

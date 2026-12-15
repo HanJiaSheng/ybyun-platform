@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <script>window.__PORTAL_MODE__ = "admin"; document.documentElement.dataset.portalMode = "admin";</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>盈倍云</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/admin-favicon-original.svg?v=20261116" />
+    <link rel="stylesheet" href="/styles.css?v=usagemerged0730" />
+    <link rel="stylesheet" href="/siliconflow-inspired.css?v=admin-usage-model1119" />
+    <link rel="stylesheet" href="/model-card-details.css?v=design0831" />
+    <link rel="stylesheet" href="/ui-refinement.css?v=design0831" />
+  </head>
+  <body>
+    <div id="login" class="login">
+      <header class="topnav" data-topnav="landing">
+        <div class="topnav-brand">
+          <img src="/assets/favicon.svg" alt="盈倍云" />
+          <strong>盈倍云</strong>
+        </div>
+        <nav class="topnav-links">
+          <a class="topnav-link" href="#cap">产品</a>
+          <button type="button" class="topnav-link" id="navModelsBtn">模型</button>
+          <a class="topnav-link" href="#pricing">价格</a>
+          <a class="topnav-link" href="/docs.html">文档</a>
+          <a class="topnav-link" href="#faq">关于</a>
+        </nav>
+        <div class="topnav-actions">
+          <button type="button" id="topnavLoginBtn" class="topnav-btn">登录</button>
+        </div>
+      </header>
+
+      <section class="landing-hero" id="lHero">
+        <canvas id="heroFx" class="hero-fx" aria-hidden="true"></canvas>
+        <div class="landing-hero-inner">
+          <p class="eyebrow">Yingbei Cloud · AI 模型聚合平台</p>
+          <h1 class="hero-title"><span>一个平台，</span><span>接入全部主流大模型</span></h1>
+          <p class="landing-sub">统一对话、统一 API Key、统一计费 —— 通义千问、DeepSeek、Kimi、GLM、MiniMax、豆包按需调用，按 Token 精确计费。</p>
+          <div class="landing-cta">
+            <button type="button" id="heroRegisterBtn">立即体验</button>
+          </div>
+        </div>
+        <div class="landing-vendors" aria-label="模型厂商">
+          <div class="vendors-track">
+            <span><img src="/assets/vendor-qwen-official-static.png" alt="Qwen" />Qwen</span>
+            <span><img src="/assets/vendor-deepseek.ico" alt="DeepSeek" />DeepSeek</span>
+            <span><img src="/assets/vendor-kimi.ico" alt="Kimi" />Kimi</span>
+            <span><img src="/assets/vendor-glm-official.svg" alt="GLM" />GLM</span>
+            <span><img src="/assets/vendor-minimax.ico" alt="MiniMax" />MiniMax</span>
+            <span><img src="/assets/vendor-doubao.png" alt="Doubao" />Doubao</span>
+            <span><img src="/assets/vendor-qwen-official-static.png" alt="Qwen" />Qwen</span>
+            <span><img src="/assets/vendor-deepseek.ico" alt="DeepSeek" />DeepSeek</span>
+            <span><img src="/assets/vendor-kimi.ico" alt="Kimi" />Kimi</span>
+            <span><img src="/assets/vendor-glm-official.svg" alt="GLM" />GLM</span>
+            <span><img src="/assets/vendor-minimax.ico" alt="MiniMax" />MiniMax</span>
+            <span><img src="/assets/vendor-doubao.png" alt="Doubao" />Doubao</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-cards" id="cap">
+        <div class="landing-section-heading">
+          <h2>全场景产品矩阵，支撑 AI 应用全流程落地</h2>
+          <p>从模型选择、在线对话到 API 集成和用量管理，盈倍云让每一步都清晰可控。</p>
+        </div>
+        <div class="landing-card-grid">
+          <article class="landing-card" data-reveal data-target-view="square" style="--d:0;--ic1:#7c3aed;--ic2:#a78bfa"><div class="landing-card-deco deco-tl"><svg viewBox="0 0 100 100"><path d="M10 70 L10 30 L40 30 M10 50 L30 50 M40 30 L40 60 M30 50 L40 60" /></svg></div><div class="landing-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div><h3>模型广场</h3><p>浏览全部已接入模型，查看价格、能力与上下文长度，一键开始使用。</p></article>
+          <article class="landing-card" data-reveal data-target-view="chat" style="--d:1;--ic1:#2563eb;--ic2:#60a5fa"><div class="landing-card-deco deco-tl"><svg viewBox="0 0 100 100"><circle cx="40" cy="40" r="26"/><circle cx="40" cy="40" r="16"/><circle cx="40" cy="40" r="6"/></svg></div><div class="landing-card-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-4.1A8.38 8.38 0 0 1 4 12.5 8.5 8.5 0 0 1 12.5 4 8.38 8.38 0 0 1 21 11.5z"/><circle cx="9" cy="11.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12.5" cy="11.5" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="11.5" r=".6" fill="currentColor" stroke="none"/></svg></div><h3>多模型对话</h3><p>网页端直接对话 DeepSeek、Kimi、GLM、Qwen 等主流模型，支持图片上传与联网搜索。</p></article>
+          <article class="landing-card" data-reveal data-target-view="account" data-account-tab="account-keys" style="--d:2;--ic1:#0891b2;--ic2:#22d3ee"><div class="landing-card-deco deco-tr"><svg viewBox="0 0 100 100"><path d="M20 20 L80 20 M20 40 L80 40 M20 60 L80 60 M20 80 L80 80 M20 20 L20 80 M50 20 L50 80 M80 20 L80 80" /></svg></div><div class="landing-card-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg></div><h3>统一 API Key</h3><p>OpenAI 兼容接口，一个 Key 调用全部模型，可按模型配置白名单权限。</p></article>
+          <article class="landing-card" data-reveal data-target-view="recharge" style="--d:3;--ic1:#ea580c;--ic2:#fbbf24"><div class="landing-card-deco deco-tr"><svg viewBox="0 0 100 100"><circle cx="60" cy="40" r="26"/><circle cx="60" cy="40" r="16"/><circle cx="60" cy="40" r="6"/></svg></div><div class="landing-card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div><h3>套餐充值</h3><p>余额在线充值（支付宝），Token 套餐灵活选，支持企业发票开具。</p></article>
+          <article class="landing-card" data-reveal data-target-view="usage" style="--d:4;--ic1:#059669;--ic2:#34d399"><div class="landing-card-deco deco-tr"><svg viewBox="0 0 100 100"><path d="M90 70 L90 30 L60 30 M90 50 L70 50 M60 30 L60 60 M70 50 L60 60" /></svg></div><div class="landing-card-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg></div><h3>用量追踪</h3><p>分模型、分时段可视化用量，渠道状态实时监控，账单清晰一目了然。</p></article>
+        </div>
+      </section>
+
+      <div id="models"></div>
+      <section class="landing-adv" id="adv">
+        <h2>已接入模型</h2>
+        <div class="landing-adv-grid">
+          <article data-reveal style="--d:0"><div class="landing-adv-k">通义千问</div><p>Qwen3.7-Max / Qwen3.6-Plus / Qwen3.5-Plus，阿里云旗舰大模型。</p></article>
+          <article data-reveal style="--d:1"><div class="landing-adv-k">DeepSeek</div><p>DeepSeek-V4-Pro / V4-Flash，深度推理与高效编码。</p></article>
+          <article data-reveal style="--d:2"><div class="landing-adv-k">GLM</div><p>GLM-5.2 / GLM-5.1 / GLM-5，智谱 AI 旗舰模型系列。</p></article>
+          <article data-reveal style="--d:3"><div class="landing-adv-k">Kimi</div><p>Kimi-K3 / Kimi-K2.7-Code / K2.6 / K2.5，月之暗面长上下文模型。</p></article>
+          <article data-reveal style="--d:4"><div class="landing-adv-k">MiniMax</div><p>MiniMax-M3 / M2.7，高性能通用大模型。</p></article>
+          <article data-reveal style="--d:5"><div class="landing-adv-k">豆包</div><p>Doubao-Seed-1.6，字节跳动主力模型。</p></article>
+        </div>
+      </section>
+
+      <div id="pricing"></div>
+      <section class="landing-adv" id="adv2">
+        <h2>为什么选择盈倍云</h2>
+        <div class="landing-adv-grid">
+          <article data-reveal style="--d:0"><div class="landing-adv-k">高速接入</div><p>多渠道智能分发，主流模型秒级响应，自动故障转移。</p></article>
+          <article data-reveal style="--d:1"><div class="landing-adv-k">高性价比</div><p>按 Token 精确计费，用多少付多少，无最低消费门槛。</p></article>
+          <article data-reveal style="--d:2"><div class="landing-adv-k">高稳定性</div><p>渠道实时监控与告警，保障核心业务高可用运行。</p></article>
+          <article data-reveal style="--d:3"><div class="landing-adv-k">高安全性</div><p>Key 独立隔离，调用日志可追溯，满足企业级合规要求。</p></article>
+        </div>
+      </section>
+
+      <section class="landing-scenes" id="scene">
+        <h2>覆盖多元应用场景</h2>
+        <div class="landing-scene-strip">
+          <span data-reveal style="--d:0">智能客服</span><span data-reveal style="--d:1">内容生成</span><span data-reveal style="--d:2">研发 Copilot</span><span data-reveal style="--d:3">知识库问答</span><span data-reveal style="--d:4">数据分析</span><span data-reveal style="--d:5">多语言翻译</span>
+        </div>
+      </section>
+
+      <div id="docs"></div>
+      <div id="about"></div>
+      <footer class="landing-footer" id="faq">
+        <div class="landing-footer-brand">
+          <img src="/assets/favicon.svg" alt="盈倍云" />
+          <div><strong>盈倍云</strong><small>AI 模型聚合与商业化平台</small></div>
+        </div>
+        <div class="landing-footer-meta">
+          <p>© 2026 盈倍云</p>
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">YOUR_ICP_NUMBER</a>
+        </div>
+      </footer>
+
+      <div id="authOverlay" class="modal-overlay">
+        <div class="auth-modal">
+          <button type="button" id="authClose" class="auth-close" aria-label="关闭">✕</button>
+          <form id="loginForm" class="login-panel">
+            <div class="login-copy">
+              <p class="eyebrow">Welcome Back</p>
+              <h1>登录盈倍云</h1>
+              <p class="muted">输入邮箱与密码，进入你的 AI 工作台。</p>
+            </div>
+            <label>
+              邮箱
+              <input name="email" type="email" required />
+            </label>
+            <label>
+              密码
+              <input name="password" type="password" required />
+            </label>
+            <button type="submit">用户登录</button>
+            <div class="link-row">
+              <button type="button" id="showRegister" class="link-button">注册账号</button>
+              <button type="button" id="showForgot" class="link-button">忘记密码</button>
+            </div>
+            <p id="loginError" class="error"></p>
+          </form>
+          <form id="registerForm" class="login-panel hidden">
+            <div>
+              <p class="eyebrow">Create Account</p>
+              <h1>注册用户</h1>
+              <p class="muted">注册后可进入用户中心购买套餐、查看 Token 余额并生成 API Key。</p>
+            </div>
+            <label>邮箱<input name="email" type="email" required /></label>
+            <label>密码<input name="password" type="password" minlength="8" required /></label>
+            <label class="register-code">验证码<span class="code-row"><input name="code" inputmode="numeric" minlength="6" maxlength="6" /><button type="button" id="sendCodeBtn" class="mini">获取验证码</button></span></label>
+            <button type="submit">注册并登录</button>
+            <button type="button" class="secondary backLogin">返回登录</button>
+            <p id="registerError" class="error"></p>
+          </form>
+          <form id="forgotForm" class="login-panel hidden">
+            <div>
+              <p class="eyebrow">Password</p>
+              <h1>忘记密码</h1>
+              <p class="muted">输入注册邮箱提交重置请求；如未收到重置邮件，请联系客服协助处理。</p>
+            </div>
+            <label>邮箱<input name="email" type="email" required /></label>
+            <button type="submit">提交重置请求</button>
+            <button type="button" class="secondary backLogin">返回登录</button>
+            <div id="forgotResult" class="key-box hidden"></div>
+            <p id="forgotError" class="error"></p>
+          </form>
+        </div>
+      </div>
+
+      <form id="adminLoginForm" class="admin-login-panel hidden">
+        <div>
+          <p class="eyebrow">Admin</p>
+          <h3>管理登录</h3>
+        </div>
+        <label>账号<input name="email" type="email" value="admin@local" required /></label>
+        <label>密码<input name="password" type="password" required /></label>
+        <button type="submit">进入后台</button>
+        <button id="hideAdminLogin" type="button" class="secondary">收起</button>
+        <p id="adminLoginError" class="error"></p>
+      </form>
+    </div>
+
+    <div id="adminApp" class="app hidden">
+      <header class="topnav" data-topnav="admin">
+        <div class="topnav-brand">
+          <img src="/assets/admin-favicon-original.svg?v=20261116" alt="盈倍云" />
+          <strong id="brandName">盈倍云</strong>
+        </div>
+        <nav class="topnav-links">
+          <button class="nav active" data-view="dashboard">总览</button>
+          <button class="nav" data-view="users">用户中心</button>
+          <button class="nav" data-view="plans">充值设置</button>
+          <button class="nav" data-view="billing">充值订单</button>
+          <button class="nav" data-view="finance-monitor">财务监控</button>
+          <button class="nav" data-view="usage">计费用量</button>
+          <button class="nav" data-view="billing-review">计费核销</button>
+          <button class="nav" data-view="support-mgr">智能客服</button>
+          <button class="nav" data-view="settings">后台设置</button>
+        </nav>
+        <div class="topnav-actions">
+          <button id="refreshBtn" class="secondary">刷新</button>
+          <button class="logoutBtn secondary">退出</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h2 id="viewTitle">总览</h2>
+            <p id="viewSubTitle">模型聚合平台商业化数据面板</p>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view">
+          <div class="metrics">
+            <article><small>用户数</small><strong id="mUsers">0</strong></article>
+            <article><small>待审核</small><strong id="mPending">0</strong></article>
+            <article><small>消费确认收入</small><strong id="mRevenue">0</strong></article>
+            <article><small>用户余额</small><strong id="mBalance">0</strong></article>
+          </div>
+          <div class="grid two">
+            <section class="panel">
+              <div class="panel-head"><h3>快速余额充值</h3></div>
+              <form id="rechargeForm" class="form-grid">
+                <label>用户<select name="userId" required></select></label>
+                <label>充值金额<input name="amount" type="number" min="0.01" step="0.01" value="99" required /></label>
+                <label>入账性质<select name="fundingSource" required><option value="adjustment">余额调整 / 赠送（不计实收）</option><option value="offline_payment">线下收款（计入实收）</option></select></label>
+                <label>支付参考号<input name="tradeNo" placeholder="线下收款时必填" /></label>
+                <label>备注<input name="note" placeholder="调整原因 / 收款说明" /></label>
+                <button type="submit">确认入账</button>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h3>最近操作</h3></div>
+              <div id="auditList" class="list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="users" class="view hidden">
+          <section class="panel">
+            <div class="panel-head"><h3>创建用户</h3></div>
+            <form id="userForm" class="form-row">
+              <input name="email" type="email" placeholder="user@example.com" required />
+              <input name="name" placeholder="用户名称" />
+              <input name="password" placeholder="留空自动生成密码" />
+              <input name="balance" type="number" placeholder="初始 Token" />
+              <button type="submit">创建</button>
+            </form>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>用户列表</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>用户</th><th>状态</th><th>余额</th><th>累计充值</th><th>API Key</th><th>创建时间</th><th>操作</th></tr></thead>
+                <tbody id="usersTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <div id="deleteUserOverlay" class="modal-overlay">
+          <div class="auth-modal admin-delete-user-modal" role="dialog" aria-modal="true" aria-labelledby="deleteUserTitle">
+            <button type="button" id="deleteUserClose" class="auth-close" aria-label="关闭">✕</button>
+            <p class="admin-delete-user-kicker">账户管理</p>
+            <h3 id="deleteUserTitle">删除账户</h3>
+            <p class="admin-delete-user-copy">即将删除 <strong id="deleteUserEmail"></strong>。删除后该账户将无法登录，所有 API Key 立即停用；历史订单和用量底账会保留。</p>
+            <form id="deleteUserForm" class="form-grid">
+              <input type="hidden" name="userId" />
+              <label class="wide">再次输入管理员登录密码
+                <input name="password" type="password" autocomplete="current-password" required placeholder="管理员登录密码" />
+              </label>
+              <p id="deleteUserError" class="error wide" role="alert"></p>
+              <div class="setting-actions wide">
+                <button type="submit" class="danger">确认删除</button>
+                <button type="button" id="deleteUserCancel" class="secondary">取消</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <section id="plans" class="view hidden admin-recharge-settings">
+          <div class="admin-recharge-summary">
+            <article><small>计费模式</small><strong>按量计费</strong><span>不再售卖固定套餐</span></article>
+            <article><small>充值到账</small><strong>1 : 1</strong><span>充值 ¥1 即到账 ¥1 余额</span></article>
+            <article><small>扣费方式</small><strong>按实际用量</strong><span>模型调用后从余额扣除</span></article>
+          </div>
+          <div class="admin-recharge-layout">
+            <section class="panel admin-recharge-config-card">
+              <div class="panel-head"><div><h3>用户端充值设置</h3><p class="section-hint">这里的快捷金额和说明会同步到用户“余额充值”页面。</p></div></div>
+              <form id="rechargeSettingsForm" class="form-grid">
+                <label class="wide">快捷充值金额
+                  <input name="amounts" required placeholder="10, 50, 100, 1000, 2000, 5000, 10000" />
+                  <small>使用逗号分隔，最多 8 个金额；用户仍可输入其它金额。</small>
+                </label>
+                <label>默认选中金额
+                  <select name="defaultAmount" id="adminRechargeDefault" required></select>
+                </label>
+                <label class="wide">充值说明
+                  <textarea name="rechargeNotice" rows="4" maxlength="300" required></textarea>
+                </label>
+                <div class="setting-actions wide"><button type="submit">保存充值设置</button></div>
+              </form>
+            </section>
+            <section class="panel admin-recharge-preview-card">
+              <div class="panel-head"><div><h3>用户端效果预览</h3><p class="section-hint">与用户充值页面保持一致，仅用于预览。</p></div><span class="admin-recharge-live">实时同步</span></div>
+              <div class="admin-recharge-preview">
+                <h4>选择充值金额</h4>
+                <div id="adminRechargeAmountPreview" class="admin-recharge-amounts"></div>
+                <h4>支付方式</h4>
+                <div class="admin-recharge-payments">
+                  <article><span class="admin-pay-logo alipay">支</span><div><strong>支付宝</strong><small id="adminAlipayStatus">读取配置中</small></div></article>
+                  <article><span class="admin-pay-logo wechat">微</span><div><strong>微信支付</strong><small id="adminWechatStatus">读取配置中</small></div></article>
+                </div>
+                <div class="admin-recharge-payable">默认应付 <strong id="adminRechargePayable">¥0.00</strong></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="billing" class="view hidden">
+          <section class="panel">
+            <div class="panel-head"><h3>充值订单</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>订单</th><th>用户</th><th>套餐</th><th>金额</th><th>额度</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="ordersTable"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>发票审批</h3><span class="muted">先审批付款用户提交的开票需求，通过后再开具电子发票</span></div>
+            <div class="batch-bar" style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="muted" style="font-size:13px">批量(仅待审批):</span>
+              <button type="button" class="mini" id="invBatchApprove">批量通过</button>
+              <button type="button" class="mini" id="invBatchReject">批量驳回</button>
+              <span class="muted" id="invBatchInfo" style="font-size:12px"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th style="width:28px"><input type="checkbox" id="invSelectAll" title="全选待审批" /></th><th>申请</th><th>用户</th><th>订单</th><th>抬头</th><th>金额</th><th>接收邮箱</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="invoicesTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="finance-monitor" class="view hidden">
+          <div class="finance-monitor">
+            <div class="fm-commandbar">
+              <div>
+                <span class="fm-live"><i></i>实时数据源已连接</span>
+                <small id="fmUpdatedAt">等待首次同步</small>
+              </div>
+              <div class="fm-actions">
+                <label>统计周期
+                  <select id="fmDaysSelect"><option value="7">近 7 天</option><option value="30" selected>近 30 天</option><option value="90">近 90 天</option></select>
+                </label>
+                <button id="fmRefreshBtn" type="button">立即刷新</button>
+              </div>
+            </div>
+            <div class="fm-metrics">
+              <article class="fm-metric"><small>今日实收</small><strong id="fmTodayReceived">¥0</strong><span>应收 <b id="fmTodayReceivable">¥0</b></span></article>
+              <article class="fm-metric"><small>今日开票</small><strong id="fmTodayInvoiced">¥0</strong><span>月度开票进度</span></article>
+              <article class="fm-metric"><small>今日 Token</small><strong id="fmTodayTokens">0</strong><span><b id="fmTodayCalls">0</b> 次调用</span></article>
+              <article class="fm-metric"><small>缓存命中率</small><strong id="fmCacheRate">0%</strong><span><b id="fmCacheTokens">0</b> 命中 Token</span></article>
+              <article class="fm-metric risk"><small>今日对账差额</small><strong id="fmTodayDifference">¥0</strong><span>计费额度 <b id="fmBilledQuota">0</b></span></article>
+            </div>
+            <div class="fm-layout">
+              <section class="fm-panel fm-trend-panel"><div class="fm-panel-head"><div><h3>资金与 Token 走势</h3><p>应收、实收、开票及调用量按日归集</p></div><div class="fm-legend"><span class="receivable">应收</span><span class="received">实收</span><span class="token">Token</span></div></div><div id="financeTrendChart" class="fm-chart" role="img" aria-label="财务和 Token 趋势图"></div></section>
+              <section class="fm-panel fm-risk-panel"><div class="fm-panel-head"><div><h3>对账风险</h3><p>自动识别待处理异常</p></div><strong id="fmRiskCount">0</strong></div><div id="fmRiskList" class="fm-risk-list"></div></section>
+              <section class="fm-panel fm-month-panel"><div class="fm-panel-head"><div><h3>月结进度</h3><p id="fmMonthLabel">本月</p></div></div><div class="fm-progress-item"><div><span>回款率</span><b id="fmCollectionRate">0%</b></div><i><em id="fmCollectionBar"></em></i></div><div class="fm-progress-item gold"><div><span>开票率</span><b id="fmInvoiceRate">0%</b></div><i><em id="fmInvoiceBar"></em></i></div><dl class="fm-month-values"><div><dt>应收</dt><dd id="fmMonthReceivable">¥0</dd></div><div><dt>实收</dt><dd id="fmMonthReceived">¥0</dd></div><div><dt>开票</dt><dd id="fmMonthInvoiced">¥0</dd></div></dl></section>
+              <section class="fm-panel fm-token-panel"><div class="fm-panel-head"><div><h3>今日 Token 构成</h3><p>输入、输出（含思考）与缓存复用</p></div></div><div id="fmTokenMix" class="fm-token-mix"></div></section>
+            </div>
+            <section class="fm-panel fm-ledger-panel"><div class="fm-panel-head"><div><h3>日清台账</h3><p>数据来自订单、发票与模型网关日志</p></div></div><div class="table-wrap"><table class="fm-ledger"><thead><tr><th>日期</th><th>应收</th><th>实收</th><th>开票</th><th>调用次数</th><th>Token</th><th>缓存命中</th><th>计费额度</th></tr></thead><tbody id="fmDailyRows"></tbody></table></div></section>
+          </div>
+        </section>
+
+        <section id="usage" class="view hidden">
+          <section class="panel admin-usage-panel">
+            <div class="panel-head admin-usage-panel-head">
+              <div class="admin-usage-heading">
+                <h3>用户用量查询</h3>
+                <p>按用户邮箱快速筛选视频任务与扣费明细</p>
+              </div>
+            </div>
+            <div class="admin-usage-toolbar">
+              <div class="admin-usage-search">
+                <input id="adminUsageUserSearch" type="search" aria-label="查找用户" placeholder="输入用户邮箱查找" autocomplete="off" />
+                <small id="adminUsageResultCount">全部记录</small>
+              </div>
+              <label class="admin-usage-model-filter">
+                <span>选择模型</span>
+                <select id="adminUsageModelFilter" aria-label="选择模型"><option value="">全部模型</option></select>
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>用户</th><th>模型</th><th>输入</th><th>输出（含思考）</th><th>扣费</th><th>时间</th></tr></thead>
+                <tbody id="usageTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="billing-review" class="view hidden">
+          <div class="metrics">
+            <article><small>待人工核销</small><strong id="billingReviewTotal">0</strong></article>
+            <article><small>工具调用</small><strong id="billingReviewToolCount">0</strong></article>
+            <article><small>图片 / 视频</small><strong id="billingReviewMediaCount">0</strong></article>
+            <article><small>处理原则</small><strong>先查后结</strong></article>
+          </div>
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>计费人工核销</h3>
+                <p class="muted">仅展示结果不确定或自动恢复失败的记录。请先核对上游任务与调用日志，再确认结算或退款。</p>
+              </div>
+              <button id="billingReviewRefresh" type="button" class="secondary">刷新列表</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>类型 / 编号</th><th>用户</th><th>服务</th><th>状态</th><th>待核额度</th><th>异常原因</th><th>更新时间</th><th>人工操作</th></tr>
+                </thead>
+                <tbody id="billingReviewList">
+                  <tr><td colspan="8" class="muted">打开本页面后将自动同步待核销记录。</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="support-mgr" class="view hidden">
+          <div class="support-admin-metrics">
+            <article><small>知识条目</small><strong id="samArticleCount">0</strong><span>全部标准问答</span></article>
+            <article><small>已发布</small><strong id="samActiveCount">0</strong><span id="samWorkflowCount">0 条待审核</span></article>
+            <article><small>未匹配问题</small><strong id="samUnmatchedCount">0</strong><span id="samUnmatchedTotal">累计出现 0 次</span></article>
+            <article><small>好评率</small><strong id="samPositiveRate">0%</strong><span id="samFeedbackCount">0 条评价</span></article>
+            <article><small>待处理人工请求</small><strong id="samOpenRequests">0</strong><span>需要人工跟进</span></article>
+          </div>
+
+          <section class="panel support-admin-panel">
+            <div class="panel-head support-admin-head">
+              <div><h3>客服知识库</h3><p>当前产品知识已对齐 3 个 Seedance 模型；更新后客服端将在 60 秒内自动同步。</p></div>
+              <div class="support-admin-tools">
+                <input id="supportKbSearch" type="search" placeholder="搜索问题或关键词" />
+                <select id="supportKbCategoryFilter"><option value="">全部分类</option></select>
+                <select id="supportKbVisibilityFilter"><option value="">全部可见性</option><option value="customer">客服公开</option><option value="internal">仅后台内部</option></select>
+                <select id="supportKbStatusFilter"><option value="">全部状态</option><option value="draft">草稿</option><option value="review">待审核</option><option value="published">已发布</option><option value="disabled">已停用</option></select>
+                <button type="button" id="supportKbNewBtn">+ 新增知识</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="support-kb-table">
+                <thead><tr><th>标准问题</th><th>分类</th><th>可见性</th><th>关键词</th><th>优先级</th><th>状态</th><th>更新时间</th><th>操作</th></tr></thead>
+                <tbody id="supportKbRows"></tbody>
+              </table>
+            </div>
+            <div id="supportKbEmpty" class="support-admin-empty hidden">没有符合条件的知识条目</div>
+          </section>
+
+          <div class="grid two support-admin-lower">
+            <section class="panel">
+              <div class="panel-head"><div><h3>未匹配问题</h3><p>按出现次数排序，可直接转为知识草稿</p></div></div>
+              <div class="table-wrap"><table><thead><tr><th>用户问题</th><th>次数</th><th>最近出现</th><th>操作</th></tr></thead><tbody id="supportUnmatchedRows"></tbody></table></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><div><h3>最近评价</h3><p>查看用户对客服回答的真实反馈</p></div></div>
+              <div class="table-wrap"><table><thead><tr><th>评价</th><th>用户问题</th><th>匹配知识</th><th>时间</th></tr></thead><tbody id="supportFeedbackRows"></tbody></table></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><div><h3>人工客服请求</h3><p>分派、记录处理过程并向用户同步结果</p></div></div>
+              <div class="table-wrap"><table><thead><tr><th>编号 / 用户</th><th>问题</th><th>优先级</th><th>负责人</th><th>状态</th><th>操作</th></tr></thead><tbody id="supportRequestRows"></tbody></table></div>
+            </section>
+          </div>
+
+          <div id="supportKbOverlay" class="modal-overlay">
+            <div class="auth-modal support-kb-modal">
+              <button type="button" id="supportKbClose" class="auth-close" aria-label="关闭">✕</button>
+              <div class="support-kb-modal-title"><p>盈倍云智能客服</p><h3 id="supportKbFormTitle">新增知识</h3><span>清晰的问题、关键词和答案会提高匹配准确率。</span></div>
+              <form id="supportKbForm" class="form-grid">
+                <input type="hidden" name="id" />
+                <label>分类<select name="category" id="supportKbCategory" required></select></label>
+                <label>可见性<select name="visibility"><option value="customer">客服公开</option><option value="internal">仅后台内部</option></select></label>
+                <label>发布状态<select name="status"><option value="draft">草稿</option><option value="review">待审核</option><option value="published">申请发布</option><option value="disabled">停用</option></select></label>
+                <label>优先级<input name="priority" type="number" min="0" max="999" value="50" /></label>
+                <label class="wide">标准问题<input name="question" maxlength="160" placeholder="例如：如何创建 API Key？" required /></label>
+                <label class="wide">匹配关键词<input name="keywords" maxlength="500" placeholder="使用逗号分隔，例如：API Key，密钥，接口接入" /></label>
+                <label class="wide">标准答案<textarea name="answer" rows="8" maxlength="4000" placeholder="提供准确、可直接展示给用户的回答" required></textarea></label>
+                <label class="support-admin-check"><input name="quick" type="checkbox" /> 显示为常见问题快捷入口</label>
+                <label class="support-admin-check"><input name="handoff" type="checkbox" /> 回答后显示“联系人工客服”</label>
+                <div class="setting-actions wide">
+                  <button type="submit" id="supportKbSaveBtn">保存知识</button>
+                  <button type="button" id="supportKbCancelBtn" class="secondary">取消</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div id="supportVersionOverlay" class="modal-overlay"><div class="auth-modal support-kb-modal"><button type="button" id="supportVersionClose" class="auth-close" aria-label="关闭">✕</button><div class="support-kb-modal-title"><p>知识治理</p><h3>版本记录</h3><span>选择历史版本可恢复问题、答案与发布状态。</span></div><div id="supportVersionList" class="support-version-list"></div></div></div>
+          <div id="supportTicketOverlay" class="modal-overlay"><div class="auth-modal support-kb-modal"><button type="button" id="supportTicketAdminClose" class="auth-close" aria-label="关闭">✕</button><div class="support-kb-modal-title"><p>人工客服</p><h3 id="supportTicketAdminTitle">处理请求</h3><span id="supportTicketAdminUser"></span></div><form id="supportTicketAdminForm" class="form-grid"><input type="hidden" name="id" /><label>处理状态<select name="status"><option value="open">待处理</option><option value="in_progress">处理中</option><option value="waiting_user">等待用户</option><option value="resolved">已解决</option><option value="closed">已关闭</option></select></label><label>优先级<select name="priority"><option value="low">低</option><option value="normal">普通</option><option value="high">高</option><option value="urgent">紧急</option></select></label><label class="wide">负责人<input name="assignee" maxlength="120" placeholder="客服姓名或团队" /></label><label class="wide">内部备注<textarea name="adminNote" rows="4" maxlength="3000" placeholder="仅后台可见的处理记录"></textarea></label><label class="wide">处理结果<textarea name="resolution" rows="4" maxlength="3000" placeholder="用户可查看的处理结果"></textarea></label><div class="setting-actions wide"><button type="submit">保存处理结果</button><button type="button" id="supportTicketAdminCancel" class="secondary">取消</button></div></form></div></div>
+        </section>
+
+        <section id="settings" class="view hidden">
+          <section class="panel">
+            <div class="panel-head"><h3>平台设置</h3></div>
+            <form id="settingsForm" class="form-grid">
+              <label>平台名称<input name="appName" required /></label>
+              <label>币种<input name="currency" required /></label>
+              <label>New API 内部地址<input name="newApiBaseUrl" required /></label>
+              <label>对外 API 地址<input name="publicBaseUrl" required /></label>
+              <label class="wide">充值说明<input name="rechargeNotice" required /></label>
+              <label class="wide">上游模型选项<textarea name="upstreamModels" rows="5" placeholder="每行一个模型，例如 deepseek-chat"></textarea></label>
+              <fieldset class="wide" style="border:1px solid #ddd;padding:12px 16px;border-radius:10px;margin:0">
+                <legend><strong>Chat Completions 默认参数</strong></legend>
+                <label class="wide">渠道/用户默认参数 JSON<textarea name="chatDefaultsJson" rows="10" spellcheck="false" placeholder='{"temperature":0.7,"top_p":1,"max_tokens":600}'></textarea></label>
+              </fieldset>
+              <fieldset class="wide" style="border:1px solid #ddd;padding:12px 16px;border-radius:10px;margin:0">
+                <legend><strong>在线支付(易支付 EPay)</strong></legend>
+                <label class="wide" style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="epayEnabled" value="true" /> 启用易支付在线充值(关闭则回退人工审核)</label>
+                <label class="wide">易支付接口地址<input name="epayApiUrl" placeholder="https://pay.xxx.com/submit.php" /></label>
+                <label>商户 PID<input name="epayPid" /></label>
+                <label>商户密钥 KEY<input name="epayKey" type="password" placeholder="留空表示不修改(已设置)" /></label>
+                <label>默认支付通道
+                  <select name="epayType">
+                    <option value="alipay">支付宝 alipay</option>
+                    <option value="wxpay">微信 wxpay</option>
+                    <option value="qqpay">QQ 钱包 qqpay</option>
+                    <option value="bank">网银 bank</option>
+                  </select>
+                </label>
+                <label class="wide">异步通知 notify_url<input name="epayNotifyUrl" placeholder="http://服务器IP:3002/api/payment/epay/notify" /></label>
+                <label class="wide">同步跳转 return_url<input name="epayReturnUrl" placeholder="http://服务器IP:3002/api/payment/epay/return" /></label>
+              </fieldset>
+              <fieldset class="wide" style="border:1px solid #2c7be5;padding:12px 16px;border-radius:10px;margin:0">
+                <legend><strong>支付宝官方直连(电脑网站支付)</strong></legend>
+                <label class="wide" style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="alipayEnabled" value="true" /> 启用支付宝官方直连(需配置应用私钥/支付宝公钥)</label>
+                <label>应用 APPID<input name="alipayAppId" placeholder="如 2021000000000000" /></label>
+                <label>网关环境
+                  <select name="alipayEndpoint">
+                    <option value="https://openapi.alipay.com">正式环境 openapi.alipay.com</option>
+                    <option value="https://openapi-sandbox.dl.alipaydev.com">沙箱环境 openapi-sandbox.dl.alipaydev.com</option>
+                  </select>
+                </label>
+                <label class="wide">应用私钥<input name="alipayAppPrivateKey" type="password" placeholder="留空表示不修改(已设置)" /></label>
+                <label class="wide">支付宝公钥<input name="alipayPublicKey" placeholder="用于验签回调" /></label>
+                <label class="wide">异步通知 notify_url<input name="alipayNotifyUrl" placeholder="https://www.ybyun.com.cn/api/payment/alipay/notify" /></label>
+                <label class="wide">同步跳转 return_url<input name="alipayReturnUrl" placeholder="https://www.ybyun.com.cn/api/payment/alipay/return" /></label>
+              </fieldset>
+              <fieldset class="wide" style="border:1px solid #07c160;padding:12px 16px;border-radius:10px;margin:0">
+                <legend><strong>微信支付 V3（Native 扫码）</strong></legend>
+                <label class="wide" style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="wechatEnabled" value="true" /> 启用微信支付(需配置商户号/证书/APIv3密钥)</label>
+                <label>应用 AppID<input name="wechatAppId" placeholder="公众号/小程序/移动应用 AppID" /></label>
+                <label>商户号 mch_id<input name="wechatMchId" placeholder="如 1900000001" /></label>
+                <label>证书序列号<input name="wechatSerialNo" placeholder="商户API证书序列号(十六进制)" /></label>
+                <label class="wide">APIv3 密钥<input name="wechatApiV3Key" type="password" placeholder="留空表示不修改(已设置)" /></label>
+                <label class="wide">商户 API 私钥<textarea name="wechatPrivateKey" rows="4" spellcheck="false" placeholder="留空表示不修改(已设置)。粘贴 apiclient_key.pem 内容" style="font-family:monospace;font-size:12px"></textarea></label>
+                <label class="wide">微信支付平台证书<textarea name="wechatPlatformCert" rows="4" spellcheck="false" placeholder="留空表示不修改(已设置)。验签回调用;HTTP裸IP下无回调可空" style="font-family:monospace;font-size:12px"></textarea></label>
+                <label class="wide">异步通知 notify_url<input name="wechatNotifyUrl" placeholder="需HTTPS: https://www.ybyun.com.cn/api/payment/wechat/notify" /></label>
+              </fieldset>
+              <fieldset class="wide" style="border:1px solid #ddd;padding:12px 16px;border-radius:10px;margin:0">
+                <legend><strong>注册邮箱验证码(SMTP)</strong></legend>
+                <label class="wide" style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="smtpEnabled" value="true" /> 启用邮箱验证码(关闭则注册不需要验证码)</label>
+                <label>SMTP 主机<input name="smtpHost" placeholder="smtp.qq.com" /></label>
+                <label>SMTP 端口<input name="smtpPort" type="number" placeholder="465" /></label>
+                <label>发件邮箱账号<input name="smtpUser" placeholder="xxxxx@qq.com" /></label>
+                <label>发件人地址<input name="smtpFrom" placeholder="留空则用发件账号" /></label>
+                <label class="wide">SMTP 授权码<input name="smtpPass" type="password" placeholder="留空表示不修改(已设置)" /></label>
+              </fieldset>
+              <div class="setting-actions wide">
+                <button type="submit">保存设置</button>
+                <button type="button" id="syncModelsBtn" class="secondary">同步 New API 模型</button>
+                <button type="button" id="configurePricingBtn" class="secondary">一键配置模型价格</button>
+              </div>
+            </form>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div id="customerApp" class="portal hidden">
+      <header class="topnav" data-topnav="customer">
+        <div class="topnav-brand">
+          <img src="/assets/favicon.svg" alt="盈倍云" />
+          <strong id="cBrandName">盈倍云</strong>
+        </div>
+        <nav class="topnav-links">
+          <button class="customer-nav active" data-cview="square">模型广场</button>
+          <button class="customer-nav" data-cview="chat">模型对话</button>
+          <button class="customer-nav" data-cview="usage">用量监控</button>
+          <button class="customer-nav" data-cview="account">账户中心</button>
+          <button class="customer-nav recharge-nav" data-cview="recharge">充值</button>
+        </nav>
+        <div class="topnav-actions">
+          <div class="balance-group">
+            <div class="balance-chip"><span>账户余额</span><strong id="cWalletBalance">0</strong><small>元</small></div>
+            <div class="balance-chip"><span>套餐余量</span><strong id="cBalance">0</strong><small>Token</small></div>
+          </div>
+          <button type="button" id="tutorialEntryBtn" class="tutorial-entry-btn" title="使用教程">📖 使用教程</button>
+          <button class="logoutBtn secondary">退出</button>
+        </div>
+      </header>
+
+      <main class="portal-main">
+        <header class="portal-topbar">
+          <div>
+            <p class="eyebrow">API Console</p>
+            <h2 id="cViewTitle">平台首页</h2>
+            <p id="cViewSubTitle">连接主流模型，一套 API 管理对话、密钥和计费。</p>
+          </div>
+        </header>
+
+        <section id="c-home" class="customer-view">
+          <section class="marketing-hero marketing-hero-fx">
+            <canvas id="homeFx" class="hero-fx" aria-hidden="true"></canvas>
+            <div class="marketing-hero-inner">
+              <p class="eyebrow">Yingbei Cloud · AI 模型聚合平台</p>
+              <h1 id="cWelcome" class="hero-title">欢迎回来</h1>
+              <p>统一接入通义千问、DeepSeek、Kimi、GLM、MiniMax 等模型能力，按需分发渠道，统一密钥、用量和 Token 余额管理。</p>
+              <div class="hero-actions">
+                <button type="button" class="jump-view" data-cview="chat">开始对话</button>
+                <button type="button" class="jump-view secondary" data-cview="account" data-account-tab="account-keys">创建 API Key</button>
+              </div>
+            </div>
+            <div class="landing-vendors" aria-label="模型厂商">
+              <div class="vendors-track">
+                <span><img src="/assets/vendor-qwen-official-static.png" alt="Qwen" />Qwen</span>
+                <span><img src="/assets/vendor-deepseek.ico" alt="DeepSeek" />DeepSeek</span>
+                <span><img src="/assets/vendor-kimi.ico" alt="Kimi" />Kimi</span>
+                <span><img src="/assets/vendor-glm-official.svg" alt="GLM" />GLM</span>
+                <span><img src="/assets/vendor-minimax.ico" alt="MiniMax" />MiniMax</span>
+                <span><img src="/assets/vendor-doubao.png" alt="Doubao" />Doubao</span>
+                <span><img src="/assets/vendor-qwen-official-static.png" alt="Qwen" />Qwen</span>
+                <span><img src="/assets/vendor-deepseek.ico" alt="DeepSeek" />DeepSeek</span>
+                <span><img src="/assets/vendor-kimi.ico" alt="Kimi" />Kimi</span>
+                <span><img src="/assets/vendor-glm-official.svg" alt="GLM" />GLM</span>
+                <span><img src="/assets/vendor-minimax.ico" alt="MiniMax" />MiniMax</span>
+                <span><img src="/assets/vendor-doubao.png" alt="Doubao" />Doubao</span>
+              </div>
+            </div>
+          </section>
+          <div class="metrics customer-metrics">
+            <article><small>API Key</small><strong id="cMetricKeys">0</strong></article>
+            <article><small>可用模型</small><strong id="cMetricModels">0</strong></article>
+            <article><small>充值订单</small><strong id="cMetricOrders">0</strong></article>
+            <article><small>已扣额度</small><strong id="cMetricUsage">0</strong></article>
+          </div>
+          <section class="panel">
+            <div class="panel-head"><h3>快速入口</h3><span id="cBaseUrl" class="muted"></span></div>
+            <div class="quick-grid">
+              <button type="button" class="quick-card jump-view" data-cview="account" data-account-tab="account-keys">生成密钥<span>绑定 New API 网关 Token</span></button>
+              <button type="button" class="quick-card jump-view" data-cview="recharge">购买额度<span>提交套餐充值申请</span></button>
+              <button type="button" class="quick-card jump-view" data-cview="usage">查看用量<span>使用记录与渠道状态</span></button>
+            </div>
+          </section>
+          <section class="vendor-section">
+            <div class="panel-head"><h3>已接入模型厂商</h3></div>
+            <div id="vendorGrid" class="vendor-grid"></div>
+          </section>
+        </section>
+
+        <section id="c-vendor-models" class="customer-view hidden">
+          <section class="panel">
+            <div class="panel-head">
+              <div class="vendor-models-header">
+                <button type="button" id="backToHome" class="secondary mini">← 返回工作台</button>
+                <div class="vendor-models-title">
+                  <img id="vendorModelIcon" src="" alt="" />
+                  <h3 id="vendorModelName">厂商模型</h3>
+                </div>
+              </div>
+              <span id="vendorModelCount" class="muted"></span>
+            </div>
+            <div id="vendorModelGrid" class="vendor-model-grid"></div>
+          </section>
+        </section>
+
+        <section id="c-square" class="customer-view hidden">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>全部模型</h3>
+              <input id="modelSquareSearch" class="ms-search" type="search" placeholder="搜索模型名称…" />
+            </div>
+            <div id="modelSquareGrid" class="ms-grid"></div>
+          </section>
+        </section>
+
+        <section id="c-chat" class="customer-view hidden">
+          <section class="panel chat-panel">
+            <aside class="chat-sidebar">
+              <button type="button" id="newConversationBtn" class="conv-new">+ 新建对话</button>
+              <div id="conversationList" class="conv-list"></div>
+            </aside>
+            <div class="chat-main">
+              <div class="chat-topbar">
+                <div class="chat-vendor-picker">
+                  <button type="button" id="chatVendorBtn" class="chat-vendor-btn">
+                    <span class="chat-vendor-icon" id="chatVendorIcon">🤖</span>
+                    <span class="chat-vendor-label">
+                      <small>当前模型</small>
+                      <strong id="chatVendorName">选择厂商</strong>
+                    </span>
+                    <span class="chat-caret">▾</span>
+                  </button>
+                  <div id="chatVendorDropdown" class="chat-vendor-dropdown hidden">
+                    <div id="chatVendorList" class="chat-vendor-list"></div>
+                  </div>
+                </div>
+              </div>
+              <form id="chatForm" class="chat-shell">
+                <div id="chatMessages" class="chat-box"></div>
+                <div class="chat-composer-dock">
+                <div id="attachmentPreview" class="attachment-preview hidden"></div>
+                <div class="chat-input">
+                  <button type="button" id="attachImageBtn" class="attachment-button" title="添加附件（图片 / PDF / Word / Excel / 文本）">+</button>
+                  <input id="chatImageInput" type="file" multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.xlsm,.txt,.md,.markdown,.json,.csv,.xml,.log,.py,.js,.ts,.tsx,.jsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.css,.html,.htm,.yml,.yaml,.sh,.sql,.ini,.conf" class="file-picker-input" />
+                  <div class="chat-model-picker-inline">
+                    <button type="button" id="chatModelBtn" class="chat-model-btn">
+                      <strong id="chatModelName">选择模型</strong>
+                      <span class="chat-caret">▾</span>
+                    </button>
+                    <div id="chatModelDropdown" class="chat-model-dropdown hidden">
+                      <div id="chatModelList" class="chat-model-list"></div>
+                    </div>
+                  </div>
+                  <textarea id="chatInput" rows="1" placeholder="输入消息，向 AI 发起提问"></textarea>
+                  <button type="submit" class="chat-send">发送</button>
+                </div>
+                </div>
+              </form>
+            </div>
+          </section>
+        </section>
+
+        <!-- 编辑消息模态框 -->
+        <div class="modal-overlay" id="editMessageOverlay">
+          <div class="edit-message-modal">
+            <div class="edit-message-header">
+              <h3>编辑消息</h3>
+              <button type="button" class="modal-close-btn" id="editMessageClose" title="关闭" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+            </div>
+            <div class="edit-message-body">
+              <textarea id="editMessageInput" class="edit-message-textarea" placeholder="编辑你的消息内容…"></textarea>
+              <div id="editAttachmentPreview" class="edit-attachment-preview"></div>
+            </div>
+            <div class="edit-message-footer">
+              <button type="button" id="editAttachBtn" class="edit-attach-btn" title="添加附件（图片 / PDF / Word / Excel / 文本）">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              </button>
+              <input type="file" id="editImageInput" multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.xlsm,.txt,.md,.markdown,.json,.csv,.xml,.log,.py,.js,.ts,.tsx,.jsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.css,.html,.htm,.yml,.yaml,.sh,.sql,.ini,.conf" class="file-picker-input" />
+              <div class="edit-message-actions">
+                <button type="button" id="editMessageCancel" class="secondary">取消</button>
+                <button type="button" id="editMessageSubmit">更新并发送</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- c-dashboard 已合并到工作台(c-home) -->
+
+        <section id="c-usage" class="customer-view hidden">
+          <div class="yb-tabs" data-tabs="usage">
+            <button type="button" class="yb-tab active" data-tab="usage-records">用量仪表盘</button>
+            <button type="button" class="yb-tab" data-tab="usage-channels">渠道状态</button>
+          </div>
+          <section class="panel">
+            <div class="panel-head"><h3>套餐余量</h3><span class="muted">套餐总额度 = 已扣额度 + 剩余额度，模型调用实时对账</span></div>
+            <div class="metrics customer-metrics">
+              <article><small>账户余额</small><strong id="usageWalletBalance">0</strong><span>元</span></article>
+              <article><small>套餐总额度</small><strong id="usagePackageTotal">0</strong><span>Token</span></article>
+              <article><small>套餐已扣额度</small><strong id="usagePackageUsed">0</strong><span>Token</span></article>
+              <article><small>剩余额度</small><strong id="usagePackageRemain">0</strong><span>Token</span></article>
+            </div>
+          </section>
+          <section class="panel yb-tab-panel active" data-panel="usage-records">
+            <div class="panel-head"><h3>用量仪表盘</h3><span class="muted">近 7 日模型用量（已含搜索费用）、原始 Token 和当前套餐额度分口径展示</span></div>
+            <div id="cUsageDashboard" class="usage-dashboard"></div>
+            <section class="usage-subsection api-key-usage-section" aria-labelledby="apiKeyUsageHeading">
+              <div class="panel-head"><div><h3 id="apiKeyUsageHeading">API Key 用量</h3><p class="section-hint">模型调用取 New API 全量日志，搜索工具费用并入触发它的对话模型；输出 Token 已包含隐藏思考。</p></div><div class="panel-actions"><span class="muted">趋势 7 日</span><button type="button" id="apiKeyUsageRefresh" class="secondary mini">刷新</button></div></div>
+              <div id="cApiKeyUsageDashboard" class="usage-dashboard api-key-usage-dashboard"></div>
+            </section>
+          </section>
+          <section class="panel yb-tab-panel" data-panel="usage-channels">
+            <div class="panel-head"><h3>渠道状态</h3><span class="muted">含 Seedance 视频通道（与模型广场 3 个模型对齐）</span></div>
+            <div id="channelCards" class="channel-grid"></div>
+          </section>
+        </section>
+
+        <section id="c-account" class="customer-view hidden">
+          <div class="yb-tabs" data-tabs="account">
+            <button type="button" class="yb-tab active" data-tab="account-profile">个人资料</button>
+            <button type="button" class="yb-tab" data-tab="account-sub">我的订阅</button>
+            <button type="button" class="yb-tab" data-tab="account-keys">API 密钥</button>
+            <button type="button" class="yb-tab" data-tab="account-redeem">兑换</button>
+          </div>
+          <section class="panel yb-tab-panel active" data-panel="account-profile">
+            <div class="panel-head"><h3>个人资料</h3></div>
+            <div class="profile-grid">
+              <article>
+                <small>用户名称</small>
+                <strong id="profileName">-</strong>
+                <button type="button" id="editProfileName" class="mini">修改</button>
+              </article>
+              <article><small>登录邮箱</small><strong id="profileEmail">-</strong></article>
+              <article><small>API Base URL</small><strong id="profileBaseUrl">-</strong></article>
+            </div>
+          </section>
+          <section class="panel yb-tab-panel" data-panel="account-sub">
+            <div class="panel-head"><h3>我的订阅</h3><span class="muted">套餐购买后由管理员审核入账</span></div>
+            <div class="subscription-card">
+              <div>
+                <p class="eyebrow">Current Plan</p>
+                <h3>按量计费</h3>
+                <p class="muted">当前账号按 Token 余额调用模型，可随时充值升级额度。</p>
+              </div>
+              <button type="button" class="jump-view" data-cview="recharge">去充值</button>
+            </div>
+          </section>
+          <section class="panel yb-tab-panel" data-panel="account-redeem">
+            <div class="panel-head"><h3>兑换码</h3><span class="muted">用于活动码、卡密或企业赠送额度</span></div>
+            <form id="redeemForm" class="redeem-form">
+              <input name="code" placeholder="输入兑换码" />
+              <button type="submit">兑换</button>
+            </form>
+          </section>
+          <section class="panel yb-tab-panel" data-panel="account-keys">
+            <div class="panel-head"><h3>API 密钥</h3><span class="muted">生成后请立即复制保存</span></div>
+            <form id="customerKeyForm" class="key-create">
+              <input name="name" value="API Key" placeholder="Key 名称" />
+              <div>
+                <button type="button" id="toggleModelPicker" class="model-toggle secondary">
+                  选择可用模型 <span id="selectedModelCount">未限制</span>
+                </button>
+                <div id="modelPicker" class="model-picker hidden">
+                  <input id="modelFilter" class="search-input" placeholder="搜索模型" />
+                  <div id="cModelOptions" class="check-grid"></div>
+                  <p class="muted small">不勾选表示允许使用全部模型。</p>
+                </div>
+              </div>
+              <button type="submit">生成 Key</button>
+            </form>
+            <div id="newKeyBox" class="key-box hidden"></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>名称</th><th>前缀</th><th>状态</th><th>模型限制</th><th>创建时间</th><th>操作</th></tr></thead>
+                <tbody id="cKeysTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="c-recharge" class="customer-view hidden">
+          <section class="panel">
+            <div class="panel-head"><h3>账户充值</h3><span id="cRechargeNotice" class="muted"></span></div>
+            <form id="walletRechargeForm" class="form-row">
+              <input name="amount" type="number" min="0.01" step="0.01" value="100" placeholder="充值金额" required />
+              <input name="note" placeholder="备注，可选" />
+              <select name="payType">
+                <option value="alipay">支付宝</option>
+                <option value="wechat">微信支付</option>
+              </select>
+              <button type="submit">去支付</button>
+            </form>
+          </section>
+          <section class="panel customer-plan-panel">
+            <div class="panel-head"><h3>购买套餐</h3><span class="muted">使用账户余额购买 Token 套餐</span></div>
+            <p class="plan-quote-note">报价单 V2：推荐新客户完成注册与首购后，请联系客服登记，推荐人与新用户双方各赠送 500,000 Token。</p>
+            <div class="cards" id="cPlanCards"></div>
+            <section class="enterprise-pricing" aria-labelledby="enterprisePricingTitle">
+              <div class="enterprise-pricing-head">
+                <div><span>企业客户</span><h4 id="enterprisePricingTitle">Token 阶梯优惠价</h4></div>
+                <p>单位：元 / 百万 Token</p>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>阶梯调用量</th><th>输入 Token</th><th>输出 Token</th><th>缓存命中</th><th>缓存未命中</th></tr></thead>
+                  <tbody>
+                    <tr><td>5 亿 Token 以下</td><td>7.00</td><td>25.00</td><td>1.60</td><td>6.65</td></tr>
+                    <tr><td>5 亿 - 10 亿 Token</td><td>5.95</td><td>21.25</td><td>1.36</td><td>5.65</td></tr>
+                    <tr><td>10 亿 - 20 亿 Token</td><td>5.60</td><td>20.00</td><td>1.28</td><td>5.32</td></tr>
+                    <tr><td>20 亿 Token 以上</td><td>5.25</td><td>18.75</td><td>1.20</td><td>4.99</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>我的订单</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>类型</th><th>金额</th><th>Token</th><th>状态</th><th>时间</th></tr></thead>
+                <tbody id="cOrdersTable"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>申请发票</h3><span class="muted">仅支持已付款订单</span></div>
+            <form id="invoiceForm" class="form-grid">
+              <div class="wide">
+                <label>选择要开票的订单(可勾选多笔 · 合并开一张 / 月结)</label>
+                <div id="invoiceOrderList" class="inv-order-wrap"></div>
+              </div>
+              <label class="wide">企业抬头<input name="title" required placeholder="公司名称(与营业执照一致)" /></label>
+              <label>税号<input name="taxNo" required placeholder="18 位统一社会信用代码" /></label>
+              <label>接收邮箱<input name="email" type="email" required placeholder="电子发票发送邮箱" /></label>
+              <div class="wide"><button type="submit">提交发票申请</button></div>
+            </form>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>我的发票</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>订单</th><th>抬头</th><th>金额</th><th>状态</th><th>发票号</th><th>时间</th></tr></thead>
+                <tbody id="cInvoicesTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <!-- 新手教程弹窗 -->
+      <div class="modal-overlay" id="tutorialOverlay">
+        <div class="tutorial-modal">
+          <button class="modal-close-btn" id="tutorialClose" title="关闭" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+          <div class="tutorial-header">
+            <h2 id="tutorialTitle">📚 新手教程</h2>
+            <p id="tutorialSubtitle">选择你想了解的使用方式，跟着步骤快速上手</p>
+          </div>
+          <div class="tutorial-body">
+            <!-- 主页：两个教程入口 -->
+            <div class="tutorial-home" id="tutorialHome">
+              <div class="tutorial-card" data-tutorial="web">
+                <div class="tutorial-card-icon">🌐</div>
+                <h3>网页直接对话</h3>
+                <p>在浏览器中选择模型，直接与 AI 对话，无需任何配置。</p>
+                <div class="tutorial-card-arrow">开始学习 →</div>
+              </div>
+              <div class="tutorial-card" data-tutorial="api">
+                <div class="tutorial-card-icon">🔗</div>
+                <h3>接入 API Key</h3>
+                <p>获取密钥，在本地代码中调用模型，集成到你的项目中。</p>
+                <div class="tutorial-card-arrow">开始学习 →</div>
+              </div>
+            </div>
+
+            <!-- 教程一：网页对话 -->
+            <div class="tutorial-steps-view" id="tutorialStepsWeb">
+              <div class="step-indicator" id="tutorialDotsWeb"></div>
+              <div class="step-slide" data-step="0">
+                <span class="step-badge">第 1 步 / 共 4 步</span>
+                <h4>充值账户余额</h4>
+                <p class="step-desc">进入「充值」页面，选择适合的套餐提交充值申请。后台审核通过后，Token 余额会自动到账。</p>
+                <div class="step-visual"><div class="visual-title">💡 操作路径</div>左侧导航 → <code>充值</code> → 选择套餐 → 提交申请 → 等待审核</div>
+                <div class="step-tip">💡 首次注册会赠送试用额度，可以直接跳过此步体验。</div>
+                <button type="button" class="step-action-btn" data-cview="recharge">立即充值 →</button>
+              </div>
+              <div class="step-slide" data-step="1">
+                <span class="step-badge">第 2 步 / 共 4 步</span>
+                <h4>进入模型对话</h4>
+                <p class="step-desc">点击左侧导航的「模型对话」，进入对话界面。顶部可以看到当前选中的模型。</p>
+                <div class="step-visual"><div class="visual-title">💡 界面说明</div>左侧导航 → <code>模型对话</code><br>顶部模型选择器可切换不同厂商的模型</div>
+              </div>
+              <div class="step-slide" data-step="2">
+                <span class="step-badge">第 3 步 / 共 4 步</span>
+                <h4>选择模型并发送消息</h4>
+                <p class="step-desc">点击顶部的模型按钮，在下拉列表中选择想用的模型（如 DeepSeek、Qwen、Kimi 等），然后在输入框输入内容，按回车发送。</p>
+                <div class="step-visual"><div class="visual-title">💡 快捷操作</div><code>Enter</code> 发送消息<br><code>Shift + Enter</code> 换行<br>点击 <code>+</code> 按钮可上传图片提问</div>
+              </div>
+              <div class="step-slide" data-step="3">
+                <span class="step-badge">第 4 步 / 共 4 步</span>
+                <h4>管理对话记录</h4>
+                <p class="step-desc">对话记录会自动保存。左侧会话列表可以新建对话、切换历史对话或删除不需要的对话。</p>
+                <div class="step-visual"><div class="visual-title">💡 会话管理</div><code>+ 新建对话</code> — 开启全新对话<br>点击列表项 — 切回历史对话<br><code>×</code> 按钮 — 删除对话</div>
+              </div>
+              <div class="step-done" id="tutorialDoneWeb">
+                <div class="done-icon">🎉</div>
+                <h4>网页对话教程完成！</h4>
+                <p>现在你可以直接在网页上与 AI 对话了。<br>有任何问题可以查看「用量监控」了解扣费详情。</p>
+              </div>
+            </div>
+
+            <!-- 教程二：API Key -->
+            <div class="tutorial-steps-view" id="tutorialStepsApi">
+              <div class="step-indicator" id="tutorialDotsApi"></div>
+              <div class="step-slide" data-step="0">
+                <span class="step-badge">第 1 步 / 共 4 步</span>
+                <h4>生成 API Key</h4>
+                <p class="step-desc">进入「账户中心 → API 密钥」，点击生成新的密钥。系统会绑定一个网关 Token，也可以限制可用模型。</p>
+                <div class="step-visual"><div class="visual-title">💡 操作路径</div>左侧导航 → <code>账户中心</code> → <code>API 密钥</code> 标签 → 输入名称 → （可选）选择模型限制 → 生成</div>
+                <div class="step-tip">⚠️ 密钥只显示一次，请立即复制保存。丢失后需要重新生成。</div>
+              </div>
+              <div class="step-slide" data-step="1">
+                <span class="step-badge">第 2 步 / 共 4 步</span>
+                <h4>获取 Base URL</h4>
+                <p class="step-desc">在工作台页面可以看到你的专属 Base URL。这是调用 API 的请求地址。</p>
+                <div class="step-visual"><div class="visual-title">💡 Base URL 格式</div><code>https://your-domain.com/v1</code><br><br>所有 OpenAI 兼容的语言库都可以使用这个地址，只需要替换 API Key。</div>
+              </div>
+              <div class="step-slide" data-step="2">
+                <span class="step-badge">第 3 步 / 共 4 步</span>
+                <h4>在代码中调用</h4>
+                <p class="step-desc">使用任意支持 OpenAI 格式的语言库，填入 Base URL 和你的 API Key 即可调用。</p>
+                <div class="step-visual"><div class="visual-title">💡 Python 示例</div><code>from openai import OpenAI</code><br><br><code>client = OpenAI(</code><br><code>&nbsp;&nbsp;base_url="你的 Base URL",</code><br><code>&nbsp;&nbsp;api_key="你的 API Key"</code><br><code>)</code><br><br><code>resp = client.chat.completions.create(</code><br><code>&nbsp;&nbsp;model="deepseek-v3",</code><br><code>&nbsp;&nbsp;messages=[{"role":"user","content":"你好"}]</code><br><code>)</code></div>
+              </div>
+              <div class="step-slide" data-step="3">
+                <span class="step-badge">第 4 步 / 共 4 步</span>
+                <h4>查看调用记录</h4>
+                <p class="step-desc">每次调用会自动记录用量并扣减 Token 余额。你可以在「用量监控」页面查看详细的扣费记录。</p>
+                <div class="step-visual"><div class="visual-title">💡 监控内容</div>模型与工具名称 · 输入/输出 Token 数（输出含思考）· 固定工具服务费 · 已扣额度 · 调用时间<br><br>模型请求以 New API 账本为准，联网搜索与媒体由平台独立入账并合并展示；如余额不足，返回「充值」页面购买套餐即可。</div>
+              </div>
+              <div class="step-done" id="tutorialDoneApi">
+                <div class="done-icon">🎉</div>
+                <h4>API 接入教程完成！</h4>
+                <p>现在你可以在本地项目中调用模型了。<br>支持 Python、Node.js、Java 等所有 OpenAI 兼容的 SDK。</p>
+              </div>
+            </div>
+          </div>
+          <div class="tutorial-footer" id="tutorialFooter" style="display:none;">
+            <button class="tutorial-back-btn" id="tutorialBack">← 返回</button>
+            <div class="tutorial-step-nav">
+              <button class="tutorial-nav-btn prev" id="tutorialPrev">上一步</button>
+              <button class="tutorial-nav-btn next" id="tutorialNext">下一步</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/assets/vendor/mammoth.browser.min.js?v=1"></script>
+    <script src="/assets/vendor/xlsx.full.min.js?v=1"></script>
+    <script src="/artifact-policy.js?v=autoartifact0722"></script>
+    <script src="/app.js?v=admin-usage-type1119"></script>
+    <script defer src="/model-card-details.js?v=design0831"></script>
+  </body>
+</html>

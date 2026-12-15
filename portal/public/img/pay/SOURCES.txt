@@ -1,0 +1,13 @@
+WeChat App icon:
+- Primary file used: App Store artwork for 微信 (iTunes trackId 414478124)
+  URL: https://itunes.apple.com/lookup?id=414478124&country=cn
+  artworkUrl512: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/84/6b/3a/846b3ab8-9dea-e3e5-861e-f6ecaa0b3387/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-0-85-220.png/1024x1024bb.jpg
+- Also official open-platform design resource (same App-style mark, 64px):
+  https://res.wx.qq.com/open/zh_CN/htmledition/res/assets/res-design-download/icon64_appwx_logo.png
+  Docs: https://developers.weixin.qq.com/doc/oplatform/en/Downloads/Design_Resource.html
+- WeDesign brand page (client icon promo): https://wechat.design/brand/main-brand/ and https://wechat.design/tool/brand/
+
+Alipay square logo:
+- Official 支付宝收银台视觉规范和素材.zip
+  https://mdn.alipayobjects.com/portal_mdssth/afts/file/A*aVsYQ6TnC9oAAAAAgCAAAAgAAQAAAQ/支付宝收银台视觉规范和素材.zip
+  File inside: 支付宝logo-方形.png

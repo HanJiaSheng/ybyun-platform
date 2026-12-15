@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="盈倍云账户余额充值、支付、扣款、退款、发票与安全规则。" />
+    <title>余额支付规则 - 盈倍云</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="/legal.css?v=legal0721" />
+  </head>
+  <body>
+    <header class="legal-header">
+      <a class="legal-brand" href="/" aria-label="返回盈倍云首页">
+        <img src="/assets/favicon.svg" alt="" />
+        <strong>盈倍云</strong><span>交易规则</span>
+      </a>
+      <a class="legal-back" href="/">← 返回平台</a>
+    </header>
+
+    <section class="legal-hero">
+      <p class="legal-kicker">Balance Rules · YBY-BR-20260721</p>
+      <h1>余额支付规则</h1>
+      <p class="legal-lead">本规则说明账户余额的充值、入账、模型调用扣费、异常处理和安全责任。平台采用单一人民币余额：充值金额 1:1 计入账户余额，模型调用按实际用量从余额扣费。</p>
+      <div class="legal-meta"><span>生效日期：2026 年 7 月 21 日</span><span>适用于盈倍云账户余额</span><span>版本 1.0</span></div>
+    </section>
+
+    <main class="legal-layout">
+      <nav class="legal-toc" aria-label="本页目录">
+        <strong>本页目录</strong>
+        <a href="#definition">余额定义</a><a href="#recharge">充值与入账</a><a href="#payment">调用扣费</a><a href="#difference">单一余额</a><a href="#exception">异常处理</a><a href="#refund">退款与转让</a><a href="#invoice">发票规则</a><a href="#security">账户安全</a>
+      </nav>
+
+      <article class="legal-paper">
+        <p class="legal-notice"><strong>请注意：</strong>充值到账后余额即可用于模型调用；每次调用前系统会校验余额，余额不足时调用将被拒绝，请先充值。</p>
+
+        <section class="legal-section" id="definition">
+          <h2><span>01</span>账户余额的定义</h2>
+          <p>账户余额是用户通过平台支持的充值渠道完成付款，或由平台根据有效业务凭证人工入账后，记录在盈倍云账户中的人民币计价余额。</p>
+          <p>账户余额仅用于支付平台模型调用费用或页面明确支持的服务，不产生利息，不等同于银行存款或可自由流通的电子货币。</p>
+        </section>
+
+        <section class="legal-section" id="recharge">
+          <h2><span>02</span>充值、支付渠道与入账</h2>
+          <ul>
+            <li>用户应通过平台页面展示的支付宝、微信支付或平台确认的其他方式充值，不应向非官方账户转账。</li>
+            <li>充值金额和付款状态以支付渠道回执、平台订单状态及到账记录为准。</li>
+            <li>正常情况下，支付成功后余额自动入账。因网络延迟导致页面未及时更新时，请先查询订单，不要连续重复付款。</li>
+            <li>人工入账仅在平台确认付款凭证后生效，到账时间以实际审核完成时间为准。</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="payment">
+          <h2><span>03</span>模型调用扣费</h2>
+          <ol class="legal-flow"><li>发起模型调用</li><li>校验当前账户可用余额</li><li>按模型单价与实际用量计算费用（¥）</li><li>从账户余额实时扣减</li></ol>
+          <p>余额不足时，系统不会执行调用。视频等异步任务在创建时先冻结预估金额，任务完成后按实际用量结算，多退少补；任务失败全额退回。</p>
+        </section>
+
+        <section class="legal-section" id="difference">
+          <h2><span>04</span>单一人民币余额</h2>
+          <ul>
+            <li>平台只有一种余额，以人民币（¥）展示，充值 ¥1 到账 ¥1。</li>
+            <li>平台已不再销售套餐；历史已完成的套餐订单仍保留在订单记录中。</li>
+            <li>余额、消费明细可在账户概览、我的订单与用量页面查询，最终以平台账务记录为准。</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="exception">
+          <h2><span>05</span>重复扣款、未到账与争议处理</h2>
+          <p>出现支付成功未入账、重复扣款、订单状态异常或金额不一致时，请保留支付渠道订单号、平台订单号、付款时间及金额，并通过客服或工单渠道提交核查。</p>
+          <p>平台将结合支付渠道回执、订单记录和审计日志处理。核查期间请勿删除凭证，也不要通过拒付等方式重复发起互相冲突的处理。</p>
+        </section>
+
+        <section class="legal-section" id="refund">
+          <h2><span>06</span>退款、提现与转让</h2>
+          <ul>
+            <li>账户余额原则上仅用于平台消费，不支持账户间转让、赠与、抵押或自行兑换现金。</li>
+            <li>已用于模型调用并完成扣费的金额，不支持退回。</li>
+            <li>法律法规要求退款，或经平台核实属于重复支付、错误入账、平台责任导致无法提供服务的，平台将按核验结果原路退款、退回余额或采取等值更正。</li>
+            <li>活动赠送、补偿或测试性质余额不属于现金充值，除法律法规另有规定外不支持提现或退款。</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="invoice">
+          <h2><span>07</span>发票规则</h2>
+          <p>用户可按照平台发票页面的可选订单范围申请发票。开票金额不得超过符合条件的实际已付款金额，赠送余额、优惠抵扣及未支付订单不计入可开票金额。</p>
+          <p>用户应确保发票抬头、税号和接收信息准确；因信息填写错误产生的更正需求，按平台实际开票流程处理。</p>
+        </section>
+
+        <section class="legal-section" id="security">
+          <h2><span>08</span>账户安全与规则更新</h2>
+          <ul>
+            <li>用户应妥善保管登录密码、验证码和 API Key，不得将账户交由不可信第三方使用。</li>
+            <li>通过有效登录会话完成的余额支付，原则上视为账户持有人操作；发现异常时应立即修改密码、停用密钥并联系平台。</li>
+            <li>平台可基于风险控制暂缓可疑交易，并要求补充必要的身份或支付凭证。</li>
+            <li>本规则更新后自页面标注日期起生效，更新前已完成的交易仍按交易发生时的有效记录处理。</li>
+          </ul>
+        </section>
+
+        <div class="legal-crosslink"><p><b>配套阅读：</b>查看模型单价。</p><a href="/pricing.html">查看模型价格</a></div>
+      </article>
+    </main>
+    <footer class="legal-footer">© 2026 盈倍云 · 本页面用于说明平台账户余额支付规则</footer>
+  </body>
+</html>

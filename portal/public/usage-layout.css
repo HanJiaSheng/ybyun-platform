@@ -1,0 +1,154 @@
+/* 用量监控页排版整理 2026-10-28 */
+#customerApp #c-usage .usage-stack{display:flex;flex-direction:column;gap:14px;margin-top:6px;padding:0;border:0;background:transparent;box-shadow:none}
+#customerApp #c-usage .usage-stack:not(.active){display:none}
+#customerApp #c-usage > .panel{margin-bottom:0}
+#customerApp #c-usage .usage-stack > .usage-card{margin:0;width:auto}
+#customerApp #c-usage .usage-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(15,23,42,.06)}
+#customerApp #c-usage .usage-card-head h3{margin:0;font-size:16px}
+#customerApp #c-usage .usage-card-head .section-hint{margin:4px 0 0;font-size:12.5px;color:#8a94a6}
+#customerApp #c-usage .usage-card-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#customerApp #c-usage .usage-range-chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:10px;background:#f3f5f9;color:#5b6475;font-size:12.5px;white-space:nowrap}
+#customerApp #c-usage .usage-btn{height:30px;min-width:56px;padding:0 14px;border-radius:10px;border:1px solid #e3e7ee;background:#fff;color:#334155;font-size:12.5px;font-weight:500;box-shadow:none;cursor:pointer;white-space:nowrap}
+#customerApp #c-usage .usage-btn:hover{background:#f5f7fa}
+#customerApp #c-usage .api-key-usage-section,#customerApp #c-usage .usage-dashboard{border-left:0;border-right:0}
+#customerApp #c-usage .usage-dashboard{padding:0;margin:0;border:0;background:transparent;box-shadow:none}
+#customerApp #c-usage .aku-availability-note{margin:0 0 14px;padding:9px 14px;border-radius:12px;font-size:12.5px;line-height:1.5}
+#customerApp #c-usage .aku-summary-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 4px}
+#customerApp #c-usage .aku-summary-cards article{margin:0}
+#customerApp #c-usage .aku-inline-empty{margin:14px 0 0;padding:0;font-size:13px;color:#8a94a6;text-align:left}
+#customerApp #c-usage .usage-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px 12px;color:#9aa3b2;font-size:13.5px;text-align:center;border:0;background:transparent}
+#customerApp #c-usage .usage-empty svg{color:#c3c9d4}
+@media (max-width:760px){
+  #customerApp #c-usage .aku-summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #customerApp #c-usage .usage-stack{gap:12px;margin-top:4px}
+}
+#customerApp #c-usage .aku-key-metrics{border:0;border-radius:10px;background:#f7f8fb;padding:10px 12px}
+
+/* 账户页：余额+充值+用量合并 2026-10-29 */
+#customerApp #c-usage{display:flex;flex-direction:column;gap:16px}
+#customerApp #c-usage.hidden{display:none}
+#customerApp #c-usage .account-soft-card{border-radius:16px;border:1px solid rgba(15,23,42,.06);box-shadow:0 8px 24px rgba(15,23,42,.04)}
+#customerApp #c-usage .account-recharge-card .form-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+#customerApp #c-usage .account-recharge-card .form-row input,
+#customerApp #c-usage .account-recharge-card .form-row select{min-height:40px;border-radius:10px}
+#customerApp #c-usage .recharge-presets .recharge-preset{border-radius:10px}
+#customerApp #c-usage .yb-tabs{margin-top:4px}
+
+/* 用量标签与卡片间距收紧 2026-10-29 */
+#customerApp #c-usage > .yb-tabs{margin:0;margin-bottom:0}
+#customerApp #c-usage > .yb-tabs + .yb-tab-panel,
+#customerApp #c-usage > .yb-tabs + .usage-stack{margin-top:6px}
+#customerApp #c-usage{gap:12px}
+#customerApp #c-usage > .yb-tabs{margin-top:0}
+
+/* 余额充值页参考图样式 2026-10-29 */
+#customerApp #c-usage .rc-summary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 4px;
+}
+#customerApp #c-usage .rc-sum-card{
+  background:#fff;border:1px solid rgba(15,23,42,.06);border-radius:16px;
+  box-shadow:0 8px 24px rgba(15,23,42,.04);padding:18px 18px 16px;min-height:118px;
+}
+#customerApp #c-usage .rc-sum-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#customerApp #c-usage .rc-sum-label{font-size:13px;color:#64748b;font-weight:500}
+#customerApp #c-usage .rc-sum-tag{
+  font-size:11px;line-height:1;padding:5px 8px;border-radius:999px;
+  background:#e8f1ff;color:#2563eb;font-weight:600;
+}
+#customerApp #c-usage .rc-sum-value{display:block;font-size:28px;line-height:1.15;color:#0f172a;font-weight:700;letter-spacing:-.02em}
+#customerApp #c-usage .rc-sum-sub{margin:10px 0 0;font-size:12px;color:#94a3b8}
+#customerApp #c-usage .rc-sum-link{
+  margin-top:10px;padding:0;border:0;background:none;color:#3b82f6;font-size:12.5px;cursor:pointer;text-align:left;
+}
+#customerApp #c-usage .rc-sum-link:hover{text-decoration:underline}
+#customerApp #c-usage .rc-sum-balance{border-color:rgba(59,130,246,.18);box-shadow:0 10px 28px rgba(59,130,246,.08)}
+
+#customerApp #c-usage .rc-panel{padding:20px 22px 18px}
+#customerApp #c-usage .rc-section{margin:4px 0 22px}
+#customerApp #c-usage .rc-section-title{
+  margin:0 0 12px;padding-left:10px;border-left:3px solid #3b82f6;
+  font-size:14px;font-weight:650;color:#0f172a;
+}
+#customerApp #c-usage .rc-amount-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+}
+#customerApp #c-usage .rc-amount-btn{
+  position:relative;min-height:54px;border-radius:12px;border:1.5px solid #e5e7eb;
+  background:#fff;color:#0f172a;font-size:16px;font-weight:650;cursor:pointer;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+#customerApp #c-usage .rc-amount-btn:hover{border-color:#93c5fd;background:#f8fbff}
+#customerApp #c-usage .rc-amount-btn.is-active{
+  border-color:#3b82f6;background:#f5f9ff;box-shadow:0 0 0 3px rgba(59,130,246,.12);color:#1d4ed8;
+}
+#customerApp #c-usage .rc-amount-btn.is-active::after{
+  content:"✓";position:absolute;top:6px;right:8px;width:18px;height:18px;border-radius:50%;
+  background:#3b82f6;color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:700;
+}
+#customerApp #c-usage .rc-amount-custom{font-size:14px;font-weight:600;color:#475569}
+#customerApp #c-usage .rc-custom-wrap{margin-top:12px}
+#customerApp #c-usage .rc-custom-field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#64748b;max-width:280px}
+#customerApp #c-usage .rc-custom-field input{
+  min-height:42px;border:1px solid #e2e8f0;border-radius:10px;padding:0 12px;font-size:15px;color:#0f172a;
+}
+
+#customerApp #c-usage .rc-pay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#customerApp #c-usage .rc-pay-btn{
+  display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 16px;border-radius:14px;
+  border:1.5px solid #e5e7eb;background:#fff;cursor:pointer;text-align:left;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+#customerApp #c-usage .rc-pay-btn:hover{border-color:#93c5fd;background:#f8fbff}
+#customerApp #c-usage .rc-pay-btn.is-active{border-color:#3b82f6;background:#f5f9ff;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+#customerApp #c-usage .rc-pay-logo{
+  width:40px;height:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;overflow:hidden;background:transparent;padding:0;
+}
+#customerApp #c-usage .rc-pay-logo-svg{display:block;width:40px;height:40px}
+#customerApp #c-usage .rc-pay-logo-img{display:block;width:40px;height:40px;border-radius:10px;object-fit:cover}
+#customerApp #c-usage .rc-pay-alipay{background:transparent}
+#customerApp #c-usage .rc-pay-wechat{background:transparent}
+#customerApp #c-usage .rc-pay-text{display:flex;flex-direction:column;gap:2px}
+#customerApp #c-usage .rc-pay-text strong{font-size:15px;color:#0f172a}
+#customerApp #c-usage .rc-pay-text small{font-size:12px;color:#94a3b8}
+
+#customerApp #c-usage .rc-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-top:8px;border-top:1px solid rgba(15,23,42,.06);
+}
+#customerApp #c-usage .rc-payable{font-size:15px;color:#334155}
+#customerApp #c-usage .rc-payable strong{margin-left:6px;font-size:26px;color:#0f172a;font-weight:750;letter-spacing:-.02em}
+#customerApp #c-usage .rc-submit{
+  min-width:168px;min-height:48px;padding:0 22px;border:0;border-radius:12px;cursor:pointer;
+  background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;font-size:15px;font-weight:700;
+  box-shadow:0 10px 22px rgba(37,99,235,.28);
+}
+#customerApp #c-usage .rc-submit:hover{filter:brightness(1.04)}
+#customerApp #c-usage .rc-submit:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+
+@media (max-width:900px){
+  #customerApp #c-usage .rc-summary{grid-template-columns:1fr}
+  #customerApp #c-usage .rc-amount-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #customerApp #c-usage .rc-pay-grid{grid-template-columns:1fr}
+  #customerApp #c-usage .rc-sum-value{font-size:24px}
+  #customerApp #c-usage .rc-payable strong{font-size:22px}
+}
+
+/* 调用记录：Seedance/媒体消耗明细 2026-11-03 */
+#customerApp #c-usage .usage-records-summary{display:flex;flex-wrap:wrap;gap:12px 18px;margin:0 0 12px;font-size:12.5px;color:#64748b}
+#customerApp #c-usage .usage-records-summary b{color:#0f172a;font-weight:700}
+#customerApp #c-usage .usage-records-table{border:1px solid rgba(15,23,42,.06);border-radius:14px;overflow:auto;background:#fff}
+#customerApp #c-usage .usage-records-table table{width:100%;border-collapse:collapse;font-size:13px}
+#customerApp #c-usage .usage-records-table th,#customerApp #c-usage .usage-records-table td{padding:10px 12px;border-bottom:1px solid rgba(15,23,42,.05);text-align:left;white-space:nowrap}
+#customerApp #c-usage .usage-records-table th{font-size:12px;color:#64748b;font-weight:600;background:#f8fafc}
+#customerApp #c-usage .usage-records-table tr:last-child td{border-bottom:0}
+#customerApp #c-usage .usage-records-table .num{font-variant-numeric:tabular-nums}
+#customerApp #c-usage .usage-source-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;font-size:12px}
+#customerApp #c-usage .usage-records-more{margin:10px 0 0}
+
+/* failed Seedance rows in 调用记录 2026-11-03 */
+.usage-status-failed{background:rgba(220,38,38,.12);color:#b91c1c}
+.usage-status-ok{background:rgba(5,150,105,.12);color:#047857}
+.usage-row-failed td{background:rgba(254,242,242,.55)}
+.usage-error-text{display:inline-block;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b91c1c;font-size:12px}
+.usage-error-cell{max-width:300px}
